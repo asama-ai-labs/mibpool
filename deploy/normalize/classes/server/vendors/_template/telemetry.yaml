@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: example
+module: telemetry
+mappings:
+  snmp_server_thermal_sensor_temperature:
+    sources:
+      - metric: rawTemperatureMetric
+        transforms:
+          - scale: 1.0
+        labels:
+          sensor_name: rawSensorNameLabel
+          id: rawIndexLabel
+          chassis_id: rawChassisLabel

@@ -1,0 +1,16 @@
+inventory snmp_switch_card_info 1
+inventory snmp_switch_chassis_info 1
+inventory snmp_switch_ethernet_info 71
+inventory snmp_switch_fan_info 5
+inventory snmp_switch_psu_info 1
+inventory snmp_switch_system_info 1
+module inventory switch_generic_inventory
+module telemetry switch_generic_telemetry
+telemetry snmp_switch_if_admin_status 71
+telemetry snmp_switch_if_in_discards 71
+telemetry snmp_switch_if_in_errors 71
+telemetry snmp_switch_if_in_octets 71
+telemetry snmp_switch_if_oper_status 71
+telemetry snmp_switch_if_out_discards 71
+telemetry snmp_switch_if_out_errors 71
+telemetry snmp_switch_if_out_octets 71

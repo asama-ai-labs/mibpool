@@ -1,0 +1,11 @@
+inventory snmp_server_chassis_info 1
+inventory snmp_server_component_fru_info 6
+inventory snmp_server_powersupply_info 2
+inventory snmp_server_system_info 1
+module inventory server_generic_inventory
+module telemetry server_generic_telemetry
+telemetry snmp_server_powersupply_health_info 2
+telemetry snmp_server_thermal_fan_health_info 8
+telemetry snmp_server_thermal_fan_speed_rpm 8
+telemetry snmp_server_thermal_sensor_health_info 13
+telemetry snmp_server_thermal_sensor_temperature 13

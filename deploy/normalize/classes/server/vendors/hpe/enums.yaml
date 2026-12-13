@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  health:
+    degraded: Warning
+    "2": OK
+    "1": Unknown
+    "3": Warning
+    "4": Critical
+  fan_redundancy:
+    "1": Unknown
+    "2": NotRedundant
+    "3": Redundant
+    other: Unknown
+    notRedundant: NotRedundant
+    redundant: Redundant
+  hpe_drive_configuration_status:
+    "1": Unknown
+    "2": Configured
+    "3": NotConfigured
+    other: Unknown
+    configured: Configured
+    notConfigured: NotConfigured
+  # cpqHeTemperatureLocale display names for unnamed sensors.
+  hpe_temperature_locale:
+    other: Other
+    unknown: Unknown
+    system: System
+    systemBoard: System Board
+    ioBoard: I/O Board
+    cpu: CPU
+    memory: Memory
+    storage: Storage
+    removableMedia: Removable Media
+    powerSupply: Power Supply
+    ambient: Ambient
+    chassis: Chassis
+    bridgeCard: Bridge Card

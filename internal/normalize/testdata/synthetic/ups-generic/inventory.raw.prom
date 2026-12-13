@@ -1,0 +1,33 @@
+# Synthetic UPS-MIB inventory scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# ups_generic_inventory module. Replace with a sanitized capture once one is contributed.
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="inventory",snmp_module="ups_generic_inventory",vendor="ups_generic"} 0.000521917
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="ups_generic_inventory"} 0.000270584
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="ups_generic_inventory"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="ups_generic_inventory"} 2
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="ups_generic_inventory"} 9
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="ups_generic_inventory"} 0.000241625
+# TYPE sysLocation gauge
+sysLocation{sysLocation="Lab row B rack 4"} 1
+# TYPE sysName gauge
+sysName{sysName="ups-generic-1"} 1
+# TYPE upsConfigOutputPower gauge
+upsConfigOutputPower 5040
+# TYPE upsConfigOutputVA gauge
+upsConfigOutputVA 5600
+# TYPE upsIdentAgentSoftwareVersion gauge
+upsIdentAgentSoftwareVersion{upsIdentAgentSoftwareVersion="Network Management Card V6.10"} 1
+# TYPE upsIdentManufacturer gauge
+upsIdentManufacturer{upsIdentManufacturer="DELL   "} 1
+# TYPE upsIdentModel gauge
+upsIdentModel{upsIdentModel="Dell UPS Rack 5600W HV"} 1
+# TYPE upsIdentName gauge
+upsIdentName{upsIdentName="row-b-ups"} 1
+# TYPE upsIdentUPSSoftwareVersion gauge
+upsIdentUPSSoftwareVersion{upsIdentUPSSoftwareVersion="01.14.0021"} 1

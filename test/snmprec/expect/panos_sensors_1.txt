@@ -1,0 +1,6 @@
+module inventory server_generic_inventory
+module telemetry server_generic_telemetry
+telemetry snmp_server_thermal_fan_health_info 8
+telemetry snmp_server_thermal_fan_speed_rpm 8
+telemetry snmp_server_thermal_sensor_health_info 41
+telemetry snmp_server_thermal_sensor_temperature 41

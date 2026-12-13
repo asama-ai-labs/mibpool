@@ -1,0 +1,147 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: apc_pdu
+module: telemetry
+# pdu_id is the rPDU2 Module number (1 for a standalone PDU, 1-4 in a linked
+# group). The device row is the PDU's single inlet (id 1). -1 means unsupported.
+mappings:
+  snmp_pdu_inlet_power_watts:
+    sources:
+      - metric: rPDU2DeviceStatusPower
+        labels: {pdu_id: rPDU2DeviceStatusModule}
+        transforms: [{scale: 10}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_inlet_power_apparent_va:
+    sources:
+      - metric: rPDU2DeviceStatusApparentPower
+        labels: {pdu_id: rPDU2DeviceStatusModule}
+        transforms: [{scale: 10}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_inlet_power_factor:
+    sources:
+      - metric: rPDU2DeviceStatusPowerFactor
+        labels: {pdu_id: rPDU2DeviceStatusModule}
+        transforms: [{scale: 0.01}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_inlet_energy_kwh:
+    sources:
+      - metric: rPDU2DeviceStatusEnergy
+        labels: {pdu_id: rPDU2DeviceStatusModule}
+        transforms: [{scale: 0.1}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_inlet_power_health_info:
+    sources:
+      - metric: rPDU2DeviceStatusLoadState
+        enum: apc_load_state
+        labels: {pdu_id: rPDU2DeviceStatusModule}
+        transforms: [{constant_label: {id: "1"}}]
+
+  snmp_pdu_phase_current_amperes:
+    sources:
+      - metric: rPDU2PhaseStatusCurrent
+        labels: {pdu_id: rPDU2PhaseStatusModule, id: rPDU2PhaseStatusNumber}
+        transforms: [{scale: 0.1}, {constant_label: {inlet_id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_phase_voltage_volts:
+    sources:
+      - metric: rPDU2PhaseStatusVoltage
+        labels: {pdu_id: rPDU2PhaseStatusModule, id: rPDU2PhaseStatusNumber}
+        transforms: [{constant_label: {inlet_id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_phase_power_watts:
+    sources:
+      - metric: rPDU2PhaseStatusPower
+        labels: {pdu_id: rPDU2PhaseStatusModule, id: rPDU2PhaseStatusNumber}
+        transforms: [{scale: 10}, {constant_label: {inlet_id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_phase_power_apparent_va:
+    sources:
+      - metric: rPDU2PhaseStatusApparentPower
+        labels: {pdu_id: rPDU2PhaseStatusModule, id: rPDU2PhaseStatusNumber}
+        transforms: [{scale: 10}, {constant_label: {inlet_id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_phase_power_factor:
+    sources:
+      - metric: rPDU2PhaseStatusPowerFactor
+        labels: {pdu_id: rPDU2PhaseStatusModule, id: rPDU2PhaseStatusNumber}
+        transforms: [{scale: 0.01}, {constant_label: {inlet_id: "1"}}]
+        omit_lt: 0
+  snmp_pdu_phase_power_health_info:
+    sources:
+      - metric: rPDU2PhaseStatusLoadState
+        enum: apc_load_state
+        labels: {pdu_id: rPDU2PhaseStatusModule, id: rPDU2PhaseStatusNumber}
+        transforms: [{constant_label: {inlet_id: "1"}}]
+
+  snmp_pdu_breaker_current_amperes:
+    sources:
+      - metric: rPDU2BankStatusCurrent
+        labels: {pdu_id: rPDU2BankStatusModule, id: rPDU2BankStatusNumber}
+        transforms: [{scale: 0.1}]
+        omit_lt: 0
+  snmp_pdu_breaker_power_health_info:
+    sources:
+      - metric: rPDU2BankStatusLoadState
+        enum: apc_load_state
+        labels: {pdu_id: rPDU2BankStatusModule, id: rPDU2BankStatusNumber}
+
+  snmp_pdu_outlet_current_amperes:
+    sources:
+      - metric: rPDU2OutletMeteredStatusCurrent
+        labels: {pdu_id: rPDU2OutletMeteredStatusModule, id: rPDU2OutletMeteredStatusNumber}
+        transforms: [{scale: 0.1}]
+        omit_lt: 0
+  snmp_pdu_outlet_power_watts:
+    sources:
+      - metric: rPDU2OutletMeteredStatusPower
+        labels: {pdu_id: rPDU2OutletMeteredStatusModule, id: rPDU2OutletMeteredStatusNumber}
+        omit_lt: 0
+  snmp_pdu_outlet_energy_kwh:
+    sources:
+      - metric: rPDU2OutletMeteredStatusEnergy
+        labels: {pdu_id: rPDU2OutletMeteredStatusModule, id: rPDU2OutletMeteredStatusNumber}
+        transforms: [{scale: 0.1}]
+        omit_lt: 0
+  snmp_pdu_outlet_power_health_info:
+    sources:
+      - metric: rPDU2OutletMeteredStatusState
+        enum: apc_load_state
+        labels: {pdu_id: rPDU2OutletMeteredStatusModule, id: rPDU2OutletMeteredStatusNumber}
+  snmp_pdu_outlet_power_info:
+    join_info:
+      indexes: [rPDU2OutletSwitchedStatusModule, rPDU2OutletSwitchedStatusNumber]
+      fields:
+        pdu_id: rPDU2OutletSwitchedStatusModule
+        id: rPDU2OutletSwitchedStatusNumber
+        status: rPDU2OutletSwitchedStatusState
+      field_enums:
+        status: apc_outlet_state
+
+  # Temperature only from probes whose communication status is commsOK(2);
+  # humidity only from probes of type temperatureHumidity(2).
+  snmp_pdu_sensor_temperature_celsius:
+    sources:
+      - metric: rPDU2SensorTempHumidityStatusTempC
+        when: {metric: rPDU2SensorTempHumidityStatusCommStatus, equals: "2"}
+        labels: {pdu_id: rPDU2SensorTempHumidityStatusModule, id: rPDU2SensorTempHumidityStatusNumber}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_sensor_humidity_ratio:
+    sources:
+      - metric: rPDU2SensorTempHumidityStatusRelativeHumidity
+        when: {metric: rPDU2SensorTempHumidityStatusType, equals: "2"}
+        labels: {pdu_id: rPDU2SensorTempHumidityStatusModule, id: rPDU2SensorTempHumidityStatusNumber}
+        transforms: [{scale: 0.01}]
+        omit_lt: 0
+  snmp_pdu_sensor_health_info:
+    sources:
+      - metric: rPDU2SensorTempHumidityStatusTempStatus
+        when: {metric: rPDU2SensorTempHumidityStatusCommStatus, equals: "2"}
+        enum: apc_sensor_status
+        labels: {pdu_id: rPDU2SensorTempHumidityStatusModule, id: rPDU2SensorTempHumidityStatusNumber}
+        transforms: [{constant_label: {type: temperature}}]
+      - metric: rPDU2SensorTempHumidityStatusHumidityStatus
+        when: {metric: rPDU2SensorTempHumidityStatusType, equals: "2"}
+        enum: apc_sensor_status
+        labels: {pdu_id: rPDU2SensorTempHumidityStatusModule, id: rPDU2SensorTempHumidityStatusNumber}
+        transforms: [{constant_label: {type: humidity}}]

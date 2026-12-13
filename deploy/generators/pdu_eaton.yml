@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Eaton ePDU G2/G3 (EATON-EPDU-MIB, .534.6.6.7). Read-only: no control
+# commands, no threshold limits, no timers.
+# Every table is indexed by strappingIndex first (0 = the unit answering SNMP,
+# 1.. = daisy-chained units). Units: current, voltage mA / mV, power W / VA / VAR,
+# power factor 0.001, energy Wh, frequency 0.1 Hz, temperature 0.1 degree in the
+# unit's temperatureScale, humidity 0.1 %RH. Negative values mean "not available".
+# Environment probes are in EATON-EPDU-MIB itself (temperatureTable, humidityTable).
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  pdu_eaton_pdu_telemetry:
+    walk:
+      - 1.3.6.1.4.1.534.6.6.7.1.2.1.9    # temperatureScale
+      - 1.3.6.1.4.1.534.6.6.7.3.1.1.3    # inputFrequency
+      - 1.3.6.1.4.1.534.6.6.7.3.2.1.3    # inputVoltage
+      - 1.3.6.1.4.1.534.6.6.7.3.2.1.4    # inputVoltageThStatus
+      - 1.3.6.1.4.1.534.6.6.7.3.3.1.4    # inputCurrent
+      - 1.3.6.1.4.1.534.6.6.7.3.3.1.5    # inputCurrentThStatus
+      - 1.3.6.1.4.1.534.6.6.7.3.3.1.11   # inputCurrentPercentLoad
+      - 1.3.6.1.4.1.534.6.6.7.3.4.1.3    # inputVA
+      - 1.3.6.1.4.1.534.6.6.7.3.4.1.4    # inputWatts
+      - 1.3.6.1.4.1.534.6.6.7.3.4.1.5    # inputWh
+      - 1.3.6.1.4.1.534.6.6.7.3.4.1.7    # inputPowerFactor
+      - 1.3.6.1.4.1.534.6.6.7.3.4.1.8    # inputVAR
+      - 1.3.6.1.4.1.534.6.6.7.3.5.1.3    # inputTotalVA
+      - 1.3.6.1.4.1.534.6.6.7.3.5.1.4    # inputTotalWatts
+      - 1.3.6.1.4.1.534.6.6.7.3.5.1.5    # inputTotalWh
+      - 1.3.6.1.4.1.534.6.6.7.3.5.1.7    # inputTotalPowerFactor
+      - 1.3.6.1.4.1.534.6.6.7.3.5.1.8    # inputTotalVAR
+      - 1.3.6.1.4.1.534.6.6.7.5.1.1.5    # groupBreakerStatus
+      - 1.3.6.1.4.1.534.6.6.7.5.3.1.3    # groupVoltage
+      - 1.3.6.1.4.1.534.6.6.7.5.4.1.3    # groupCurrent
+      - 1.3.6.1.4.1.534.6.6.7.5.4.1.4    # groupCurrentThStatus
+      - 1.3.6.1.4.1.534.6.6.7.5.4.1.10   # groupCurrentPercentLoad
+      - 1.3.6.1.4.1.534.6.6.7.5.5.1.2    # groupVA
+      - 1.3.6.1.4.1.534.6.6.7.5.5.1.3    # groupWatts
+      - 1.3.6.1.4.1.534.6.6.7.5.5.1.4    # groupWh
+      - 1.3.6.1.4.1.534.6.6.7.5.5.1.6    # groupPowerFactor
+      - 1.3.6.1.4.1.534.6.6.7.5.5.1.7    # groupVAR
+      - 1.3.6.1.4.1.534.6.6.7.6.3.1.2    # outletVoltage
+      - 1.3.6.1.4.1.534.6.6.7.6.4.1.3    # outletCurrent
+      - 1.3.6.1.4.1.534.6.6.7.6.4.1.4    # outletCurrentThStatus
+      - 1.3.6.1.4.1.534.6.6.7.6.5.1.2    # outletVA
+      - 1.3.6.1.4.1.534.6.6.7.6.5.1.3    # outletWatts
+      - 1.3.6.1.4.1.534.6.6.7.6.5.1.4    # outletWh
+      - 1.3.6.1.4.1.534.6.6.7.6.5.1.6    # outletPowerFactor
+      - 1.3.6.1.4.1.534.6.6.7.6.5.1.7    # outletVAR
+      - 1.3.6.1.4.1.534.6.6.7.6.6.1.2    # outletControlStatus
+      - 1.3.6.1.4.1.534.6.6.7.7.1.1.3    # temperatureProbeStatus
+      - 1.3.6.1.4.1.534.6.6.7.7.1.1.4    # temperatureValue
+      - 1.3.6.1.4.1.534.6.6.7.7.1.1.5    # temperatureThStatus
+      - 1.3.6.1.4.1.534.6.6.7.7.2.1.3    # humidityProbeStatus
+      - 1.3.6.1.4.1.534.6.6.7.7.2.1.4    # humidityValue
+      - 1.3.6.1.4.1.534.6.6.7.7.2.1.5    # humidityThStatus
+    lookups:
+      - source_indexes: [strappingIndex, inputIndex, inputVoltageIndex]
+        lookup: inputVoltageMeasType
+      - source_indexes: [strappingIndex, inputIndex, inputCurrentIndex]
+        lookup: inputCurrentMeasType
+      - source_indexes: [strappingIndex, inputIndex, inputPowerIndex]
+        lookup: inputPowerMeasType
+      - source_indexes: [strappingIndex, groupIndex]
+        lookup: groupType
+
+  pdu_eaton_pdu_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                    # system
+      - 1.3.6.1.4.1.534.6.6.7.1.2.1.3    # partNumber
+      - 1.3.6.1.4.1.534.6.6.7.1.2.1.4    # serialNumber
+      - 1.3.6.1.4.1.534.6.6.7.1.2.1.5    # firmwareVersion
+      - 1.3.6.1.4.1.534.6.6.7.1.2.1.6    # unitName
+      - 1.3.6.1.4.1.534.6.6.7.3.1.1.2    # inputType
+      - 1.3.6.1.4.1.534.6.6.7.3.1.1.10   # inputFeedName
+      - 1.3.6.1.4.1.534.6.6.7.3.3.1.2    # inputCurrentMeasType
+      - 1.3.6.1.4.1.534.6.6.7.3.3.1.3    # inputCurrentCapacity
+      - 1.3.6.1.4.1.534.6.6.7.3.3.1.12   # inputPhaseDesignator
+      - 1.3.6.1.4.1.534.6.6.7.3.5.1.9    # inputPowerCapacity
+      - 1.3.6.1.4.1.534.6.6.7.5.1.1.3    # groupName
+      - 1.3.6.1.4.1.534.6.6.7.5.1.1.4    # groupType
+      - 1.3.6.1.4.1.534.6.6.7.5.1.1.6    # groupChildCount
+      - 1.3.6.1.4.1.534.6.6.7.5.3.1.2    # groupVoltageMeasType
+      - 1.3.6.1.4.1.534.6.6.7.5.4.1.2    # groupCurrentCapacity
+      - 1.3.6.1.4.1.534.6.6.7.6.1.1.3    # outletName
+      - 1.3.6.1.4.1.534.6.6.7.6.1.1.5    # outletType
+      - 1.3.6.1.4.1.534.6.6.7.6.1.1.7    # outletPhaseID
+      - 1.3.6.1.4.1.534.6.6.7.6.4.1.2    # outletCurrentCapacity
+      - 1.3.6.1.4.1.534.6.6.7.6.6.1.9    # outletControlSwitchable
+      - 1.3.6.1.4.1.534.6.6.7.7.1.1.2    # temperatureName
+      - 1.3.6.1.4.1.534.6.6.7.7.1.1.3    # temperatureProbeStatus
+      - 1.3.6.1.4.1.534.6.6.7.7.2.1.2    # humidityName
+      - 1.3.6.1.4.1.534.6.6.7.7.2.1.3    # humidityProbeStatus
+    # Keyed by OID: several of these names (serialNumber, outletName, ...) also
+    # exist in other MIBs, and a name key would retype the wrong node.
+    overrides:
+      1.3.6.1.4.1.534.6.6.7.1.2.1.3: {type: DisplayString}  # partNumber
+      1.3.6.1.4.1.534.6.6.7.1.2.1.4: {type: DisplayString}  # serialNumber
+      1.3.6.1.4.1.534.6.6.7.1.2.1.5: {type: DisplayString}  # firmwareVersion
+      1.3.6.1.4.1.534.6.6.7.1.2.1.6: {type: DisplayString}  # unitName
+      1.3.6.1.4.1.534.6.6.7.3.1.1.10: {type: DisplayString}  # inputFeedName
+      1.3.6.1.4.1.534.6.6.7.3.3.1.12: {type: DisplayString}  # inputPhaseDesignator
+      1.3.6.1.4.1.534.6.6.7.5.1.1.3: {type: DisplayString}  # groupName
+      1.3.6.1.4.1.534.6.6.7.6.1.1.3: {type: DisplayString}  # outletName
+      1.3.6.1.4.1.534.6.6.7.7.1.1.2: {type: DisplayString}  # temperatureName
+      1.3.6.1.4.1.534.6.6.7.7.2.1.2: {type: DisplayString}  # humidityName

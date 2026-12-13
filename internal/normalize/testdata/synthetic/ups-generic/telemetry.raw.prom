@@ -1,0 +1,75 @@
+# Synthetic UPS-MIB telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# ups_generic_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="ups_generic_telemetry",vendor="ups_generic"} 0.001319583
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="ups_generic_telemetry"} 0.001020542
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="ups_generic_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="ups_generic_telemetry"} 10
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="ups_generic_telemetry"} 39
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="ups_generic_telemetry"} 0.000930375
+# TYPE upsAlarmsPresent gauge
+upsAlarmsPresent 2
+# TYPE upsBatteryCurrent gauge
+upsBatteryCurrent -35
+# TYPE upsBatteryStatus gauge
+upsBatteryStatus 3
+# TYPE upsBatteryTemperature gauge
+upsBatteryTemperature 27
+# TYPE upsBatteryVoltage gauge
+upsBatteryVoltage 2724
+# TYPE upsBypassFrequency gauge
+upsBypassFrequency 0
+# TYPE upsBypassVoltage gauge
+upsBypassVoltage{upsBypassLineIndex="1"} 0
+upsBypassVoltage{upsBypassLineIndex="2"} 0
+upsBypassVoltage{upsBypassLineIndex="3"} 0
+# TYPE upsEstimatedChargeRemaining gauge
+upsEstimatedChargeRemaining 41
+# TYPE upsEstimatedMinutesRemaining gauge
+upsEstimatedMinutesRemaining 12
+# TYPE upsInputCurrent gauge
+upsInputCurrent{upsInputLineIndex="1"} 0
+upsInputCurrent{upsInputLineIndex="2"} 0
+upsInputCurrent{upsInputLineIndex="3"} 0
+# TYPE upsInputFrequency gauge
+upsInputFrequency{upsInputLineIndex="1"} 499
+upsInputFrequency{upsInputLineIndex="2"} 499
+upsInputFrequency{upsInputLineIndex="3"} 500
+# TYPE upsInputTruePower gauge
+upsInputTruePower{upsInputLineIndex="1"} 0
+upsInputTruePower{upsInputLineIndex="2"} 0
+upsInputTruePower{upsInputLineIndex="3"} 0
+# TYPE upsInputVoltage gauge
+upsInputVoltage{upsInputLineIndex="1"} 0
+upsInputVoltage{upsInputLineIndex="2"} 0
+upsInputVoltage{upsInputLineIndex="3"} 0
+# TYPE upsOutputCurrent gauge
+upsOutputCurrent{upsOutputLineIndex="1"} 52
+upsOutputCurrent{upsOutputLineIndex="2"} 61
+upsOutputCurrent{upsOutputLineIndex="3"} 48
+# TYPE upsOutputFrequency gauge
+upsOutputFrequency 500
+# TYPE upsOutputPercentLoad gauge
+upsOutputPercentLoad{upsOutputLineIndex="1"} 38
+upsOutputPercentLoad{upsOutputLineIndex="2"} 45
+upsOutputPercentLoad{upsOutputLineIndex="3"} 35
+# TYPE upsOutputPower gauge
+upsOutputPower{upsOutputLineIndex="1"} 1150
+upsOutputPower{upsOutputLineIndex="2"} 1340
+upsOutputPower{upsOutputLineIndex="3"} 1050
+# TYPE upsOutputSource gauge
+upsOutputSource 5
+# TYPE upsOutputVoltage gauge
+upsOutputVoltage{upsOutputLineIndex="1"} 230
+upsOutputVoltage{upsOutputLineIndex="2"} 231
+upsOutputVoltage{upsOutputLineIndex="3"} 229
+# TYPE upsSecondsOnBattery gauge
+upsSecondsOnBattery 340
+# TYPE upsTestResultsSummary gauge
+upsTestResultsSummary 1

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: example
+display_name: Example BMC
+auths:
+  - example_auth
+sysObjectID:
+  - 1.3.6.1.4.1.0
+identity:
+  product_name_oid: 1.3.6.1.4.1.0.1.1
+modules:
+  telemetry: server_example_telemetry
+  inventory: server_example_inventory

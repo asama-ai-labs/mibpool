@@ -1,0 +1,320 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+metrics:
+  snmp_switch_system_info:
+    kind: info
+    labels: [manufacturer, model, serial_number, hostname, firmware_version, location, contact, part_number, hw_rev]
+    help: >
+      Switch system identity for the managed network device (one series per switch).
+      Info metric (value always 1). Labels include hostname (sysName), manufacturer, model,
+      serial_number/service identity, firmware_version (e.g. parsed OS10 version from sysDescr),
+      location (sysLocation), contact (sysContact), part_number, and hw_rev when available.
+      Primary join key for other snmp_switch_* series on this target.
+
+  snmp_switch_chassis_info:
+    kind: info
+    labels: [id, name, descr, model, manufacturer, serial_number, service_tag, mac_address, part_number, ppid, hw_rev, firmware_version]
+    help: >
+      Physical chassis / unit inventory (ENTITY chassis class + vendor chassis table such as OS10).
+      Info metric (value always 1). Label id is the chassis index; name/descr/model/manufacturer
+      describe the enclosure; serial_number/ppid/service_tag identify the FRU; mac_address is the
+      chassis base MAC when exposed; hw_rev and firmware_version are hardware/software revisions.
+
+  snmp_switch_chassis_temp_celsius:
+    kind: gauge
+    unit: celsius
+    labels: [id]
+    help: >
+      Chassis temperature sensor reading in degrees Celsius. Label id matches snmp_switch_chassis_info.id.
+
+  snmp_switch_ethernet_info:
+    kind: info
+    labels: [if_index, name, descr, alias, mac_address, speed_mbps, capacity, card_id]
+    help: >
+      Physical Ethernet interface inventory (IF-MIB ifType ethernetCsmacd only; not LAGs/VLANs).
+      Info metric (value always 1). Labels if_index/name/descr/alias identify the port;
+      mac_address is ifPhysAddress when readable; speed_mbps is ifHighSpeed (operational speed in Mb/s);
+      capacity is nominal PHY capacity from ENTITY port description (e.g. 10GIGE/40GIGE);
+      card_id is the line-card / interface-module index from ENTITY ContainedIn → vendor card table
+      (join to snmp_switch_card_info.id). Empty card_id means no physical module mapping.
+
+  snmp_switch_transceiver_info:
+    kind: info
+    labels: [if_index, name, manufacturer, model, serial_number, hw_rev, capacity]
+    help: >
+      Pluggable optic / transceiver identity when ENTITY fills manufacturer on a physical port
+      (e.g. Mellanox or FINISAR on QSFP). Info metric (value always 1). Only ports with a non-empty
+      vendor string are emitted—copper ports and empty pluggable slots are omitted. Labels if_index/name
+      match snmp_switch_ethernet_info; capacity is parsed from ENTITY port description when present.
+      Model/serial/hw_rev appear only when the device populates those ENTITY fields.
+
+  snmp_switch_portchannel_info:
+    kind: info
+    labels: [if_index, name, descr, alias, mac_address, speed_mbps]
+    help: >
+      Port-channel / LAG interface inventory (IF-MIB ifType ieee8023adLag). Info metric (value always 1).
+      Labels if_index/name identify the aggregate interface (e.g. port-channel1). This is the LAG
+      *interface* itself; member→aggregate binding is snmp_switch_lag_info.
+
+  snmp_switch_vlan_info:
+    kind: info
+    labels: [if_index, name, descr, alias, speed_mbps]
+    help: >
+      VLAN / L2 virtual interface inventory (IF-MIB ifType l2vlan). Info metric (value always 1).
+      Labels if_index/name identify the VLAN interface (e.g. vlan3391); alias is ifAlias when set.
+
+  snmp_switch_if_oper_status:
+    kind: info
+    labels: [if_index, name, status]
+    help: >
+      Interface operational status from ifOperStatus. Info metric (value always 1).
+      Label status is normalized. Allowed status values: up, down, testing, unknown, dormant, notPresent, lowerLayerDown.
+      Applies to any IF-MIB interface (ethernet, port-channel, vlan, etc.) keyed by if_index/name.
+
+  snmp_switch_if_admin_status:
+    kind: info
+    labels: [if_index, name, status]
+    help: >
+      Interface administrative status from ifAdminStatus. Info metric (value always 1).
+      Label status is normalized. Allowed status values: up, down, testing. Distinct from oper_status (desired vs actual).
+
+  snmp_switch_if_in_octets:
+    kind: counter
+    unit: octets
+    labels: [if_index, name]
+    help: >
+      Cumulative inbound octet counter for an interface (ifHCInOctets). Counter; unit octets.
+      Labels if_index/name identify the interface. Use rate() for bandwidth.
+
+  snmp_switch_if_out_octets:
+    kind: counter
+    unit: octets
+    labels: [if_index, name]
+    help: >
+      Cumulative outbound octet counter for an interface (ifHCOutOctets). Counter; unit octets.
+      Labels if_index/name identify the interface. Use rate() for bandwidth.
+
+  snmp_switch_if_in_errors:
+    kind: counter
+    labels: [if_index, name]
+    help: >
+      Cumulative inbound error packet counter for an interface (ifInErrors). Counter.
+      Rising rate indicates receive-side layer-1/2 problems.
+
+  snmp_switch_if_out_errors:
+    kind: counter
+    labels: [if_index, name]
+    help: >
+      Cumulative outbound error packet counter for an interface (ifOutErrors). Counter.
+      Rising rate indicates transmit-side problems.
+
+  snmp_switch_if_in_discards:
+    kind: counter
+    labels: [if_index, name]
+    help: >
+      Cumulative inbound discarded packet counter (ifInDiscards). Counter.
+      Discards are packets dropped without error (e.g. congestion / ACL).
+
+  snmp_switch_if_out_discards:
+    kind: counter
+    labels: [if_index, name]
+    help: >
+      Cumulative outbound discarded packet counter (ifOutDiscards). Counter.
+      Discards are packets dropped without error (e.g. congestion / ACL).
+
+  snmp_switch_psu_info:
+    kind: info
+    labels: [id, name, descr, type, model, part_number, service_tag, ppid, serial_number, hw_rev]
+    help: >
+      Switch power supply inventory (vendor PSU table, or ENTITY-MIB powerSupply entities).
+      Info metric (value always 1). Label id is the PSU index and matches snmp_switch_psu_health_info.id;
+      type is normalized. Allowed type values: unknown, ac, dc.
+      ppid/serial_number/part_number identify the FRU; hw_rev is the hardware revision when available.
+
+  snmp_switch_psu_health_info:
+    kind: info
+    labels: [id, name, health]
+    help: >
+      Switch power supply operational health. Info metric (value always 1).
+      Label id matches snmp_switch_psu_info.id; health is normalized. Allowed health values: OK, Warning, Critical, Unknown, NotPresent.
+
+  snmp_switch_fan_info:
+    kind: info
+    labels: [id, tray_id, name, descr, serial_number]
+    help: >
+      Individual cooling fan inventory. Info metric (value always 1).
+      Label id is the fan index and matches snmp_switch_fan_health_info.id; tray_id is the containing
+      fan tray (snmp_switch_fan_tray_info.id, or the parent ENTITY index).
+
+  snmp_switch_fan_tray_info:
+    kind: info
+    labels: [id, name, descr, ppid, serial_number, service_tag, hw_rev]
+    help: >
+      Fan tray / fan module FRU inventory. Info metric (value always 1).
+      Label id is the tray index; ppid/serial_number identify the FRU; hw_rev when present.
+
+  snmp_switch_fan_health_info:
+    kind: info
+    labels: [id, name, health]
+    help: >
+      Individual fan operational health. Info metric (value always 1).
+      Label id matches snmp_switch_fan_info.id; health is normalized. Allowed health values: OK, Warning, Critical, Unknown, NotPresent.
+
+  snmp_switch_fan_tray_health_info:
+    kind: info
+    labels: [id, health]
+    help: >
+      Fan tray operational health. Info metric (value always 1).
+      Label id matches snmp_switch_fan_tray_info.id; health is normalized. Allowed health values: OK, Warning, Critical, Unknown, NotPresent.
+
+  snmp_switch_card_info:
+    kind: info
+    labels: [id, chassis_id, name, description, type, part_number, service_tag, ppid, manufacturer, model, serial_number, hw_rev]
+    help: >
+      Line card / interface module inventory (vendor card table + ENTITY module enrichment).
+      Info metric (value always 1). Label id is the card index (join target for ethernet card_id);
+      chassis_id is the parent chassis; type is a normalized Os10ProcessorCardType token (e.g. s4148Ton, s4048on, z9100on;
+      full vendor table has 30+ model codes — unknown numeric codes pass through unchanged).
+      description/name/model/manufacturer/part_number/ppid/service_tag/hw_rev describe the FRU.
+
+  snmp_switch_card_health_info:
+    kind: info
+    labels: [id, chassis_id, health]
+    help: >
+      Line card / interface module operational health. Info metric (value always 1).
+      Labels id/chassis_id match snmp_switch_card_info; health is normalized. Allowed health values: OK, Warning, Critical, Unknown, NotPresent.
+
+  snmp_switch_card_temp_celsius:
+    kind: gauge
+    unit: celsius
+    labels: [id, chassis_id]
+    help: >
+      Line card / interface module temperature in degrees Celsius.
+      Labels id/chassis_id match snmp_switch_card_info.
+
+  snmp_switch_if_fcs_errors:
+    kind: counter
+    labels: [if_index]
+    help: >
+      Cumulative EtherLike FCS (frame check sequence) error counter (dot3StatsFCSErrors).
+      Counter keyed by if_index. Rising rate indicates layer-1 corruption on the link.
+
+  snmp_switch_if_alignment_errors:
+    kind: counter
+    labels: [if_index]
+    help: >
+      Cumulative EtherLike alignment error counter (dot3StatsAlignmentErrors).
+      Counter keyed by if_index. Rising rate indicates framing/alignment problems.
+
+  snmp_switch_cpu_load:
+    kind: gauge
+    unit: percent
+    labels: [id, name]
+    help: >
+      Control-plane CPU load percentage (0–100): HOST-RESOURCES hrProcessorLoad, or the vendor
+      CPU table (Cisco cpmCPUTotal5minRev, Juniper jnxOperatingCPU). Label id is the processor
+      index in that table (for HOST-RESOURCES, see snmp_switch_processor_info); name describes it when known.
+
+  snmp_switch_memory_used_bytes:
+    kind: gauge
+    unit: bytes
+    labels: [id, name]
+    help: >
+      Control-plane memory in use, in bytes, from the vendor memory table (Cisco cpmCPUMemoryUsed,
+      Juniper jnxOperatingBuffer × jnxOperatingMemory). Label id matches snmp_switch_cpu_load.id for the
+      same processor. Switches that report RAM through HOST-RESOURCES use snmp_switch_storage_used_bytes instead.
+
+  snmp_switch_memory_free_bytes:
+    kind: gauge
+    unit: bytes
+    labels: [id, name]
+    help: >
+      Control-plane memory free, in bytes, from the vendor memory table. Labels match
+      snmp_switch_memory_used_bytes; used + free is the total.
+
+  snmp_switch_temp_celsius:
+    kind: gauge
+    unit: celsius
+    labels: [id, name]
+    help: >
+      Temperature sensor reading in degrees Celsius, one series per sensor (ENTITY-SENSOR-MIB,
+      CISCO-ENTITY-SENSOR-MIB or Juniper jnxOperatingTemp). Label id is the sensor index in the
+      source table; name is the sensor or component name.
+
+  snmp_switch_loadavg:
+    kind: gauge
+    labels: [id, period]
+    help: >
+      Control-plane load average from UCD-SNMP laLoadFloat. Gauge (unitless average).
+      Label period is normalized. Allowed period values: 1m, 5m, 15m. Label id is the laTable index.
+
+  snmp_switch_processor_info:
+    kind: info
+    labels: [id, name, type]
+    help: >
+      HOST-RESOURCES processor device inventory (hrDeviceProcessor). Info metric (value always 1).
+      Label id is hrDeviceIndex; name is the CPU description; type is normalized. Allowed type values: processor, diskStorage, coprocessor.
+
+  snmp_switch_memory_info:
+    kind: info
+    labels: [id, name, type, size_bytes]
+    help: >
+      Physical RAM inventory from HOST-RESOURCES (hrStorageType ram only). Info metric (value always 1).
+      Label type is normalized. Allowed type values: other, ram, virtualMemory, fixedDisk, removableDisk, networkDisk (this metric keeps type=ram only).
+      Label size_bytes is total physical memory size as a string (units × allocation units).
+      Also duplicated under snmp_switch_storage_info for the same hrStorageIndex.
+
+  snmp_switch_storage_info:
+    kind: info
+    labels: [id, name, type, size_bytes]
+    help: >
+      HOST-RESOURCES storage inventory for all hrStorage* entries (RAM, virtual memory, fixed disks,
+      mount points, etc.) plus physical disks also emitted as snmp_switch_disk_info.
+      Info metric (value always 1). Label type is normalized hrStorageType. Allowed type values: other, ram, virtualMemory, fixedDisk, removableDisk, networkDisk.
+      size_bytes is total size as a label string. Used capacity is snmp_switch_storage_used_bytes
+      on telemetry (same id).
+
+  snmp_switch_disk_info:
+    kind: info
+    labels: [id, name, type, size_bytes]
+    help: >
+      Physical disk inventory from HOST-RESOURCES hrDiskStorage (e.g. SCSI disk), excluding LVM volumes.
+      Info metric (value always 1). Label size_bytes is capacity; type is normalized. Allowed type values: processor, diskStorage, coprocessor (physical disks use diskStorage).
+      Also duplicated into snmp_switch_storage_info for unified storage views.
+
+  snmp_switch_storage_used_bytes:
+    kind: gauge
+    unit: bytes
+    labels: [id]
+    help: >
+      Used storage in bytes for an hrStorage entry (hrStorageUsed × hrStorageAllocationUnits).
+      Label id matches snmp_switch_storage_info.id. Gauge; compare to size_bytes on the info metric
+      for utilization.
+
+  snmp_switch_lldp_neighbor_info:
+    kind: info
+    labels: [local_port, local_port_id, remote_index, remote_chassis_id, remote_chassis_id_type, remote_port_id, remote_port_id_type, remote_port_desc, remote_sys_name]
+    help: >
+      LLDP remote neighbor adjacency. Info metric (value always 1).
+      Label local_port is the LLDP local port number; local_port_id is the human interface name
+      (e.g. ethernet1/1/26 from lldpLocPortId); remote_* describe the neighbor chassis/port/system. remote_chassis_id and remote_port_id are
+      decoded by their LLDP subtype (remote_*_id_type: macAddress → AA:BB:CC:DD:EE:FF, networkAddress → IP,
+      interfaceName/local/... → text); a value of unknown type or non-printable bytes stays hex (0x…).
+
+  snmp_switch_lag_info:
+    kind: info
+    labels: [if_index, lag_if_index, actor_oper_key, attached_agg_id]
+    help: >
+      IEEE 802.3ad LAG membership: physical member interface → port-channel aggregate.
+      Info metric (value always 1). Label if_index is the member; lag_if_index is the port-channel
+      ifIndex (join to snmp_switch_portchannel_info); actor_oper_key and attached_agg_id are LACP keys.
+      Rows not in a lag (oper key 0 / no matching aggregate) are omitted.
+
+  snmp_switch_fdb_entry_info:
+    kind: info
+    labels: [vlan, mac_address, port, status]
+    help: >
+      Q-BRIDGE forwarding database entry (VLAN + MAC → bridge port). Info metric (value always 1).
+      Labels vlan and mac_address are the FDB key; port is the bridge port number; status is normalized from
+      dot1qTpFdbStatus. Allowed status values: other, invalid, learned, self, mgmt.

@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Panduit G5 (.19536.10). Numeric OIDs: ident .10.1.1, input .10.1.2, group .10.1.3.
+# P36E09M is MS: no per-outlet meter. Do not walk outlet current, watts, or VA.
+# Walk outlet control status only. No threshold columns and no control commands.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  pdu_panduit_g5_telemetry:
+    walk:
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.2   # pdug5InputFrequency
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.4   # pdug5InputPowerVA
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.5   # pdug5InputPowerWatts
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.6   # pdug5InputTotalEnergy
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.8   # pdug5InputResettableEnergy
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.9   # pdug5InputPowerFactor
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.10  # pdug5InputPowerVAR
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.11  # pdug5InputTotalCurrent
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.3   # pdug5InputPhaseVoltage
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.11  # pdug5InputPhaseCurrent
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.19  # pdug5InputPhasePowerVA
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.20  # pdug5InputPhasePowerWatts
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.21  # pdug5InputPhasePowerWattHour
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.23  # pdug5InputPhasePowerFactor
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.24  # pdug5InputPhasePowerVAR
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.2   # pdug5GroupName
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.3   # pdug5GroupType
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.5   # pdug5GroupVoltage
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.12  # pdug5GroupCurrent
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.19  # pdug5GroupPowerVA
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.20  # pdug5GroupPowerWatts
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.21  # pdug5GroupPowerWattHour
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.23  # pdug5GroupPowerFactor
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.24  # pdug5GroupPowerVAR
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.26  # pdug5GroupBreakerStatus
+      - 1.3.6.1.4.1.19536.10.1.5.2.1.1   # pdug5OutletControlStatus
+
+  pdu_panduit_g5_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                    # system
+      - 1.3.6.1.4.1.19536.10.1.1.2.1.3   # pdug5Model
+      - 1.3.6.1.4.1.19536.10.1.1.2.1.4   # pdug5Manufacturer
+      - 1.3.6.1.4.1.19536.10.1.1.2.1.5   # pdug5FirmwareVersion
+      - 1.3.6.1.4.1.19536.10.1.1.2.1.17  # pdug5HWVersion
+      - 1.3.6.1.4.1.19536.10.1.1.2.1.7   # pdug5PartNumber
+      - 1.3.6.1.4.1.19536.10.1.1.2.1.8   # pdug5SerialNumber
+      - 1.3.6.1.4.1.19536.10.1.2.1.1.1   # pdug5InputType
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.2   # pdug5InputPhaseVoltageMeasType
+      - 1.3.6.1.4.1.19536.10.1.2.2.1.10  # pdug5InputPhaseCurrentRating
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.2   # pdug5GroupName
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.3   # pdug5GroupType
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.4   # pdug5GroupVoltageMeasType
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.11  # pdug5groupCurrentRating
+      - 1.3.6.1.4.1.19536.10.1.3.1.1.25  # pdug5GroupOutletCount
+      - 1.3.6.1.4.1.19536.10.1.5.1.1.2   # pdug5OutletName
+      - 1.3.6.1.4.1.19536.10.1.5.1.1.3   # pdug5OutletType
+      - 1.3.6.1.4.1.19536.10.1.5.1.1.4   # pdug5OutletCurrentRating
+      - 1.3.6.1.4.1.19536.10.1.5.1.1.18  # pdug5OutletBranch
+      - 1.3.6.1.4.1.19536.10.1.5.2.1.8   # pdug5OutletControlSwitchable

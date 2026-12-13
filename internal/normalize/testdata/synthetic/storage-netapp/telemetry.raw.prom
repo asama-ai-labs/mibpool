@@ -1,0 +1,130 @@
+# Synthetic netapp telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# storage_netapp_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE aggrName gauge
+aggrName{aggrIndex="1",aggrName="aggr0_n1",aggrStatus="raid_dp, aggr, normal"} 1
+aggrName{aggrIndex="2",aggrName="aggr1_data",aggrStatus="raid_dp, aggr, degraded"} 1
+# TYPE aggrState gauge
+aggrState{aggrIndex="1",aggrName="aggr0_n1",aggrState="online",aggrStatus="raid_dp, aggr, normal"} 1
+aggrState{aggrIndex="2",aggrName="aggr1_data",aggrState="online",aggrStatus="raid_dp, aggr, degraded"} 1
+# TYPE aggrStatus gauge
+aggrStatus{aggrIndex="1",aggrName="aggr0_n1",aggrStatus="raid_dp, aggr, normal"} 1
+aggrStatus{aggrIndex="2",aggrName="aggr1_data",aggrStatus="raid_dp, aggr, degraded"} 1
+# TYPE cDOTMiscGlobalStatus gauge
+cDOTMiscGlobalStatus{cDOTMiscNodeName="fas-cl01-01"} 3
+cDOTMiscGlobalStatus{cDOTMiscNodeName="fas-cl01-02"} 5
+# TYPE df64AvailKBytes gauge
+df64AvailKBytes{dfFileSys="/vol/vol0/",dfIndex="4",dfType="2",dfVserver="fas-cl01-01"} 1.2e+08
+df64AvailKBytes{dfFileSys="/vol/vol0/.snapshot",dfIndex="5",dfType="2",dfVserver="fas-cl01-01"} 7e+06
+df64AvailKBytes{dfFileSys="/vol/vol_data1/",dfIndex="6",dfType="2",dfVserver="svm_nas"} 2.097152e+07
+df64AvailKBytes{dfFileSys="/vol/vol_data1/.snapshot",dfIndex="7",dfType="2",dfVserver="svm_nas"} 5.24288e+07
+df64AvailKBytes{dfFileSys="aggr0_n1",dfIndex="1",dfType="3",dfVserver=""} 1e+08
+df64AvailKBytes{dfFileSys="aggr0_n1/.snapshot",dfIndex="2",dfType="3",dfVserver=""} 0
+df64AvailKBytes{dfFileSys="aggr1_data",dfIndex="3",dfType="3",dfVserver=""} 8e+09
+# TYPE df64TotalKBytes gauge
+df64TotalKBytes{dfFileSys="/vol/vol0/",dfIndex="4",dfType="2",dfVserver="fas-cl01-01"} 1.6e+08
+df64TotalKBytes{dfFileSys="/vol/vol0/.snapshot",dfIndex="5",dfType="2",dfVserver="fas-cl01-01"} 8e+06
+df64TotalKBytes{dfFileSys="/vol/vol_data1/",dfIndex="6",dfType="2",dfVserver="svm_nas"} 1.048576e+09
+df64TotalKBytes{dfFileSys="/vol/vol_data1/.snapshot",dfIndex="7",dfType="2",dfVserver="svm_nas"} 5.24288e+07
+df64TotalKBytes{dfFileSys="aggr0_n1",dfIndex="1",dfType="3",dfVserver=""} 1.5e+09
+df64TotalKBytes{dfFileSys="aggr0_n1/.snapshot",dfIndex="2",dfType="3",dfVserver=""} 0
+df64TotalKBytes{dfFileSys="aggr1_data",dfIndex="3",dfType="3",dfVserver=""} 2e+10
+# TYPE df64UsedKBytes gauge
+df64UsedKBytes{dfFileSys="/vol/vol0/",dfIndex="4",dfType="2",dfVserver="fas-cl01-01"} 4e+07
+df64UsedKBytes{dfFileSys="/vol/vol0/.snapshot",dfIndex="5",dfType="2",dfVserver="fas-cl01-01"} 1e+06
+df64UsedKBytes{dfFileSys="/vol/vol_data1/",dfIndex="6",dfType="2",dfVserver="svm_nas"} 1.02760448e+09
+df64UsedKBytes{dfFileSys="/vol/vol_data1/.snapshot",dfIndex="7",dfType="2",dfVserver="svm_nas"} 0
+df64UsedKBytes{dfFileSys="aggr0_n1",dfIndex="1",dfType="3",dfVserver=""} 1.4e+09
+df64UsedKBytes{dfFileSys="aggr0_n1/.snapshot",dfIndex="2",dfType="3",dfVserver=""} 0
+df64UsedKBytes{dfFileSys="aggr1_data",dfIndex="3",dfType="3",dfVserver=""} 1.2e+10
+# TYPE dfFileSys gauge
+dfFileSys{dfFileSys="/vol/vol0/",dfIndex="4",dfType="2",dfVserver="fas-cl01-01"} 1
+dfFileSys{dfFileSys="/vol/vol0/.snapshot",dfIndex="5",dfType="2",dfVserver="fas-cl01-01"} 1
+dfFileSys{dfFileSys="/vol/vol_data1/",dfIndex="6",dfType="2",dfVserver="svm_nas"} 1
+dfFileSys{dfFileSys="/vol/vol_data1/.snapshot",dfIndex="7",dfType="2",dfVserver="svm_nas"} 1
+dfFileSys{dfFileSys="aggr0_n1",dfIndex="1",dfType="3",dfVserver=""} 1
+dfFileSys{dfFileSys="aggr0_n1/.snapshot",dfIndex="2",dfType="3",dfVserver=""} 1
+dfFileSys{dfFileSys="aggr1_data",dfIndex="3",dfType="3",dfVserver=""} 1
+# TYPE dfType gauge
+dfType{dfFileSys="/vol/vol0/",dfIndex="4",dfType="2",dfVserver="fas-cl01-01"} 2
+dfType{dfFileSys="/vol/vol0/.snapshot",dfIndex="5",dfType="2",dfVserver="fas-cl01-01"} 2
+dfType{dfFileSys="/vol/vol_data1/",dfIndex="6",dfType="2",dfVserver="svm_nas"} 2
+dfType{dfFileSys="/vol/vol_data1/.snapshot",dfIndex="7",dfType="2",dfVserver="svm_nas"} 2
+dfType{dfFileSys="aggr0_n1",dfIndex="1",dfType="3",dfVserver=""} 3
+dfType{dfFileSys="aggr0_n1/.snapshot",dfIndex="2",dfType="3",dfVserver=""} 3
+dfType{dfFileSys="aggr1_data",dfIndex="3",dfType="3",dfVserver=""} 3
+# TYPE dfVserver gauge
+dfVserver{dfFileSys="/vol/vol0/",dfIndex="4",dfType="2",dfVserver="fas-cl01-01"} 1
+dfVserver{dfFileSys="/vol/vol0/.snapshot",dfIndex="5",dfType="2",dfVserver="fas-cl01-01"} 1
+dfVserver{dfFileSys="/vol/vol_data1/",dfIndex="6",dfType="2",dfVserver="svm_nas"} 1
+dfVserver{dfFileSys="/vol/vol_data1/.snapshot",dfIndex="7",dfType="2",dfVserver="svm_nas"} 1
+dfVserver{dfFileSys="aggr0_n1",dfIndex="1",dfType="3",dfVserver=""} 1
+dfVserver{dfFileSys="aggr0_n1/.snapshot",dfIndex="2",dfType="3",dfVserver=""} 1
+dfVserver{dfFileSys="aggr1_data",dfIndex="3",dfType="3",dfVserver=""} 1
+# TYPE diskActiveCount gauge
+diskActiveCount 44
+# TYPE diskFailedCount gauge
+diskFailedCount 1
+# TYPE diskPrefailedCount gauge
+diskPrefailedCount 0
+# TYPE diskReconstructingCount gauge
+diskReconstructingCount 1
+# TYPE diskSpareCount gauge
+diskSpareCount 2
+# TYPE diskTotalCount gauge
+diskTotalCount 48
+# TYPE enclContactState gauge
+enclContactState{enclChannelShelfAddr="1.10",enclIndex="1"} 3
+enclContactState{enclChannelShelfAddr="1.11",enclIndex="2"} 4
+# TYPE misc64DiskReadBytes gauge
+misc64DiskReadBytes 8.1234567890123e+13
+# TYPE misc64DiskWriteBytes gauge
+misc64DiskWriteBytes 4.5678901234567e+13
+# TYPE miscGlobalStatus gauge
+miscGlobalStatus 4
+# TYPE miscGlobalStatusMessage gauge
+miscGlobalStatusMessage{miscGlobalStatusMessage="/vol/vol_data1 is full (using or reserving 98% of space and 0% of inodes)."} 1
+# TYPE nodeEnvFailedFanCount gauge
+nodeEnvFailedFanCount{nodeName="fas-cl01-01"} 0
+nodeEnvFailedFanCount{nodeName="fas-cl01-02"} 1
+# TYPE nodeEnvFailedPowerSupplyCount gauge
+nodeEnvFailedPowerSupplyCount{nodeName="fas-cl01-01"} 0
+nodeEnvFailedPowerSupplyCount{nodeName="fas-cl01-02"} 1
+# TYPE nodeEnvOverTemperature gauge
+nodeEnvOverTemperature{nodeName="fas-cl01-01"} 1
+nodeEnvOverTemperature{nodeName="fas-cl01-02"} 2
+# TYPE nodeHealth gauge
+nodeHealth{nodeName="fas-cl01-01"} 1
+nodeHealth{nodeName="fas-cl01-02"} 0
+# TYPE nodeNvramBatteryStatus gauge
+nodeNvramBatteryStatus{nodeName="fas-cl01-01"} 1
+nodeNvramBatteryStatus{nodeName="fas-cl01-02"} 5
+# TYPE nodeUptime gauge
+nodeUptime{nodeName="fas-cl01-01"} 8.64e+08
+nodeUptime{nodeName="fas-cl01-02"} 8.64e+08
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="storage_netapp_telemetry"} 0.002724
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="storage_netapp_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="storage_netapp_telemetry"} 23
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="storage_netapp_telemetry"} 88
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="storage_netapp_telemetry"} 0.002467708
+# TYPE volName gauge
+volName{volIndex="1",volName="vol0",volStatus="raid_dp, flex, root",volVserver="fas-cl01-01"} 1
+volName{volIndex="2",volName="vol_data1",volStatus="raid_dp, flex",volVserver="svm_nas"} 1
+volName{volIndex="3",volName="vol_archive",volStatus="raid_dp, flex",volVserver="svm_nas"} 1
+# TYPE volState gauge
+volState{volIndex="1",volName="vol0",volState="online",volStatus="raid_dp, flex, root",volVserver="fas-cl01-01"} 1
+volState{volIndex="2",volName="vol_data1",volState="online",volStatus="raid_dp, flex",volVserver="svm_nas"} 1
+volState{volIndex="3",volName="vol_archive",volState="offline",volStatus="raid_dp, flex",volVserver="svm_nas"} 1
+# TYPE volStatus gauge
+volStatus{volIndex="1",volName="vol0",volStatus="raid_dp, flex, root",volVserver="fas-cl01-01"} 1
+volStatus{volIndex="2",volName="vol_data1",volStatus="raid_dp, flex",volVserver="svm_nas"} 1
+volStatus{volIndex="3",volName="vol_archive",volStatus="raid_dp, flex",volVserver="svm_nas"} 1
+# TYPE volVserver gauge
+volVserver{volIndex="1",volName="vol0",volStatus="raid_dp, flex, root",volVserver="fas-cl01-01"} 1
+volVserver{volIndex="2",volName="vol_data1",volStatus="raid_dp, flex",volVserver="svm_nas"} 1
+volVserver{volIndex="3",volName="vol_archive",volStatus="raid_dp, flex",volVserver="svm_nas"} 1

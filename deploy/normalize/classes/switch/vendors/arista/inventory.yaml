@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: arista
+module: inventory
+# Written from the MIBs; not yet validated against a live device.
+# Interfaces, ENTITY (chassis, power supplies, fans, modules), LLDP, LAG, FDB and
+# HOST-RESOURCES mappings come from the shared file.
+include:
+  - common/standard_inventory.yaml
+mappings:
+  # sysDescr: "Arista Networks EOS version 4.28.3M running on an Arista Networks DCS-7050SX3-48YC12"
+  snmp_switch_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Arista
+      fields:
+        hostname: sysName
+        sys_descr: sysDescr
+        location: sysLocation
+        contact: sysContact
+      enrich_singleton:
+        - indexes: [entPhysicalIndex]
+          keep_if_field_equals:
+            class: "3"
+          fields:
+            model: entPhysicalModelName
+            serial_number: entPhysicalSerialNum
+            hw_rev: entPhysicalHardwareRev
+            class: entPhysicalClass
+      extract:
+        - label: firmware_version
+          from: sys_descr
+          regex: 'EOS version (\S+)'
+        - label: model
+          from: sys_descr
+          regex: 'running on an? Arista Networks (\S+)'
+      drop_labels: [class]

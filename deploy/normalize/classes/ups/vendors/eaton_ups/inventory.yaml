@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: eaton_ups
+module: inventory
+mappings:
+  snmp_ups_system_info:
+    join_info:
+      singleton: true
+      fields:
+        manufacturer_raw: xupsIdentManufacturer
+        model_raw: xupsIdentModel
+        firmware_version_raw: xupsIdentSoftwareVersion
+        part_number_raw: xupsIdentPartNumber
+        serial_number_raw: xupsIdentSerialNumber
+        rated_watts: xupsConfigOutputWatts
+        hostname: sysName
+        location: sysLocation
+      # Agents pad these strings with spaces; the extract trims them.
+      extract:
+        - {label: manufacturer, from: manufacturer_raw, regex: "(.+)"}
+        - {label: model, from: model_raw, regex: "(.+)"}
+        - {label: firmware_version, from: firmware_version_raw, regex: "(.+)"}
+        - {label: serial_number, from: serial_number_raw, regex: "(.+)"}
+        - {label: part_number, from: part_number_raw, regex: "(.+)"}
+      drop_labels: [manufacturer_raw, model_raw, firmware_version_raw, serial_number_raw, part_number_raw]
+      field_enums:
+        manufacturer: ups_manufacturer

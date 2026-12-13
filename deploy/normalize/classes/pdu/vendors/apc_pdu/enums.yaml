@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # rPDU2*StatusLoadState. lowLoad is APC's configurable low-load alarm.
+  apc_load_state:
+    "1": Warning
+    "2": OK
+    "3": Warning
+    "4": Critical
+    "5": Unknown
+    lowLoad: Warning
+    normal: OK
+    nearOverload: Warning
+    overload: Critical
+    notsupported: Unknown
+  # rPDU2SensorTempHumidityStatusTempStatus / HumidityStatus.
+  apc_sensor_status:
+    "1": Unknown
+    "2": Critical
+    "3": Warning
+    "4": OK
+    "5": Warning
+    "6": Critical
+    notPresent: Unknown
+    belowMin: Critical
+    belowLow: Warning
+    normal: OK
+    aboveHigh: Warning
+    aboveMax: Critical
+  # rPDU2OutletSwitchedStatusState.
+  apc_outlet_state:
+    "1": "off"
+    "2": "on"
+    "off": "off"
+    "on": "on"
+  # Rpdu2OutletPhaseLayoutType. Line-to-line (4-6) has no single phase id.
+  apc_phase_layout:
+    "1": "1"
+    "2": "2"
+    "3": "3"
+  # rPDU2DevicePropertiesNumPhases. Three phases can be wye or delta; the MIB
+  # does not say which, so only single phase is named.
+  apc_num_phases:
+    "1": single_phase

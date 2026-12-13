@@ -1,0 +1,13 @@
+module inventory ups_generic_inventory
+module telemetry ups_generic_telemetry
+telemetry snmp_ups_alarms_active 1
+telemetry snmp_ups_battery_runtime_seconds 1
+telemetry snmp_ups_battery_status_info 1
+telemetry snmp_ups_bypass_frequency_hertz 1
+telemetry snmp_ups_bypass_voltage_volts 3
+telemetry snmp_ups_input_current_amperes 3
+telemetry snmp_ups_input_voltage_volts 3
+telemetry snmp_ups_output_current_amperes 3
+telemetry snmp_ups_output_frequency_hertz 1
+telemetry snmp_ups_output_status_info 1
+telemetry snmp_ups_output_voltage_volts 3

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+match:
+  any:
+    - product_name_regex: "ProLiant DL380 Gen10"
+overrides:
+  snmp_server_powersupply_total_consumed_watts:
+    sources:
+      - metric: cpqHePowerMeterCurrReading
+        when:
+          metric: cpqHePowerMeterSupport
+          equals: "2"
+        labels: {}

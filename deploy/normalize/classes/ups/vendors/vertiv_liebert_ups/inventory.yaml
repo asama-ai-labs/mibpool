@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: vertiv_liebert_ups
+module: inventory
+mappings:
+  # lgpAgentDevice lists the device(s) the card manages; a UPS card has one row
+  # (the first row wins otherwise). The nameplate VA / W come from the
+  # output-to-load measurement point (lgpPwrOutputToLoad, 3.5.2.1.5).
+  snmp_ups_system_info:
+    join_info:
+      singleton: true
+      fields:
+        manufacturer: lgpAgentDeviceManufacturer
+        model: lgpAgentDeviceModel
+        firmware_version: lgpAgentDeviceFirmwareVersion
+        serial_number: lgpAgentDeviceSerialNumber
+        name: lgpAgentDeviceUnitName
+        agent_firmware_version: lgpAgentIdentFirmwareVersion
+        hostname: sysName
+        location: sysLocation
+      enrich_singleton:
+        - indexes: [lgpPwrMeasurementPointIndex]
+          keep_if_field_equals:
+            point: 1.3.6.1.4.1.476.1.42.3.5.2.1.5
+          fields:
+            point: lgpPwrMeasurementPointId
+            rated_va: lgpPwrMeasurementPointNomVA
+            rated_watts: lgpPwrMeasurementPointNomW
+      drop_labels: [point]

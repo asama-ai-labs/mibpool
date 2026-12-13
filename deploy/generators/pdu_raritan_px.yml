@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Raritan PX PDU2-MIB (.13742.6). Read-only: no switchingOperation, no logs, no thresholds.
+# Telemetry walks the *SensorDecimalDigits columns: each measurement value is
+# value * 10^-digits, and the normalizer reads digits from the same scrape.
+# outletSwitchingState is SensorStateEnumeration: on(7), off(8). Do not walk switchingOperation.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  pdu_raritan_px_telemetry:
+    walk:
+      - 1.3.6.1.4.1.13742.6.3.3.3.1.2    # inletLabel
+      - 1.3.6.1.4.1.13742.6.3.3.4.1.7    # inletSensorDecimalDigits
+      - 1.3.6.1.4.1.13742.6.3.3.5.1.1    # inletPoleLine
+      - 1.3.6.1.4.1.13742.6.3.3.6.1.7    # inletPoleSensorDecimalDigits
+      - 1.3.6.1.4.1.13742.6.3.4.3.1.2    # overCurrentProtectorLabel
+      - 1.3.6.1.4.1.13742.6.3.4.4.1.7    # overCurrentProtectorSensorDecimalDigits
+      - 1.3.6.1.4.1.13742.6.3.5.3.1.2    # outletLabel
+      - 1.3.6.1.4.1.13742.6.3.5.4.1.7    # outletSensorDecimalDigits
+      - 1.3.6.1.4.1.13742.6.4.1.2.1.3    # outletSwitchingState
+      - 1.3.6.1.4.1.13742.6.5.2.3.1.3    # measurementsInletSensorState
+      - 1.3.6.1.4.1.13742.6.5.2.3.1.4    # measurementsInletSensorValue
+      - 1.3.6.1.4.1.13742.6.5.2.4.1.3    # measurementsInletPoleSensorState
+      - 1.3.6.1.4.1.13742.6.5.2.4.1.4    # measurementsInletPoleSensorValue
+      - 1.3.6.1.4.1.13742.6.5.3.3.1.3    # measurementsOverCurrentProtectorSensorState
+      - 1.3.6.1.4.1.13742.6.5.3.3.1.4    # measurementsOverCurrentProtectorSensorValue
+      - 1.3.6.1.4.1.13742.6.5.4.3.1.3    # measurementsOutletSensorState
+      - 1.3.6.1.4.1.13742.6.5.4.3.1.4    # measurementsOutletSensorValue
+
+  pdu_raritan_px_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                    # system
+      - 1.3.6.1.4.1.13742.6.3.2.1.1.2    # pduManufacturer
+      - 1.3.6.1.4.1.13742.6.3.2.1.1.3    # pduModel
+      - 1.3.6.1.4.1.13742.6.3.2.1.1.4    # pduSerialNumber
+      - 1.3.6.1.4.1.13742.6.3.2.1.1.5    # pduRatedVoltage
+      - 1.3.6.1.4.1.13742.6.3.2.1.1.6    # pduRatedCurrent
+      - 1.3.6.1.4.1.13742.6.3.2.1.1.7    # pduRatedFrequency
+      - 1.3.6.1.4.1.13742.6.3.2.1.1.8    # pduRatedVA
+      - 1.3.6.1.4.1.13742.6.3.2.2.1.13   # pduName
+      - 1.3.6.1.4.1.13742.6.3.2.3.1.6    # boardFirmwareVersion
+      - 1.3.6.1.4.1.13742.6.3.3.3.1.2    # inletLabel
+      - 1.3.6.1.4.1.13742.6.3.3.3.1.5    # inletPoleCount
+      - 1.3.6.1.4.1.13742.6.3.3.4.1.7    # inletSensorDecimalDigits
+      - 1.3.6.1.4.1.13742.6.3.3.5.1.1    # inletPoleLine
+      - 1.3.6.1.4.1.13742.6.3.3.6.1.7    # inletPoleSensorDecimalDigits
+      - 1.3.6.1.4.1.13742.6.3.4.3.1.2    # overCurrentProtectorLabel
+      - 1.3.6.1.4.1.13742.6.3.4.3.1.4    # overCurrentProtectorType
+      - 1.3.6.1.4.1.13742.6.3.4.3.1.5    # overCurrentProtectorRatedCurrent
+      - 1.3.6.1.4.1.13742.6.3.4.4.1.7    # overCurrentProtectorSensorDecimalDigits
+      - 1.3.6.1.4.1.13742.6.3.4.5.1.2    # overCurrentProtectorPoleLine
+      - 1.3.6.1.4.1.13742.6.3.5.3.1.2    # outletLabel
+      - 1.3.6.1.4.1.13742.6.3.5.3.1.7    # outletRatedCurrent
+      - 1.3.6.1.4.1.13742.6.3.5.3.1.28   # outletSwitchable
+      - 1.3.6.1.4.1.13742.6.3.5.3.1.29   # outletReceptacleDescriptor
+      - 1.3.6.1.4.1.13742.6.3.5.3.1.33   # outletPowerSource
+      - 1.3.6.1.4.1.13742.6.3.5.4.1.7    # outletSensorDecimalDigits
+      - 1.3.6.1.4.1.13742.6.3.5.5.1.1    # outletPoleLine

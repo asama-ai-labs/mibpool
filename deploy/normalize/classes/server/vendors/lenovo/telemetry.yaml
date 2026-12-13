@@ -1,0 +1,283 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: lenovo
+module: telemetry
+mappings:
+  snmp_server_chassis_health_info:
+    sources:
+      - metric: systemHealthSummarySeverity
+        enum: health
+        enum_from_label: systemHealthSummarySeverity
+        labels: {}
+
+  snmp_server_thermal_sensor_temperature:
+    sources:
+      - metric: tempReading
+        transforms:
+          - parse_float_label: tempReading
+        labels:
+          sensor_name: tempDescr
+          id: tempIndex
+          chassis_id: tempIndex
+
+  # XCC thresholds are strings in the reading's unit; "N/A" means none and is dropped.
+  snmp_server_thermal_sensor_upper_threshold_noncritical:
+    sources:
+      - metric: tempNonCritLimitHigh
+        transforms:
+          - parse_float_label: tempNonCritLimitHigh
+        labels:
+          sensor_name: tempDescr
+          id: tempIndex
+          chassis_id: tempIndex
+
+  snmp_server_thermal_sensor_upper_threshold_critical:
+    sources:
+      - metric: tempCritLimitHigh
+        transforms:
+          - parse_float_label: tempCritLimitHigh
+        labels:
+          sensor_name: tempDescr
+          id: tempIndex
+          chassis_id: tempIndex
+
+  snmp_server_thermal_sensor_upper_threshold_fatal:
+    sources:
+      - metric: tempNonRecovLimitHigh
+        transforms:
+          - parse_float_label: tempNonRecovLimitHigh
+        labels:
+          sensor_name: tempDescr
+          id: tempIndex
+          chassis_id: tempIndex
+
+  snmp_server_thermal_sensor_lower_threshold_noncritical:
+    sources:
+      - metric: tempNonCritLimitLow
+        transforms:
+          - parse_float_label: tempNonCritLimitLow
+        labels:
+          sensor_name: tempDescr
+          id: tempIndex
+          chassis_id: tempIndex
+
+  snmp_server_thermal_sensor_lower_threshold_critical:
+    sources:
+      - metric: tempCritLimitLow
+        transforms:
+          - parse_float_label: tempCritLimitLow
+        labels:
+          sensor_name: tempDescr
+          id: tempIndex
+          chassis_id: tempIndex
+
+  snmp_server_thermal_sensor_lower_threshold_fatal:
+    sources:
+      - metric: tempNonRecovLimitLow
+        transforms:
+          - parse_float_label: tempNonRecovLimitLow
+        labels:
+          sensor_name: tempDescr
+          id: tempIndex
+          chassis_id: tempIndex
+
+  snmp_server_power_voltage_upper_threshold_noncritical:
+    sources:
+      - metric: voltNonCritLimitHigh
+        transforms:
+          - parse_float_label: voltNonCritLimitHigh
+        labels:
+          name: voltDescr
+          id: voltIndex
+          chassis_id: voltIndex
+
+  snmp_server_power_voltage_upper_threshold_critical:
+    sources:
+      - metric: voltCritLimitHigh
+        transforms:
+          - parse_float_label: voltCritLimitHigh
+        labels:
+          name: voltDescr
+          id: voltIndex
+          chassis_id: voltIndex
+
+  snmp_server_power_voltage_upper_threshold_fatal:
+    sources:
+      - metric: voltNonRecovLimitHigh
+        transforms:
+          - parse_float_label: voltNonRecovLimitHigh
+        labels:
+          name: voltDescr
+          id: voltIndex
+          chassis_id: voltIndex
+
+  snmp_server_power_voltage_lower_threshold_noncritical:
+    sources:
+      - metric: voltNonCritLimitLow
+        transforms:
+          - parse_float_label: voltNonCritLimitLow
+        labels:
+          name: voltDescr
+          id: voltIndex
+          chassis_id: voltIndex
+
+  snmp_server_power_voltage_lower_threshold_critical:
+    sources:
+      - metric: voltCritLimitLow
+        transforms:
+          - parse_float_label: voltCritLimitLow
+        labels:
+          name: voltDescr
+          id: voltIndex
+          chassis_id: voltIndex
+
+  snmp_server_power_voltage_lower_threshold_fatal:
+    sources:
+      - metric: voltNonRecovLimitLow
+        transforms:
+          - parse_float_label: voltNonRecovLimitLow
+        labels:
+          name: voltDescr
+          id: voltIndex
+          chassis_id: voltIndex
+
+  snmp_server_thermal_fan_speed_rpm:
+    sources:
+      - metric: fanSpeed
+        transforms:
+          - parse_percent: true
+          - multiply_metric: fanCritLimitLow
+            join_on: [fanIndex]
+        labels:
+          fan_name: fanDescr
+          id: fanIndex
+          chassis_id: fanIndex
+
+  snmp_server_thermal_fan_health_info:
+    sources:
+      - metric: fanHealthStatus
+        enum: health
+        enum_from_label: fanHealthStatus
+        labels:
+          fan_name: fanDescr
+          id: fanIndex
+          chassis_id: fanIndex
+
+  snmp_server_thermal_sensor_health_info:
+    sources:
+      - metric: tempHealthStatus
+        enum: health
+        enum_from_label: tempHealthStatus
+        labels:
+          sensor_name: tempDescr
+          id: tempIndex
+          chassis_id: tempIndex
+
+  snmp_server_powersupply_total_consumed_watts:
+    sources:
+      - metric: fuelGaugeTotalPowerInUse
+        labels:
+          name: powerFruName
+
+  snmp_server_powersupply_power_limit_watts:
+    sources:
+      - metric: fuelGaugeSystemMaxPower
+        labels: {}
+
+  snmp_server_power_domain_consumed_watts:
+    sources:
+      - metric: fuelGaugePowerConsumptionCpu
+        transforms:
+          - constant_label:
+              domain: cpu
+        labels: {}
+      - metric: fuelGaugePowerConsumptionMemory
+        transforms:
+          - constant_label:
+              domain: memory
+        labels: {}
+      - metric: fuelGaugePowerConsumptionOther
+        transforms:
+          - constant_label:
+              domain: other
+        labels: {}
+
+  snmp_server_thermal_fan_speed_percent:
+    sources:
+      - metric: fanSpeed
+        transforms:
+          - parse_float_label: fanSpeed
+        labels:
+          fan_name: fanDescr
+          id: fanIndex
+          chassis_id: fanIndex
+
+  snmp_server_power_voltage_info:
+    join_info:
+      indexes: [voltIndex]
+      fields:
+        id: voltIndex
+        name: voltDescr
+        chassis_id: voltIndex
+
+  snmp_server_power_voltage_health_info:
+    join_info:
+      indexes: [voltIndex]
+      fields:
+        id: voltIndex
+        name: voltDescr
+        chassis_id: voltIndex
+        health: voltHealthStatus
+
+  snmp_server_power_voltage_state_info:
+    join_info:
+      indexes: [voltIndex]
+      constant_labels:
+        state: Enabled
+      fields:
+        id: voltIndex
+        name: voltDescr
+        chassis_id: voltIndex
+
+  snmp_server_power_voltage_output:
+    sources:
+      - metric: voltReading
+        transforms:
+          - parse_float_label: voltReading
+        labels:
+          name: voltDescr
+          id: voltIndex
+          chassis_id: voltIndex
+
+  snmp_server_powersupply_health_info:
+    join_info:
+      indexes: [powerIndex]
+      fields:
+        id: powerIndex
+        name: powerFruName
+        health: powerHealthStatus
+
+  snmp_server_processor_health_info:
+    join_info:
+      indexes: [cpuVpdIndex]
+      fields:
+        id: cpuVpdIndex
+        socket: cpuVpdDescription
+        health: cpuVpdHealthStatus
+
+  snmp_server_memory_health_info:
+    join_info:
+      indexes: [memoryVpdIndex]
+      fields:
+        id: memoryVpdIndex
+        slot: memoryVpdDescription
+        health: memoryHealthStatus
+
+  snmp_server_drive_health_info:
+    join_info:
+      indexes: [diskIndex]
+      fields:
+        id: diskIndex
+        name: diskFruName
+        health: diskHealthStatus

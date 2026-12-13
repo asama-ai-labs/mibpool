@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Vertiv Geist VERTIV-V5-MIB (.21239.5.2). Module names match geist_v5 profile.yaml.
+# Read-only: no pduOutletSwitchControl, no delay/PoA columns, no pduOutletMeterReset.
+# Unnamed firmware 6.3.0 columns past the 2020 MIB are not walked.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  pdu_geist_v5_telemetry:
+    walk:
+      - 1.3.6.1.4.1.21239.5.2.3.1.1.9    # pduTotalRealPower
+      - 1.3.6.1.4.1.21239.5.2.3.1.1.10   # pduTotalApparentPower
+      - 1.3.6.1.4.1.21239.5.2.3.1.1.11   # pduTotalPowerFactor
+      - 1.3.6.1.4.1.21239.5.2.3.1.1.12   # pduTotalEnergy
+      - 1.3.6.1.4.1.21239.5.2.3.2.1.4    # pduPhaseVoltage
+      - 1.3.6.1.4.1.21239.5.2.3.2.1.8    # pduPhaseCurrent
+      - 1.3.6.1.4.1.21239.5.2.3.2.1.12   # pduPhaseRealPower
+      - 1.3.6.1.4.1.21239.5.2.3.2.1.13   # pduPhaseApparentPower
+      - 1.3.6.1.4.1.21239.5.2.3.2.1.14   # pduPhasePowerFactor
+      - 1.3.6.1.4.1.21239.5.2.3.2.1.15   # pduPhaseEnergy
+      - 1.3.6.1.4.1.21239.5.2.3.3.1.4    # pduBreakerCurrent
+      - 1.3.6.1.4.1.21239.5.2.3.3.1.8    # pduBreakerVoltage
+      - 1.3.6.1.4.1.21239.5.2.3.3.1.12   # pduBreakerRealPower
+      - 1.3.6.1.4.1.21239.5.2.3.3.1.13   # pduBreakerApparentPower
+      - 1.3.6.1.4.1.21239.5.2.3.3.1.14   # pduBreakerPowerFactor
+      - 1.3.6.1.4.1.21239.5.2.3.3.1.15   # pduBreakerEnergy
+      - 1.3.6.1.4.1.21239.5.2.3.5.1.4    # pduOutletSwitchState
+      - 1.3.6.1.4.1.21239.5.2.3.6.1.4    # pduOutletMeterVoltage
+      - 1.3.6.1.4.1.21239.5.2.3.6.1.8    # pduOutletMeterCurrent
+      - 1.3.6.1.4.1.21239.5.2.3.6.1.12   # pduOutletMeterRealPower
+      - 1.3.6.1.4.1.21239.5.2.3.6.1.13   # pduOutletMeterApparentPower
+      - 1.3.6.1.4.1.21239.5.2.3.6.1.14   # pduOutletMeterPowerFactor
+      - 1.3.6.1.4.1.21239.5.2.3.6.1.15   # pduOutletMeterEnergy
+
+  pdu_geist_v5_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                    # system
+      - 1.3.6.1.4.1.21239.5.2.1.2        # productVersion
+      - 1.3.6.1.4.1.21239.5.2.1.8        # productModelNumber
+      - 1.3.6.1.4.1.21239.5.2.1.9        # productPartNumber
+      - 1.3.6.1.4.1.21239.5.2.1.10       # productSerialNumber
+      - 1.3.6.1.4.1.21239.5.2.1.15       # productManufacturer
+      - 1.3.6.1.4.1.21239.5.2.3.1.1.3    # pduMainName
+      - 1.3.6.1.4.1.21239.5.2.3.1.1.6    # pduMeterType
+      - 1.3.6.1.4.1.21239.5.2.3.1.1.7    # pduTotalName
+      - 1.3.6.1.4.1.21239.5.2.3.2.1.2    # pduPhaseName
+      - 1.3.6.1.4.1.21239.5.2.3.3.1.2    # pduBreakerName
+      - 1.3.6.1.4.1.21239.5.2.3.6.1.2    # pduOutletMeterName

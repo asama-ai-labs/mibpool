@@ -1,0 +1,448 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: eaton_pdu
+module: telemetry
+# pdu_id is strappingIndex + 1 (enum eaton_pdu_id). Inlet id is inputIndex.
+# Phase ids come from the measurement-type column of each row, not the row
+# index: current phase1-3 (3-5) and voltage phaseNtoN (2-4) are phases 1-3; a
+# single-phase row (1) is both the inlet reading and phase 1. Neutral current and
+# line-to-line voltages are not phases. Negative values mean "not available".
+mappings:
+  snmp_pdu_inlet_frequency_hertz:
+    sources:
+      - metric: inputFrequency
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.1}]
+        omit_lt: 0
+  snmp_pdu_inlet_voltage_volts:
+    sources:
+      - metric: inputVoltage
+        when: {label: inputVoltageMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_inlet_current_amperes:
+    sources:
+      - metric: inputCurrent
+        when: {label: inputCurrentMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_inlet_power_watts:
+    sources:
+      - metric: inputTotalWatts
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_inlet_power_apparent_va:
+    sources:
+      - metric: inputTotalVA
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_inlet_power_reactive_var:
+    sources:
+      - metric: inputTotalVAR
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_inlet_power_factor:
+    sources:
+      - metric: inputTotalPowerFactor
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_inlet_energy_kwh:
+    sources:
+      - metric: inputTotalWh
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_inlet_power_health_info:
+    sources:
+      - metric: inputVoltageThStatus
+        when: {label: inputVoltageMeasType, equals: "1"}
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+  snmp_pdu_phase_current_amperes:
+    sources:
+      - metric: inputCurrent
+        when: {label: inputCurrentMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+      - metric: inputCurrent
+        when: {label: inputCurrentMeasType, equals: "3"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+      - metric: inputCurrent
+        when: {label: inputCurrentMeasType, equals: "4"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}, {constant_label: {id: "2"}}]
+        omit_lt: 0
+      - metric: inputCurrent
+        when: {label: inputCurrentMeasType, equals: "5"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}, {constant_label: {id: "3"}}]
+        omit_lt: 0
+  snmp_pdu_phase_load_ratio:
+    sources:
+      - metric: inputCurrentPercentLoad
+        when: {label: inputCurrentMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.01}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+      - metric: inputCurrentPercentLoad
+        when: {label: inputCurrentMeasType, equals: "3"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.01}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+      - metric: inputCurrentPercentLoad
+        when: {label: inputCurrentMeasType, equals: "4"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.01}, {constant_label: {id: "2"}}]
+        omit_lt: 0
+      - metric: inputCurrentPercentLoad
+        when: {label: inputCurrentMeasType, equals: "5"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.01}, {constant_label: {id: "3"}}]
+        omit_lt: 0
+  snmp_pdu_phase_power_health_info:
+    sources:
+      - metric: inputCurrentThStatus
+        when: {label: inputCurrentMeasType, equals: "1"}
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{constant_label: {id: "1"}}]
+      - metric: inputCurrentThStatus
+        when: {label: inputCurrentMeasType, equals: "3"}
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{constant_label: {id: "1"}}]
+      - metric: inputCurrentThStatus
+        when: {label: inputCurrentMeasType, equals: "4"}
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{constant_label: {id: "2"}}]
+      - metric: inputCurrentThStatus
+        when: {label: inputCurrentMeasType, equals: "5"}
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{constant_label: {id: "3"}}]
+  snmp_pdu_phase_voltage_volts:
+    sources:
+      - metric: inputVoltage
+        when: {label: inputVoltageMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+      - metric: inputVoltage
+        when: {label: inputVoltageMeasType, equals: "2"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}, {constant_label: {id: "1"}}]
+        omit_lt: 0
+      - metric: inputVoltage
+        when: {label: inputVoltageMeasType, equals: "3"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}, {constant_label: {id: "2"}}]
+        omit_lt: 0
+      - metric: inputVoltage
+        when: {label: inputVoltageMeasType, equals: "4"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}, {constant_label: {id: "3"}}]
+        omit_lt: 0
+  snmp_pdu_phase_power_watts:
+    sources:
+      - metric: inputWatts
+        when: {label: inputPowerMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+      - metric: inputWatts
+        when: {label: inputPowerMeasType, equals: "2"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+      - metric: inputWatts
+        when: {label: inputPowerMeasType, equals: "3"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_phase_power_apparent_va:
+    sources:
+      - metric: inputVA
+        when: {label: inputPowerMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+      - metric: inputVA
+        when: {label: inputPowerMeasType, equals: "2"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+      - metric: inputVA
+        when: {label: inputPowerMeasType, equals: "3"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_phase_power_reactive_var:
+    sources:
+      - metric: inputVAR
+        when: {label: inputPowerMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+      - metric: inputVAR
+        when: {label: inputPowerMeasType, equals: "2"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+      - metric: inputVAR
+        when: {label: inputPowerMeasType, equals: "3"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_phase_power_factor:
+    sources:
+      - metric: inputPowerFactor
+        when: {label: inputPowerMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+      - metric: inputPowerFactor
+        when: {label: inputPowerMeasType, equals: "2"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+      - metric: inputPowerFactor
+        when: {label: inputPowerMeasType, equals: "3"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_phase_energy_kwh:
+    sources:
+      - metric: inputWh
+        when: {label: inputPowerMeasType, equals: "1"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+      - metric: inputWh
+        when: {label: inputPowerMeasType, equals: "2"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+      - metric: inputWh
+        when: {label: inputPowerMeasType, equals: "3"}
+        labels: {pdu_id: strappingIndex, inlet_id: inputIndex, id: inputPowerMeasType}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+
+  # Groups are breakers or outlet sections; userDefined(5) groups are skipped.
+  snmp_pdu_breaker_current_amperes:
+    sources:
+      - metric: groupCurrent
+        when: {label: groupType, not_equals: "5"}
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_breaker_voltage_volts:
+    sources:
+      - metric: groupVoltage
+        when: {label: groupType, not_equals: "5"}
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_breaker_power_watts:
+    sources:
+      - metric: groupWatts
+        when: {label: groupType, not_equals: "5"}
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_breaker_power_apparent_va:
+    sources:
+      - metric: groupVA
+        when: {label: groupType, not_equals: "5"}
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_breaker_power_reactive_var:
+    sources:
+      - metric: groupVAR
+        when: {label: groupType, not_equals: "5"}
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_breaker_power_factor:
+    sources:
+      - metric: groupPowerFactor
+        when: {label: groupType, not_equals: "5"}
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_breaker_energy_kwh:
+    sources:
+      - metric: groupWh
+        when: {label: groupType, not_equals: "5"}
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_breaker_load_ratio:
+    sources:
+      - metric: groupCurrentPercentLoad
+        when: {label: groupType, not_equals: "5"}
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.01}]
+        omit_lt: 0
+  snmp_pdu_breaker_power_health_info:
+    sources:
+      - metric: groupCurrentThStatus
+        when: {label: groupType, not_equals: "5"}
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, id: groupIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+  snmp_pdu_breaker_state_info:
+    join_info:
+      indexes: [strappingIndex, groupIndex]
+      fields:
+        pdu_id: strappingIndex
+        id: groupIndex
+        status: groupBreakerStatus
+      field_enums:
+        pdu_id: eaton_pdu_id
+        status: eaton_breaker_state
+      keep_if_label_in:
+        status: [closed, open]
+
+  snmp_pdu_outlet_current_amperes:
+    sources:
+      - metric: outletCurrent
+        labels: {pdu_id: strappingIndex, id: outletIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_outlet_voltage_volts:
+    sources:
+      - metric: outletVoltage
+        labels: {pdu_id: strappingIndex, id: outletIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_outlet_power_watts:
+    sources:
+      - metric: outletWatts
+        labels: {pdu_id: strappingIndex, id: outletIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_outlet_power_apparent_va:
+    sources:
+      - metric: outletVA
+        labels: {pdu_id: strappingIndex, id: outletIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_outlet_power_reactive_var:
+    sources:
+      - metric: outletVAR
+        labels: {pdu_id: strappingIndex, id: outletIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        omit_lt: 0
+  snmp_pdu_outlet_power_factor:
+    sources:
+      - metric: outletPowerFactor
+        labels: {pdu_id: strappingIndex, id: outletIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_outlet_energy_kwh:
+    sources:
+      - metric: outletWh
+        labels: {pdu_id: strappingIndex, id: outletIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_outlet_power_health_info:
+    sources:
+      - metric: outletCurrentThStatus
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, id: outletIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+  snmp_pdu_outlet_power_info:
+    join_info:
+      indexes: [strappingIndex, outletIndex]
+      fields:
+        pdu_id: strappingIndex
+        id: outletIndex
+        status: outletControlStatus
+      field_enums:
+        pdu_id: eaton_pdu_id
+        status: eaton_outlet_power
+
+  # Environment probes: only rows whose probe status is connected(1).
+  # temperatureValue is in the unit's temperatureScale (fahrenheit = 1).
+  snmp_pdu_sensor_temperature_celsius:
+    sources:
+      - metric: temperatureValue
+        when: {metric: temperatureProbeStatus, equals: "1"}
+        labels: {pdu_id: strappingIndex, id: temperatureIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms:
+          - scale: 0.1
+          - temperature_unit_metric: temperatureScale
+            fahrenheit_value: "1"
+  snmp_pdu_sensor_humidity_ratio:
+    sources:
+      - metric: humidityValue
+        when: {metric: humidityProbeStatus, equals: "1"}
+        labels: {pdu_id: strappingIndex, id: humidityIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{scale: 0.001}]
+        omit_lt: 0
+  snmp_pdu_sensor_health_info:
+    sources:
+      - metric: temperatureThStatus
+        when: {metric: temperatureProbeStatus, equals: "1"}
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, id: temperatureIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{constant_label: {type: temperature}}]
+      - metric: humidityThStatus
+        when: {metric: humidityProbeStatus, equals: "1"}
+        enum: eaton_th_status
+        labels: {pdu_id: strappingIndex, id: humidityIndex}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{constant_label: {type: humidity}}]

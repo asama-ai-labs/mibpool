@@ -1,0 +1,387 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Dell iDRAC — infrequent inventory (identity, CPU, memory, NIC, storage, FW, PSU, system state)
+# Dell iDRAC — frequent telemetry (status, thermal, power, component health)
+# Narrow walks: health/status columns + label lookups only — not full FRU tables.
+auths:
+  v2c:
+    version: 2
+    community: public
+
+modules:
+  server_dell_inventory:
+    walk:
+      # Identity / informationGroup
+      - 1.3.6.1.4.1.674.10892.5.1
+      # Chassis information
+      - 1.3.6.1.4.1.674.10892.5.4.300
+      # System state (component health bitmasks)
+      - 1.3.6.1.4.1.674.10892.5.4.200.10
+      # Firmware inventory table (explicit; also partially under .300)
+      - 1.3.6.1.4.1.674.10892.5.4.300.60
+      # Processors
+      - 1.3.6.1.4.1.674.10892.5.4.1100.30
+      # Memory devices
+      - 1.3.6.1.4.1.674.10892.5.4.1100.50
+      # Network devices
+      - 1.3.6.1.4.1.674.10892.5.4.1100.90
+      # Storage controllers / enclosures / physical disks
+      # NOTE: Walking parent .5.5.1.20 alone never reaches virtualDisk (.140) on this iDRAC.
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.140
+      # Power supplies (inventory-ish fields used for slots/ratings)
+      - 1.3.6.1.4.1.674.10892.5.4.600.12
+      # Intrusion / external batteries (1100 misc)
+      - 1.3.6.1.4.1.674.10892.5.4.1100.80
+    lookups:
+      - source_indexes: [processorDevicechassisIndex, processorDeviceIndex]
+        lookup: processorDeviceBrandName
+      - source_indexes: [memoryDevicechassisIndex, memoryDeviceIndex]
+        lookup: memoryDeviceFQDD
+      - source_indexes: [networkDeviceChassisIndex, networkDeviceIndex]
+        lookup: networkDeviceFQDD
+      - source_indexes: [physicalDiskNumber]
+        lookup: physicalDiskName
+      - source_indexes: [virtualDiskNumber]
+        lookup: virtualDiskName
+      - source_indexes: [powerSupplychassisIndex, powerSupplyIndex]
+        lookup: powerSupplyLocationName
+      - source_indexes: [firmwarechassisIndex, firmwareIndex]
+        lookup: firmwareTypeName
+    overrides:
+      memoryDeviceStatus:
+        type: EnumAsInfo
+      networkDeviceStatus:
+        type: EnumAsInfo
+      powerSupplyStatus:
+        type: EnumAsInfo
+      processorDeviceStatus:
+        type: EnumAsInfo
+      systemStateAmperageStatusCombined:
+        type: EnumAsInfo
+      systemStateBatteryStatusCombined:
+        type: EnumAsInfo
+      systemStateChassisIntrusionStatusCombined:
+        type: EnumAsInfo
+      systemStateChassisStatus:
+        type: EnumAsInfo
+      systemStateCoolingUnitStatusCombined:
+        type: EnumAsInfo
+      systemStateMemoryDeviceStatusCombined:
+        type: EnumAsInfo
+      systemStatePowerSupplyStatusCombined:
+        type: EnumAsInfo
+      systemStatePowerUnitStatusCombined:
+        type: EnumAsInfo
+      systemStateProcessorDeviceStatusCombined:
+        type: EnumAsInfo
+      systemStateTemperatureStatusCombined:
+        type: EnumAsInfo
+      systemStateVoltageStatusCombined:
+        type: EnumAsInfo
+      chassisExpressServiceCodeName:
+        type: DisplayString
+      chassisManufacturerName:
+        type: DisplayString
+      chassisModelTypeName:
+        type: DisplayString
+      chassisName:
+        type: DisplayString
+      chassisServiceTagName:
+        type: DisplayString
+      chassisSystemName:
+        type: DisplayString
+      controllerFQDD:
+        type: DisplayString
+      controllerName:
+        type: DisplayString
+      controllerSASAddress:
+        type: DisplayString
+      enclosureFQDD:
+        type: DisplayString
+      enclosureName:
+        type: DisplayString
+      enclosureSASAddress:
+        type: DisplayString
+      eventLogDateName:
+        type: DisplayString
+      eventLogRecord:
+        type: DisplayString
+      firmwareTypeName:
+        type: DisplayString
+      firmwareVersionName:
+        type: DisplayString
+      intrusionLocationName:
+        type: DisplayString
+      memoryDeviceBankLocationName:
+        type: DisplayString
+      memoryDeviceFQDD:
+        type: DisplayString
+      memoryDeviceLocationName:
+        type: DisplayString
+      memoryDeviceManufacturerName:
+        type: DisplayString
+      memoryDevicePartNumberName:
+        type: DisplayString
+      memoryDeviceSerialNumberName:
+        type: DisplayString
+      networkDeviceCurrentMACAddress:
+        type: PhysAddress48
+      networkDeviceFQDD:
+        type: DisplayString
+      networkDevicePermanentMACAddress:
+        type: PhysAddress48
+      networkDeviceProductName:
+        type: DisplayString
+      networkDeviceVendorName:
+        type: DisplayString
+      physicalDiskDisplayName:
+        type: DisplayString
+      physicalDiskFQDD:
+        type: DisplayString
+      physicalDiskManufacturer:
+        type: DisplayString
+      physicalDiskName:
+        type: DisplayString
+      physicalDiskPartNumber:
+        type: DisplayString
+      physicalDiskProductID:
+        type: DisplayString
+      physicalDiskSASAddress:
+        type: DisplayString
+      physicalDiskSerialNo:
+        type: DisplayString
+      powerSupplyFQDD:
+        type: DisplayString
+      powerSupplyLocationName:
+        type: DisplayString
+      processorDeviceBrandName:
+        type: DisplayString
+      processorDeviceFQDD:
+        type: DisplayString
+      processorDeviceManufacturerName:
+        type: DisplayString
+      processorDeviceVersionName:
+        type: DisplayString
+      racDescription:
+        type: DisplayString
+      racFirmwareVersion:
+        type: DisplayString
+      racManufacturer:
+        type: DisplayString
+      racName:
+        type: DisplayString
+      racShortName:
+        type: DisplayString
+      racURL:
+        type: DisplayString
+      racVersion:
+        type: DisplayString
+      systemBIOSManufacturerName:
+        type: DisplayString
+      systemBIOSReleaseDateName:
+        type: DisplayString
+      systemBIOSVersionName:
+        type: DisplayString
+      systemExpressServiceCode:
+        type: DisplayString
+      systemFQDN:
+        type: DisplayString
+      systemModelName:
+        type: DisplayString
+      systemNodeID:
+        type: DisplayString
+      systemRackSlot:
+        type: DisplayString
+      systemServiceTag:
+        type: DisplayString
+      systemStateAmperageStateDetails:
+        type: DisplayString
+      systemStateAmperageStatusDetails:
+        type: DisplayString
+      systemStateChassisIntrusionStateDetails:
+        type: DisplayString
+      systemStateChassisIntrusionStatusDetails:
+        type: DisplayString
+      systemStateCoolingDeviceStateDetails:
+        type: DisplayString
+      systemStateCoolingDeviceStatusDetails:
+        type: DisplayString
+      systemStateCoolingUnitStateDetails:
+        type: DisplayString
+      systemStateCoolingUnitStatusDetails:
+        type: DisplayString
+      systemStateCoolingUnitStatusList:
+        type: DisplayString
+      systemStateCoolingUnitStatusRedundancy:
+        type: DisplayString
+      systemStateMemoryDeviceStateDetails:
+        type: DisplayString
+      systemStateMemoryDeviceStatusDetails:
+        type: DisplayString
+      systemStatePowerSupplyStateDetails:
+        type: DisplayString
+      systemStatePowerSupplyStatusDetails:
+        type: DisplayString
+      systemStatePowerUnitStateDetails:
+        type: DisplayString
+      systemStatePowerUnitStatusDetails:
+        type: DisplayString
+      systemStatePowerUnitStatusList:
+        type: DisplayString
+      systemStatePowerUnitStatusRedundancy:
+        type: DisplayString
+      systemStateProcessorDeviceStatusList:
+        type: DisplayString
+      systemStateTemperatureStateDetails:
+        type: DisplayString
+      systemStateTemperatureStatisticsStateDetails:
+        type: DisplayString
+      systemStateTemperatureStatisticsStatusDetails:
+        type: DisplayString
+      systemStateTemperatureStatusDetails:
+        type: DisplayString
+      systemStateVoltageStateDetails:
+        type: DisplayString
+      systemStateVoltageStatusDetails:
+        type: DisplayString
+      virtualDiskAvailableProtocols:
+        type: DisplayString
+      virtualDiskDisplayName:
+        type: DisplayString
+      virtualDiskFQDD:
+        type: DisplayString
+      virtualDiskMediaType:
+        type: DisplayString
+      virtualDiskName:
+        type: DisplayString
+  server_dell_telemetry:
+    walk:
+      # Global status / power state
+      - 1.3.6.1.4.1.674.10892.5.2
+      # Fans (status, state, RPM)
+      - 1.3.6.1.4.1.674.10892.5.4.700.12
+      # Temperatures
+      - 1.3.6.1.4.1.674.10892.5.4.700.20
+      # Power supplies
+      - 1.3.6.1.4.1.674.10892.5.4.600.12
+      # Voltage probes
+      - 1.3.6.1.4.1.674.10892.5.4.600.20
+      # Amperage / system power consumption
+      - 1.3.6.1.4.1.674.10892.5.4.600.30
+      # Chassis intrusion sensor
+      - 1.3.6.1.4.1.674.10892.5.4.300.70
+      # Processor health (index + status + FQDD only)
+      - 1.3.6.1.4.1.674.10892.5.4.1100.30.1.2
+      - 1.3.6.1.4.1.674.10892.5.4.1100.30.1.5
+      - 1.3.6.1.4.1.674.10892.5.4.1100.30.1.26
+      # Memory health (index + status + FQDD only)
+      - 1.3.6.1.4.1.674.10892.5.4.1100.50.1.2
+      - 1.3.6.1.4.1.674.10892.5.4.1100.50.1.5
+      - 1.3.6.1.4.1.674.10892.5.4.1100.50.1.26
+      # PSU redundancy
+      - 1.3.6.1.4.1.674.10892.5.4.200.10.1.1
+      - 1.3.6.1.4.1.674.10892.5.4.200.10.1.6
+      # PCIe device health (index + status + description only)
+      - 1.3.6.1.4.1.674.10892.5.4.1100.80.1.2
+      - 1.3.6.1.4.1.674.10892.5.4.1100.80.1.5
+      - 1.3.6.1.4.1.674.10892.5.4.1100.80.1.9
+      # Network device health (index + status + FQDD only)
+      - 1.3.6.1.4.1.674.10892.5.4.1100.90.1.2
+      - 1.3.6.1.4.1.674.10892.5.4.1100.90.1.3
+      - 1.3.6.1.4.1.674.10892.5.4.1100.90.1.30
+      # Storage controller health
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.1.1.1
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.1.1.2
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.1.1.37
+      # Physical disk health / state / endurance
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.1
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.2
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.24
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.31
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.49
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.50
+      # Virtual disk health
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.140.1.1.1
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.140.1.1.2
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.140.1.1.20
+      - 1.3.6.1.4.1.674.10892.5.5.1.20.140.1.1.35
+    lookups:
+      - source_indexes: [coolingDevicechassisIndex, coolingDeviceIndex]
+        lookup: coolingDeviceLocationName
+      - source_indexes: [temperatureProbechassisIndex, temperatureProbeIndex]
+        lookup: temperatureProbeLocationName
+      - source_indexes: [powerSupplychassisIndex, powerSupplyIndex]
+        lookup: powerSupplyLocationName
+      - source_indexes: [amperageProbechassisIndex, amperageProbeIndex]
+        lookup: amperageProbeLocationName
+      - source_indexes: [voltageProbechassisIndex, voltageProbeIndex]
+        lookup: voltageProbeLocationName
+      - source_indexes: [processorDevicechassisIndex, processorDeviceIndex]
+        lookup: processorDeviceFQDD
+      - source_indexes: [memoryDevicechassisIndex, memoryDeviceIndex]
+        lookup: memoryDeviceFQDD
+      - source_indexes: [intrusionchassisIndex, intrusionIndex]
+        lookup: intrusionLocationName
+      - source_indexes: [networkDeviceChassisIndex, networkDeviceIndex]
+        lookup: networkDeviceFQDD
+      - source_indexes: [physicalDiskNumber]
+        lookup: physicalDiskName
+      - source_indexes: [virtualDiskNumber]
+        lookup: virtualDiskName
+    overrides:
+      amperageProbeStatus:
+        type: EnumAsInfo
+      coolingDeviceStatus:
+        type: EnumAsInfo
+      globalStorageStatus:
+        type: EnumAsInfo
+      globalSystemStatus:
+        type: EnumAsInfo
+      memoryDeviceStatus:
+        type: EnumAsInfo
+      networkDeviceStatus:
+        type: EnumAsInfo
+      processorDeviceStatus:
+        type: EnumAsInfo
+      powerSupplyStatus:
+        type: EnumAsInfo
+      systemLCDStatus:
+        type: EnumAsInfo
+      systemPowerState:
+        type: EnumAsInfo
+      temperatureProbeStatus:
+        type: EnumAsInfo
+      voltageProbeStatus:
+        type: EnumAsInfo
+      amperageProbeLocationName:
+        type: DisplayString
+      coolingDeviceLocationName:
+        type: DisplayString
+      intrusionLocationName:
+        type: DisplayString
+      memoryDeviceFQDD:
+        type: DisplayString
+      networkDeviceFQDD:
+        type: DisplayString
+      physicalDiskName:
+        type: DisplayString
+      processorDeviceFQDD:
+        type: DisplayString
+      powerSupplyFQDD:
+        type: DisplayString
+      powerSupplyLocationName:
+        type: DisplayString
+      temperatureProbeLocationName:
+        type: DisplayString
+      voltageProbeLocationName:
+        type: DisplayString
+      virtualDiskFQDD:
+        type: DisplayString
+      virtualDiskName:
+        type: DisplayString
+      controllerName:
+        type: DisplayString
+      pCIDeviceDescriptionName:
+        type: DisplayString

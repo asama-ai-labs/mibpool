@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# UPS-MIB (RFC 1628) only. A fallback for any UPS card that speaks the standard
+# MIB and that no vendor pack claims (Dell, MGE-era Eaton cards, Liebert cards
+# without lgpPwr, and many others). requires_oid is upsObjects rather than
+# upsIdent: some agents answer the battery/input/output groups without upsIdent.
+vendor: ups_generic
+display_name: Generic UPS (UPS-MIB)
+auths:
+  - v2c
+  - public_v2
+fallback: 10
+requires_oid: 1.3.6.1.2.1.33.1
+identity:
+  product_name_oid: 1.3.6.1.2.1.33.1.1.2.0
+modules:
+  telemetry: ups_generic_telemetry
+  inventory: ups_generic_inventory

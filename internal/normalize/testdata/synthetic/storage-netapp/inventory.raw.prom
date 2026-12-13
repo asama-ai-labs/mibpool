@@ -1,0 +1,99 @@
+# Synthetic netapp inventory scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# storage_netapp_inventory module. Replace with a sanitized capture once one is contributed.
+# TYPE aggrName gauge
+aggrName{aggrIndex="1",aggrName="aggr0_n1",aggrOwners="fas-cl01-01"} 1
+aggrName{aggrIndex="2",aggrName="aggr1_data",aggrOwners="fas-cl01-02"} 1
+# TYPE aggrOwners gauge
+aggrOwners{aggrIndex="1",aggrName="aggr0_n1",aggrOwners="fas-cl01-01"} 1
+aggrOwners{aggrIndex="2",aggrName="aggr1_data",aggrOwners="fas-cl01-02"} 1
+# TYPE aggrRaidType gauge
+aggrRaidType{aggrIndex="1",aggrName="aggr0_n1",aggrOwners="fas-cl01-01",aggrRaidType="raid_dp"} 1
+aggrRaidType{aggrIndex="2",aggrName="aggr1_data",aggrOwners="fas-cl01-02",aggrRaidType="raid_dp"} 1
+# TYPE clusterIdentityName gauge
+clusterIdentityName{clusterIdentityName="fas-cl01"} 1
+# TYPE clusterIdentitySerialNumber gauge
+clusterIdentitySerialNumber{clusterIdentitySerialNumber="1-80-000011"} 1
+# TYPE clusterIdentityUuid gauge
+clusterIdentityUuid{clusterIdentityUuid="8c1d0a3e-55aa-11eb-9b2d-00a098000001"} 1
+# TYPE enclChannelShelfAddr gauge
+enclChannelShelfAddr{enclChannelShelfAddr="1.10",enclIndex="1"} 1
+enclChannelShelfAddr{enclChannelShelfAddr="1.11",enclIndex="2"} 1
+# TYPE enclNodeName gauge
+enclNodeName{enclIndex="1",enclNodeName="fas-cl01-01"} 1
+enclNodeName{enclIndex="2",enclNodeName="fas-cl01-02"} 1
+# TYPE enclNumberDiskBays gauge
+enclNumberDiskBays{enclIndex="1"} 24
+enclNumberDiskBays{enclIndex="2"} 24
+# TYPE enclProductModel gauge
+enclProductModel{enclIndex="1",enclProductModel="NS224"} 1
+enclProductModel{enclIndex="2",enclProductModel="DS224C"} 1
+# TYPE enclProductRevision gauge
+enclProductRevision{enclIndex="1",enclProductRevision="0230"} 1
+enclProductRevision{enclIndex="2",enclProductRevision="0230"} 1
+# TYPE enclProductSerialNo gauge
+enclProductSerialNo{enclIndex="1",enclProductSerialNo="SHFFG1900000001"} 1
+enclProductSerialNo{enclIndex="2",enclProductSerialNo="SHFMS1900000002"} 1
+# TYPE enclProductVendor gauge
+enclProductVendor{enclIndex="1",enclProductVendor="NETAPP"} 1
+enclProductVendor{enclIndex="2",enclProductVendor="NETAPP"} 1
+# TYPE nodeFirmwareVersion gauge
+nodeFirmwareVersion{nodeFirmwareVersion="11.8",nodeName="fas-cl01-01"} 1
+nodeFirmwareVersion{nodeFirmwareVersion="11.8",nodeName="fas-cl01-02"} 1
+# TYPE nodeLocation gauge
+nodeLocation{nodeLocation="DC1 row 4 rack 12",nodeName="fas-cl01-01"} 1
+nodeLocation{nodeLocation="DC1 row 4 rack 12",nodeName="fas-cl01-02"} 1
+# TYPE nodeModel gauge
+nodeModel{nodeModel="AFF-A400",nodeName="fas-cl01-01"} 1
+nodeModel{nodeModel="AFF-A400",nodeName="fas-cl01-02"} 1
+# TYPE nodeProductVersion gauge
+nodeProductVersion{nodeName="fas-cl01-01",nodeProductVersion="NetApp Release 9.8P3: Thu Mar 11 09:47:21 UTC 2021"} 1
+nodeProductVersion{nodeName="fas-cl01-02",nodeProductVersion="NetApp Release 9.8P3: Thu Mar 11 09:47:21 UTC 2021"} 1
+# TYPE nodeSerialNumber gauge
+nodeSerialNumber{nodeName="fas-cl01-01",nodeSerialNumber="721900000001"} 1
+nodeSerialNumber{nodeName="fas-cl01-02",nodeSerialNumber="721900000002"} 1
+# TYPE nodeVendor gauge
+nodeVendor{nodeName="fas-cl01-01",nodeVendor="NetApp"} 1
+nodeVendor{nodeName="fas-cl01-02",nodeVendor="NetApp"} 1
+# TYPE productFirmwareVersion gauge
+productFirmwareVersion{productFirmwareVersion="11.8"} 1
+# TYPE productModel gauge
+productModel{productModel="AFF-A400"} 1
+# TYPE productSerialNum gauge
+productSerialNum{productSerialNum="721900000001"} 1
+# TYPE productVersion gauge
+productVersion{productVersion="NetApp Release 9.8P3: Thu Mar 11 09:47:21 UTC 2021"} 1
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="storage_netapp_inventory"} 0.002655667
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="storage_netapp_inventory"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="storage_netapp_inventory"} 22
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="storage_netapp_inventory"} 54
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="storage_netapp_inventory"} 0.002513375
+# TYPE sysContact gauge
+sysContact{sysContact="storage@example.net"} 1
+# TYPE sysDescr gauge
+sysDescr{sysDescr="NetApp Release 9.8P3: Thu Mar 11 09:47:21 UTC 2021"} 1
+# TYPE sysLocation gauge
+sysLocation{sysLocation="DC1 row 4 rack 12"} 1
+# TYPE sysName gauge
+sysName{sysName="fas-cl01"} 1
+# TYPE sysObjectID gauge
+sysObjectID{sysObjectID="1.3.6.1.4.1.789.2.5"} 1
+# TYPE sysUpTime gauge
+sysUpTime 1.23456789e+08
+# TYPE volAggrName gauge
+volAggrName{volAggrName="aggr0_n1",volIndex="1",volName="vol0",volVserver="fas-cl01-01"} 1
+volAggrName{volAggrName="aggr1_data",volIndex="2",volName="vol_data1",volVserver="svm_nas"} 1
+volAggrName{volAggrName="aggr1_data",volIndex="3",volName="vol_archive",volVserver="svm_nas"} 1
+# TYPE volName gauge
+volName{volIndex="1",volName="vol0",volVserver="fas-cl01-01"} 1
+volName{volIndex="2",volName="vol_data1",volVserver="svm_nas"} 1
+volName{volIndex="3",volName="vol_archive",volVserver="svm_nas"} 1
+# TYPE volVserver gauge
+volVserver{volIndex="1",volName="vol0",volVserver="fas-cl01-01"} 1
+volVserver{volIndex="2",volName="vol_data1",volVserver="svm_nas"} 1
+volVserver{volIndex="3",volName="vol_archive",volVserver="svm_nas"} 1

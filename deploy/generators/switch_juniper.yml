@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Juniper Junos (EX, QFX) switch walks for mibpool. Written from the MIBs; not yet
+# checked against a live device (see docs/MIBS.md). Module names match the juniper profile.yaml.
+#
+# Interfaces, LLDP, LAG and FDB use the standard MIBs. Hardware comes from JUNIPER-MIB:
+# jnxOperatingTable (CPU, memory, temperature, state) and jnxBox/jnxContents (inventory).
+# jnxContentsContainerIndex 2 is power supplies and 4 is fans on EX, QFX and MX.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  switch_juniper_telemetry:
+    walk:
+      # IF-MIB counters + admin/oper status
+      - 1.3.6.1.2.1.2.2.1.1      # ifIndex
+      - 1.3.6.1.2.1.2.2.1.7      # ifAdminStatus
+      - 1.3.6.1.2.1.2.2.1.8      # ifOperStatus
+      - 1.3.6.1.2.1.2.2.1.13     # ifInDiscards
+      - 1.3.6.1.2.1.2.2.1.14     # ifInErrors
+      - 1.3.6.1.2.1.2.2.1.19     # ifOutDiscards
+      - 1.3.6.1.2.1.2.2.1.20     # ifOutErrors
+      # IF-X (HC counters, names)
+      - 1.3.6.1.2.1.31.1.1.1.1   # ifName
+      - 1.3.6.1.2.1.31.1.1.1.6   # ifHCInOctets
+      - 1.3.6.1.2.1.31.1.1.1.7   # ifHCInUcastPkts
+      - 1.3.6.1.2.1.31.1.1.1.10  # ifHCOutOctets
+      - 1.3.6.1.2.1.31.1.1.1.11  # ifHCOutUcastPkts
+      - 1.3.6.1.2.1.31.1.1.1.18  # ifAlias
+      - 1.3.6.1.2.1.31.1.1.1.19  # ifCounterDiscontinuityTime
+      # EtherLike-MIB — per-port media errors
+      - 1.3.6.1.2.1.10.7.2.1.2   # dot3StatsAlignmentErrors
+      - 1.3.6.1.2.1.10.7.2.1.3   # dot3StatsFCSErrors
+      - 1.3.6.1.2.1.10.7.2.1.20  # dot3StatsSymbolErrors
+      # HOST-RESOURCES load / storage usage (size is inventory)
+      - 1.3.6.1.2.1.25.3.3.1.2   # hrProcessorLoad
+      - 1.3.6.1.2.1.25.2.3.1.4   # hrStorageAllocationUnits
+      - 1.3.6.1.2.1.25.2.3.1.6   # hrStorageUsed
+      # UCD laLoadFloat (if present)
+      - 1.3.6.1.4.1.2021.10.1.6
+      # JUNIPER-MIB jnxOperatingTable
+      - 1.3.6.1.4.1.2636.3.1.13.1.6    # jnxOperatingState
+      - 1.3.6.1.4.1.2636.3.1.13.1.7    # jnxOperatingTemp
+      - 1.3.6.1.4.1.2636.3.1.13.1.8    # jnxOperatingCPU
+      - 1.3.6.1.4.1.2636.3.1.13.1.11   # jnxOperatingBuffer
+      - 1.3.6.1.4.1.2636.3.1.13.1.15   # jnxOperatingMemory
+    lookups:
+      - source_indexes: [ifIndex]
+        lookup: 1.3.6.1.2.1.31.1.1.1.1  # ifName
+        drop_source_indexes: false
+      - source_indexes: [jnxOperatingContentsIndex, jnxOperatingL1Index, jnxOperatingL2Index, jnxOperatingL3Index]
+        lookup: 1.3.6.1.4.1.2636.3.1.13.1.5  # jnxOperatingDescr
+        drop_source_indexes: false
+    overrides:
+      ifName:
+        type: DisplayString
+      ifAlias:
+        type: DisplayString
+      ifAdminStatus:
+        type: EnumAsInfo
+      ifOperStatus:
+        type: EnumAsInfo
+      jnxOperatingDescr:
+        type: DisplayString
+
+  switch_juniper_inventory:
+    walk:
+      # SNMPv2-MIB system
+      - 1.3.6.1.2.1.1
+      # IF-MIB inventory columns
+      - 1.3.6.1.2.1.2.2.1.1      # ifIndex
+      - 1.3.6.1.2.1.2.2.1.2      # ifDescr
+      - 1.3.6.1.2.1.2.2.1.3      # ifType
+      - 1.3.6.1.2.1.2.2.1.6      # ifPhysAddress (override PhysAddress48)
+      - 1.3.6.1.2.1.31.1.1.1.1   # ifName
+      - 1.3.6.1.2.1.31.1.1.1.15  # ifHighSpeed
+      - 1.3.6.1.2.1.31.1.1.1.18  # ifAlias
+      # ENTITY-MIB physical inventory
+      - 1.3.6.1.2.1.47.1.1.1.1.2   # entPhysicalDescr
+      - 1.3.6.1.2.1.47.1.1.1.1.4   # entPhysicalContainedIn
+      - 1.3.6.1.2.1.47.1.1.1.1.5   # entPhysicalClass
+      - 1.3.6.1.2.1.47.1.1.1.1.7   # entPhysicalName
+      - 1.3.6.1.2.1.47.1.1.1.1.8   # entPhysicalHardwareRev
+      - 1.3.6.1.2.1.47.1.1.1.1.9   # entPhysicalFirmwareRev
+      - 1.3.6.1.2.1.47.1.1.1.1.10  # entPhysicalSoftwareRev
+      - 1.3.6.1.2.1.47.1.1.1.1.11  # entPhysicalSerialNum
+      - 1.3.6.1.2.1.47.1.1.1.1.12  # entPhysicalMfgName
+      - 1.3.6.1.2.1.47.1.1.1.1.13  # entPhysicalModelName
+      - 1.3.6.1.2.1.47.1.1.1.1.16  # entPhysicalIsFRU
+      # HOST-RESOURCES device/storage identity + physical sizes
+      - 1.3.6.1.2.1.25.2.3.1.2   # hrStorageType
+      - 1.3.6.1.2.1.25.2.3.1.3   # hrStorageDescr
+      - 1.3.6.1.2.1.25.2.3.1.4   # hrStorageAllocationUnits
+      - 1.3.6.1.2.1.25.2.3.1.5   # hrStorageSize
+      - 1.3.6.1.2.1.25.3.2.1.2   # hrDeviceType
+      - 1.3.6.1.2.1.25.3.2.1.3   # hrDeviceDescr
+      - 1.3.6.1.2.1.25.3.6       # hrDiskStorageTable
+      # LLDP topology. The *Subtype columns tell snmp_exporter how to render the IDs
+      # (interface name as text, MAC as an address); without them the IDs come out as hex.
+      - 1.0.8802.1.1.2.1.3.7.1.2   # lldpLocPortIdSubtype
+      - 1.0.8802.1.1.2.1.3.7.1.3   # lldpLocPortId
+      - 1.0.8802.1.1.2.1.4.1.1.4   # lldpRemChassisIdSubtype
+      - 1.0.8802.1.1.2.1.4.1.1.6   # lldpRemPortIdSubtype
+      - 1.0.8802.1.1.2.1.4.1.1.5   # lldpRemChassisId
+      - 1.0.8802.1.1.2.1.4.1.1.7   # lldpRemPortId
+      - 1.0.8802.1.1.2.1.4.1.1.8   # lldpRemPortDesc
+      - 1.0.8802.1.1.2.1.4.1.1.9   # lldpRemSysName
+      # IEEE8023-LAG / LACP
+      - 1.2.840.10006.300.43.1.1.1.1.6   # dot3adAggActorAdminKey
+      - 1.2.840.10006.300.43.1.1.2.1.1   # dot3adAggPortListPorts
+      - 1.2.840.10006.300.43.1.2.1.1.5   # dot3adAggPortActorOperKey
+      - 1.2.840.10006.300.43.1.2.1.1.13  # dot3adAggPortAttachedAggID
+      # BRIDGE-MIB base + Q-BRIDGE FDB
+      - 1.3.6.1.2.1.17.1           # dot1dBase
+      - 1.3.6.1.2.1.17.7.1.2.2.1.2 # dot1qTpFdbPort
+      - 1.3.6.1.2.1.17.7.1.2.2.1.3 # dot1qTpFdbStatus
+      # JUNIPER-MIB chassis and FRU inventory
+      - 1.3.6.1.4.1.2636.3.1.2         # jnxBoxDescr
+      - 1.3.6.1.4.1.2636.3.1.3         # jnxBoxSerialNo
+      - 1.3.6.1.4.1.2636.3.1.4         # jnxBoxRevision
+      - 1.3.6.1.4.1.2636.3.1.8.1.6     # jnxContentsDescr
+      - 1.3.6.1.4.1.2636.3.1.8.1.7     # jnxContentsSerialNo
+      - 1.3.6.1.4.1.2636.3.1.8.1.8     # jnxContentsRevision
+      - 1.3.6.1.4.1.2636.3.1.8.1.10    # jnxContentsPartNo
+    lookups:
+      - source_indexes: [ifIndex]
+        lookup: 1.3.6.1.2.1.31.1.1.1.1  # ifName
+        drop_source_indexes: false
+    overrides:
+      lldpRemChassisIdSubtype:
+        type: EnumAsInfo
+      lldpRemPortIdSubtype:
+        type: EnumAsInfo
+      ifName:
+        type: DisplayString
+      ifDescr:
+        type: DisplayString
+      ifAlias:
+        type: DisplayString
+      ifPhysAddress:
+        type: PhysAddress48
+      sysDescr:
+        type: DisplayString
+      sysName:
+        type: DisplayString
+      entPhysicalDescr:
+        type: DisplayString
+      entPhysicalName:
+        type: DisplayString
+      entPhysicalSerialNum:
+        type: DisplayString
+      entPhysicalMfgName:
+        type: DisplayString
+      entPhysicalModelName:
+        type: DisplayString
+      jnxBoxDescr:
+        type: DisplayString
+      jnxBoxSerialNo:
+        type: DisplayString
+      jnxBoxRevision:
+        type: DisplayString
+      jnxContentsDescr:
+        type: DisplayString
+      jnxContentsSerialNo:
+        type: DisplayString
+      jnxContentsRevision:
+        type: DisplayString
+      jnxContentsPartNo:
+        type: DisplayString

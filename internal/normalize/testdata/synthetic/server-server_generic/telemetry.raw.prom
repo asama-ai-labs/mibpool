@@ -1,0 +1,94 @@
+# Synthetic server_generic telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# server_generic_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE entPhySensorOperStatus gauge
+entPhySensorOperStatus{entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 1
+entPhySensorOperStatus{entPhysicalIndex="21",entPhysicalName=""} 1
+entPhySensorOperStatus{entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 1
+entPhySensorOperStatus{entPhysicalIndex="23",entPhysicalName="P12V"} 1
+entPhySensorOperStatus{entPhysicalIndex="24",entPhysicalName="P3V3"} 1
+entPhySensorOperStatus{entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 1
+entPhySensorOperStatus{entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 1
+entPhySensorOperStatus{entPhysicalIndex="27",entPhysicalName="Odd_Scale"} 1
+entPhySensorOperStatus{entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 2
+# TYPE entPhySensorPrecision gauge
+entPhySensorPrecision{entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 1
+entPhySensorPrecision{entPhysicalIndex="21",entPhysicalName=""} 0
+entPhySensorPrecision{entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 0
+entPhySensorPrecision{entPhysicalIndex="23",entPhysicalName="P12V"} 0
+entPhySensorPrecision{entPhysicalIndex="24",entPhysicalName="P3V3"} 2
+entPhySensorPrecision{entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 0
+entPhySensorPrecision{entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 2
+entPhySensorPrecision{entPhysicalIndex="27",entPhysicalName="Odd_Scale"} 0
+entPhySensorPrecision{entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 0
+# TYPE entPhySensorScaleFactor gauge
+entPhySensorScaleFactor{entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 1
+entPhySensorScaleFactor{entPhysicalIndex="21",entPhysicalName=""} 1
+entPhySensorScaleFactor{entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 1
+entPhySensorScaleFactor{entPhysicalIndex="23",entPhysicalName="P12V"} 0.001
+entPhySensorScaleFactor{entPhysicalIndex="24",entPhysicalName="P3V3"} 1
+entPhySensorScaleFactor{entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 1
+entPhySensorScaleFactor{entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 1
+entPhySensorScaleFactor{entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 1
+# TYPE entPhySensorType gauge
+entPhySensorType{entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 8
+entPhySensorType{entPhysicalIndex="21",entPhysicalName=""} 8
+entPhySensorType{entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 10
+entPhySensorType{entPhysicalIndex="23",entPhysicalName="P12V"} 4
+entPhySensorType{entPhysicalIndex="24",entPhysicalName="P3V3"} 4
+entPhySensorType{entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 6
+entPhySensorType{entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 5
+entPhySensorType{entPhysicalIndex="27",entPhysicalName="Odd_Scale"} 8
+entPhySensorType{entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 8
+# TYPE entPhySensorValue gauge
+entPhySensorValue{entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 452
+entPhySensorValue{entPhysicalIndex="21",entPhysicalName=""} 24
+entPhySensorValue{entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 9120
+entPhySensorValue{entPhysicalIndex="23",entPhysicalName="P12V"} 12096
+entPhySensorValue{entPhysicalIndex="24",entPhysicalName="P3V3"} 330
+entPhySensorValue{entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 245
+entPhySensorValue{entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 115
+entPhySensorValue{entPhysicalIndex="27",entPhysicalName="Odd_Scale"} 5
+entPhySensorValue{entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 0
+# TYPE entPhysicalClass gauge
+entPhysicalClass{entPhysicalIndex="1",entPhysicalName="Chassis"} 3
+entPhysicalClass{entPhysicalIndex="10",entPhysicalName="PSU1"} 6
+entPhysicalClass{entPhysicalIndex="11",entPhysicalName="PSU2"} 6
+entPhysicalClass{entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 8
+entPhysicalClass{entPhysicalIndex="21",entPhysicalName=""} 8
+entPhysicalClass{entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 8
+entPhysicalClass{entPhysicalIndex="23",entPhysicalName="P12V"} 8
+entPhysicalClass{entPhysicalIndex="24",entPhysicalName="P3V3"} 8
+entPhysicalClass{entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 8
+entPhysicalClass{entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 8
+entPhysicalClass{entPhysicalIndex="27",entPhysicalName="Odd_Scale"} 8
+entPhysicalClass{entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 8
+# TYPE entPhysicalDescr gauge
+entPhysicalDescr{entPhysicalDescr="12V rail",entPhysicalIndex="23",entPhysicalName="P12V"} 1
+entPhysicalDescr{entPhysicalDescr="3.3V rail",entPhysicalIndex="24",entPhysicalName="P3V3"} 1
+entPhysicalDescr{entPhysicalDescr="CPU0 temperature",entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 1
+entPhysicalDescr{entPhysicalDescr="DIMM temperature",entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 1
+entPhysicalDescr{entPhysicalDescr="Fan 0 tach",entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 1
+entPhysicalDescr{entPhysicalDescr="Inlet temperature",entPhysicalIndex="21",entPhysicalName=""} 1
+entPhysicalDescr{entPhysicalDescr="Odd scale sensor",entPhysicalIndex="27",entPhysicalName="Odd_Scale"} 1
+entPhysicalDescr{entPhysicalDescr="PSU1 input current",entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 1
+entPhysicalDescr{entPhysicalDescr="PSU1 input power",entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 1",entPhysicalIndex="10",entPhysicalName="PSU1"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 2",entPhysicalIndex="11",entPhysicalName="PSU2"} 1
+entPhysicalDescr{entPhysicalDescr="Server chassis",entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+# TYPE entPhysicalName gauge
+entPhysicalName{entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+entPhysicalName{entPhysicalIndex="10",entPhysicalName="PSU1"} 1
+entPhysicalName{entPhysicalIndex="11",entPhysicalName="PSU2"} 1
+entPhysicalName{entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 1
+entPhysicalName{entPhysicalIndex="21",entPhysicalName=""} 1
+entPhysicalName{entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 1
+entPhysicalName{entPhysicalIndex="23",entPhysicalName="P12V"} 1
+entPhysicalName{entPhysicalIndex="24",entPhysicalName="P3V3"} 1
+entPhysicalName{entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 1
+entPhysicalName{entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 1
+entPhysicalName{entPhysicalIndex="27",entPhysicalName="Odd_Scale"} 1
+entPhysicalName{entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 1
+# TYPE entStateOper gauge
+entStateOper{entPhysicalIndex="10",entPhysicalName="PSU1"} 3
+entStateOper{entPhysicalIndex="11",entPhysicalName="PSU2"} 2

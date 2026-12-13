@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # strappingIndex is 0 for the unit answering SNMP and 1.. for daisy-chained
+  # units. pdu_id is strappingIndex + 1, so a standalone ePDU is pdu_id 1 like
+  # every other pack.
+  eaton_pdu_id:
+    "0": "1"
+    "1": "2"
+    "2": "3"
+    "3": "4"
+    "4": "5"
+    "5": "6"
+    "6": "7"
+    "7": "8"
+    "8": "9"
+    "9": "10"
+    "10": "11"
+    "11": "12"
+    "12": "13"
+    "13": "14"
+    "14": "15"
+    "15": "16"
+    "16": "17"
+    "17": "18"
+    "18": "19"
+    "19": "20"
+    "20": "21"
+    "21": "22"
+    "22": "23"
+    "23": "24"
+    "24": "25"
+    "25": "26"
+    "26": "27"
+    "27": "28"
+    "28": "29"
+    "29": "30"
+    "30": "31"
+    "31": "32"
+  # *ThStatus columns.
+  eaton_th_status:
+    "0": OK
+    "1": Warning
+    "2": Critical
+    "3": Warning
+    "4": Critical
+    good: OK
+    lowWarning: Warning
+    lowCritical: Critical
+    highWarning: Warning
+    highCritical: Critical
+  # inputType.
+  eaton_input_type:
+    "1": single_phase
+    "2": split
+    "3": delta
+    "4": wye
+  # inputCurrentMeasType: singlePhase(1), neutral(2), phase1(3), phase2(4), phase3(5).
+  eaton_current_phase:
+    "1": "1"
+    "2": N
+    "3": "1"
+    "4": "2"
+    "5": "3"
+  # inputVoltageMeasType / groupVoltageMeasType / outletPhaseID line-to-neutral
+  # values. Line-to-line (5-7) and multi-phase outlets (8-12) have no single phase.
+  eaton_ln_phase:
+    "1": "1"
+    "2": "1"
+    "3": "2"
+    "4": "3"
+  # groupType.
+  eaton_pole_type:
+    "1": single
+    "2": double
+    "3": triple
+    "4": virtual
+  # groupBreakerStatus: notApplicable(0), breakerOn(1), breakerOff(2).
+  eaton_breaker_state:
+    "1": closed
+    "2": open
+  # outletControlStatus: off(0), on(1), pendingOff(2), pendingOn(3).
+  eaton_outlet_power:
+    "0": "off"
+    "1": "on"
+    "2": pending
+    "3": pending
+  # outletControlSwitchable.
+  eaton_switchable:
+    "1": "true"
+    "2": "false"
+  # outletType.
+  eaton_receptacle:
+    "1": c13
+    "2": c19
+    "20": nema_5_15r
+    "21": nema_5_20r
+    "22": nema_5_20r
+    "3": other
+    "10": other
+    "11": other
+    "12": other
+    "23": other
+    "24": other
+    "25": other
+    "26": other
+    "27": other
+    "28": other
+    "29": other
+    "30": other
+    "31": other
+    "32": other

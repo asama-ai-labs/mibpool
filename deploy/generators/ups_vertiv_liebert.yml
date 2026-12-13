@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Vertiv / Liebert UPS walks (LIEBERT-GP-POWER-MIB lgpPwr, plus lgpAgentDevice
+# identity, lgpConditionsPresent and the Celsius temperature table) for the
+# vertiv_liebert_ups pack. Module names match the vertiv_liebert_ups profile.yaml.
+#
+# lgpPwr measurements are rows keyed by a measurement point whose kind is an OID
+# (lgpPwrMeasurementPointId: 3.5.2.1.1 source 1 input, .5 output to load,
+# .7 bypass). The lookups copy that OID onto every row so the pack can pick
+# input, output and bypass rows. Line values are whole volts / amps / watts;
+# the battery time remaining is minutes.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  ups_vertiv_liebert_telemetry:
+    walk:
+      - 1.3.6.1.4.1.476.1.42.3.2.2           # lgpConditionsPresent
+      - 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.2   # lgpEnvTemperatureDescrDegC
+      - 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.3   # lgpEnvTemperatureMeasurementDegC
+      - 1.3.6.1.4.1.476.1.42.3.5.1.8         # lgpPwrBatteryTestResult
+      - 1.3.6.1.4.1.476.1.42.3.5.1.18        # lgpPwrBatteryTimeRemaining
+      - 1.3.6.1.4.1.476.1.42.3.5.1.19        # lgpPwrBatteryCapacity
+      - 1.3.6.1.4.1.476.1.42.3.5.1.25        # lgpPwrBatteryPresentDischargeTime
+      - 1.3.6.1.4.1.476.1.42.3.5.1.26        # lgpPwrBatteryCapacityStatus
+      - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2     # lgpPwrMeasurementPointId
+      - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.6     # lgpPwrMeasurementPointFrequency
+      - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.11    # lgpPwrMeasurementPointVAPercent
+      - 1.3.6.1.4.1.476.1.42.3.5.2.3.1.6     # lgpPwrLineMeasurementCurrent
+      - 1.3.6.1.4.1.476.1.42.3.5.2.3.1.9     # lgpPwrLineMeasurementTruePower
+      - 1.3.6.1.4.1.476.1.42.3.5.2.3.1.19    # lgpPwrLineMeasurementPercentLoad
+      - 1.3.6.1.4.1.476.1.42.3.5.2.3.1.20    # lgpPwrLineMeasurementVolts
+      - 1.3.6.1.4.1.476.1.42.3.5.2.4.1.2     # lgpPwrDcMeasurementPointId
+      - 1.3.6.1.4.1.476.1.42.3.5.2.4.1.4     # lgpPwrDcMeasurementPointVolts
+      - 1.3.6.1.4.1.476.1.42.3.5.2.4.1.5     # lgpPwrDcMeasurementPointCurrent
+      - 1.3.6.1.4.1.476.1.42.3.5.3.55        # lgpPwrStateUpsOutputSource
+    lookups:
+      - source_indexes: [lgpPwrMeasurementPointIndex]
+        lookup: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2   # lgpPwrMeasurementPointId
+        drop_source_indexes: false
+      - source_indexes: [lgpPwrMeasurementPtIndex]
+        lookup: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2   # lgpPwrMeasurementPointId
+        drop_source_indexes: false
+      - source_indexes: [lgpPwrDcMeasurementPointIndex]
+        lookup: 1.3.6.1.4.1.476.1.42.3.5.2.4.1.2   # lgpPwrDcMeasurementPointId
+        drop_source_indexes: false
+      - source_indexes: [lgpEnvTemperatureIdDegC]
+        lookup: 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.2 # lgpEnvTemperatureDescrDegC
+        drop_source_indexes: false
+
+  ups_vertiv_liebert_inventory:
+    walk:
+      - 1.3.6.1.2.1.1.5                      # sysName
+      - 1.3.6.1.2.1.1.6                      # sysLocation
+      - 1.3.6.1.4.1.476.1.42.2.1.3           # lgpAgentIdentFirmwareVersion
+      - 1.3.6.1.4.1.476.1.42.2.4.2.1.3       # lgpAgentDeviceManufacturer
+      - 1.3.6.1.4.1.476.1.42.2.4.2.1.4       # lgpAgentDeviceModel
+      - 1.3.6.1.4.1.476.1.42.2.4.2.1.5       # lgpAgentDeviceFirmwareVersion
+      - 1.3.6.1.4.1.476.1.42.2.4.2.1.7       # lgpAgentDeviceSerialNumber
+      - 1.3.6.1.4.1.476.1.42.2.4.2.1.15      # lgpAgentDeviceUnitName
+      - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2     # lgpPwrMeasurementPointId
+      - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.16    # lgpPwrMeasurementPointNomVA
+      - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.17    # lgpPwrMeasurementPointNomW
+    lookups:
+      - source_indexes: [lgpPwrMeasurementPointIndex]
+        lookup: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2   # lgpPwrMeasurementPointId
+        drop_source_indexes: false
+    overrides:
+      sysName:
+        type: DisplayString
+      sysLocation:
+        type: DisplayString
+      lgpAgentIdentFirmwareVersion:
+        type: DisplayString
+      lgpAgentDeviceManufacturer:
+        type: DisplayString
+      lgpAgentDeviceModel:
+        type: DisplayString
+      lgpAgentDeviceFirmwareVersion:
+        type: DisplayString
+      lgpAgentDeviceSerialNumber:
+        type: DisplayString
+      lgpAgentDeviceUnitName:
+        type: DisplayString

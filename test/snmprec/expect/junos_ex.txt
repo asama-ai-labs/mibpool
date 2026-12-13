@@ -1,0 +1,9 @@
+inventory snmp_switch_system_info 1
+module inventory switch_juniper_inventory
+module telemetry switch_juniper_telemetry
+telemetry snmp_switch_cpu_load 1
+telemetry snmp_switch_fan_health_info 2
+telemetry snmp_switch_memory_free_bytes 1
+telemetry snmp_switch_memory_used_bytes 1
+telemetry snmp_switch_psu_health_info 2
+telemetry snmp_switch_temp_celsius 2

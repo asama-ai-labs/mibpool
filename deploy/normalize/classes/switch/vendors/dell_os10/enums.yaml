@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # OS10 oper status → canonical health tokens
+  health:
+    "1": OK
+    "2": Warning
+    "3": Critical
+    "4": Unknown
+    "5": Unknown

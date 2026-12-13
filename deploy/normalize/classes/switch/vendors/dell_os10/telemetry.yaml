@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: dell_os10
+module: telemetry
+# IF-MIB, EtherLike, HOST-RESOURCES and UCD mappings come from the shared file.
+include:
+  - common/standard_telemetry.yaml
+mappings:
+  snmp_switch_chassis_temp_celsius:
+    sources:
+      - metric: os10ChassisTemp
+        labels:
+          id: os10ChassisIndex
+
+  snmp_switch_card_temp_celsius:
+    sources:
+      - metric: os10CardTemp
+        labels:
+          id: os10CardIndex
+          chassis_id: os10ChassisIndex
+
+  snmp_switch_psu_health_info:
+    sources:
+      - metric: os10PowerSupplyOperStatus
+        enum: health
+        labels:
+          id: os10PowerSupplyIndex
+
+  snmp_switch_fan_health_info:
+    sources:
+      - metric: os10FanOperStatus
+        enum: health
+        labels:
+          id: os10FanIndex
+
+  snmp_switch_fan_tray_health_info:
+    sources:
+      - metric: os10FanTrayOperStatus
+        enum: health
+        labels:
+          id: os10FanTrayIndex
+
+  snmp_switch_card_health_info:
+    sources:
+      - metric: os10CardStatus
+        enum: health
+        labels:
+          id: os10CardIndex
+          chassis_id: os10ChassisIndex

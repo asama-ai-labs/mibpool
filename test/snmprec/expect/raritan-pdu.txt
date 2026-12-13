@@ -1,0 +1,2 @@
+module inventory pdu_raritan_px_inventory
+module telemetry pdu_raritan_px_telemetry

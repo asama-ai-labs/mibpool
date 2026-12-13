@@ -1,0 +1,273 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: hpe
+module: telemetry
+mappings:
+  snmp_server_chassis_health_info:
+    sources:
+      - metric: cpqHeMibCondition_info
+        enum: health
+        enum_from_label: cpqHeMibCondition
+        labels: {}
+
+  snmp_server_thermal_fan_speed_rpm:
+    sources:
+      - metric: cpqHeFltTolFanCurrentSpeed
+        labels:
+          fan_name: cpqHeFltTolFanHwLocation
+          id: cpqHeFltTolFanIndex
+          chassis_id: cpqHeFltTolFanChassis
+
+  snmp_server_thermal_fan_health_info:
+    sources:
+      - metric: cpqHeFltTolFanCondition_info
+        enum: health
+        enum_from_label: cpqHeFltTolFanCondition
+        labels:
+          fan_name: cpqHeFltTolFanHwLocation
+          id: cpqHeFltTolFanIndex
+          chassis_id: cpqHeFltTolFanChassis
+
+  snmp_server_thermal_sensor_temperature:
+    sources:
+      - metric: cpqHeTemperatureCelsius
+        labels:
+          sensor_name: cpqHeTemperatureHwLocation
+          id: cpqHeTemperatureIndex
+          chassis_id: cpqHeTemperatureChassis
+        label_fallbacks:
+          # iLO leaves cpqHeTemperatureHwLocation empty. "02-CPU" matches the
+          # leading sensor number of the iLO Redfish name ("02-CPU 1").
+          sensor_name:
+            metric: cpqHeTemperatureLocale_info
+            label: cpqHeTemperatureLocale
+            enum: hpe_temperature_locale
+            template: "{id:02}-{value}"
+
+  snmp_server_thermal_sensor_health_info:
+    sources:
+      - metric: cpqHeTemperatureCondition_info
+        enum: health
+        enum_from_label: cpqHeTemperatureCondition
+        labels:
+          sensor_name: cpqHeTemperatureHwLocation
+          id: cpqHeTemperatureIndex
+          chassis_id: cpqHeTemperatureChassis
+        label_fallbacks:
+          # iLO leaves cpqHeTemperatureHwLocation empty. "02-CPU" matches the
+          # leading sensor number of the iLO Redfish name ("02-CPU 1").
+          sensor_name:
+            metric: cpqHeTemperatureLocale_info
+            label: cpqHeTemperatureLocale
+            enum: hpe_temperature_locale
+            template: "{id:02}-{value}"
+
+  # One threshold per sensor; cpqHeTemperatureThresholdType gives its level.
+  # blowout(5) is a fan speed-up point below caution, not a limit, so it is
+  # not published.
+  # 0 means none. noreaction(16) and other(1) are not published.
+  snmp_server_thermal_sensor_upper_threshold_noncritical:
+    sources:
+      - metric: cpqHeTemperatureThreshold
+        when:
+          metric: cpqHeTemperatureThresholdType
+          equals: "9"
+        omit_lte: 0
+        labels:
+          sensor_name: cpqHeTemperatureHwLocation
+          id: cpqHeTemperatureIndex
+          chassis_id: cpqHeTemperatureChassis
+        label_fallbacks:
+          # iLO leaves cpqHeTemperatureHwLocation empty. "02-CPU" matches the
+          # leading sensor number of the iLO Redfish name ("02-CPU 1").
+          sensor_name:
+            metric: cpqHeTemperatureLocale_info
+            label: cpqHeTemperatureLocale
+            enum: hpe_temperature_locale
+            template: "{id:02}-{value}"
+
+  snmp_server_thermal_sensor_upper_threshold_critical:
+    sources:
+      - metric: cpqHeTemperatureThreshold
+        when:
+          metric: cpqHeTemperatureThresholdType
+          equals: "15"
+        omit_lte: 0
+        labels:
+          sensor_name: cpqHeTemperatureHwLocation
+          id: cpqHeTemperatureIndex
+          chassis_id: cpqHeTemperatureChassis
+        label_fallbacks:
+          # iLO leaves cpqHeTemperatureHwLocation empty. "02-CPU" matches the
+          # leading sensor number of the iLO Redfish name ("02-CPU 1").
+          sensor_name:
+            metric: cpqHeTemperatureLocale_info
+            label: cpqHeTemperatureLocale
+            enum: hpe_temperature_locale
+            template: "{id:02}-{value}"
+
+  snmp_server_powersupply_total_consumed_watts:
+    sources:
+      - metric: cpqHePowerMeterCurrReading
+        labels: {}
+
+  snmp_server_powersupply_input_volts:
+    sources:
+      - metric: cpqHeFltTolPowerSupplyMainVoltage
+        omit_zero: true
+        labels:
+          id: cpqHeFltTolPowerSupplyBay
+          chassis_id: cpqHeFltTolPowerSupplyChassis
+
+  snmp_server_powersupply_output_watts:
+    sources:
+      - metric: cpqHeFltTolPowerSupplyCapacityUsed
+        omit_zero: true
+        labels:
+          id: cpqHeFltTolPowerSupplyBay
+          chassis_id: cpqHeFltTolPowerSupplyChassis
+          name: cpqHeFltTolPowerSupplySerialNumber
+
+  snmp_server_thermal_fan_speed_percent:
+    sources:
+      - metric: cpqHeFltTolFanSpeed
+        # Values 1–4 are often condition enums on some iLO firmware; percent readings are higher.
+        omit_lte: 4
+        labels:
+          fan_name: cpqHeFltTolFanHwLocation
+          id: cpqHeFltTolFanIndex
+          chassis_id: cpqHeFltTolFanChassis
+
+  snmp_server_thermal_fan_redundancy_info:
+    join_info:
+      indexes: [cpqHeFltTolFanChassis, cpqHeFltTolFanIndex]
+      field_enums:
+        status: fan_redundancy
+      fields:
+        fan_name: cpqHeFltTolFanHwLocation
+        id: cpqHeFltTolFanIndex
+        chassis_id: cpqHeFltTolFanChassis
+        status: cpqHeFltTolFanRedundant
+
+  snmp_server_drive_predicted_media_life_percent:
+    sources:
+      - metric: cpqDaPhyDrvSSDPercntEndrnceUsed
+        transforms:
+          - scale: -1.0
+          - offset: 100.0
+        omit_lt: 0
+        omit_gt: 100
+        labels:
+          id: cpqDaPhyDrvIndex
+
+  snmp_server_drive_failure_predicted:
+    sources:
+      - metric: cpqDaPhyDrvSmartStatus
+        when:
+          metric: cpqDaPhyDrvSmartStatus
+          equals: "2"
+        transforms:
+          - scale: 0
+        labels:
+          id: cpqDaPhyDrvIndex
+      - metric: cpqDaPhyDrvSmartStatus
+        when:
+          metric: cpqDaPhyDrvSmartStatus
+          equals: "3"
+        transforms:
+          - scale: 0
+          - offset: 1
+        labels:
+          id: cpqDaPhyDrvIndex
+      - metric: cpqDaPhyDrvSmartStatus
+        when:
+          metric: cpqDaPhyDrvSmartStatus
+          equals: "4"
+        transforms:
+          - scale: 0
+          - offset: 1
+        labels:
+          id: cpqDaPhyDrvIndex
+      - metric: cpqDaPhyDrvStatus
+        when:
+          metric: cpqDaPhyDrvStatus
+          equals: "4"
+        transforms:
+          - scale: 0
+          - offset: 1
+        labels:
+          id: cpqDaPhyDrvIndex
+      - metric: cpqDaPhyDrvStatus
+        when:
+          metric: cpqDaPhyDrvStatus
+          equals: "8"
+        transforms:
+          - scale: 0
+          - offset: 1
+        labels:
+          id: cpqDaPhyDrvIndex
+
+  snmp_server_processor_health_info:
+    join_info:
+      indexes: [cpqSeCpuUnitIndex]
+      fields:
+        id: cpqSeCpuUnitIndex
+        socket: cpqSeCpuSocketNumber
+        health: cpqSeCpuStatus_info
+
+  snmp_server_memory_health_info:
+    join_info:
+      indexes: [cpqHeResMem2Module]
+      fields:
+        id: cpqHeResMem2Module
+        slot: cpqHeResMem2ModuleHwLocation
+        health: cpqHeResMem2ModuleStatus_info
+
+  snmp_server_powersupply_health_info:
+    join_info:
+      indexes: [cpqHeFltTolPowerSupplyChassis, cpqHeFltTolPowerSupplyBay]
+      fields:
+        id: cpqHeFltTolPowerSupplyBay
+        name: cpqHeFltTolPowerSupplyName
+        health: cpqHeFltTolPowerSupplyCondition_info
+
+  snmp_server_storage_controller_health_info:
+    join_info:
+      indexes: [cpqDaAccelCntlrIndex]
+      fields:
+        id: cpqDaAccelCntlrIndex
+        name: cpqDaAccelSerialNumber
+        health: cpqDaAccelStatus
+
+  snmp_server_storage_volume_health_info:
+    join_info:
+      indexes: [cpqDaLogDrvCntlrIndex, cpqDaLogDrvIndex]
+      fields:
+        id: cpqDaLogDrvIndex
+        name: cpqDaLogDrvOsName
+        health: cpqDaLogDrvCondition
+
+  snmp_server_drive_health_info:
+    join_info:
+      indexes: [cpqDaPhyDrvCntlrIndex, cpqDaPhyDrvIndex]
+      fields:
+        id: cpqDaPhyDrvIndex
+        health: cpqDaPhyDrvStatus
+
+  snmp_server_drive_state_info:
+    join_info:
+      indexes: [cpqDaPhyDrvCntlrIndex, cpqDaPhyDrvIndex]
+      field_enums:
+        state: hpe_drive_configuration_status
+      fields:
+        id: cpqDaPhyDrvIndex
+        state: cpqDaPhyDrvConfigurationStatus
+
+  snmp_server_network_adapter_health_info:
+    join_info:
+      indexes: [cpqNicIfPhysAdapterIndex]
+      fields:
+        id: cpqNicIfPhysAdapterIndex
+        name: cpqNicIfPhysAdapterName
+        health: cpqNicIfPhysAdapterCondition

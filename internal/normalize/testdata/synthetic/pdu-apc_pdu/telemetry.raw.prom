@@ -1,0 +1,123 @@
+# Synthetic apc_pdu telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# pdu_apc_pdu_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="pdu_apc_pdu_telemetry",vendor="apc_pdu"} 0.004845375
+# TYPE rPDU2BankStatusCurrent gauge
+rPDU2BankStatusCurrent{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="1"} 21
+rPDU2BankStatusCurrent{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="2"} 22
+rPDU2BankStatusCurrent{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="3"} 23
+rPDU2BankStatusCurrent{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="4"} 24
+rPDU2BankStatusCurrent{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="5"} 25
+rPDU2BankStatusCurrent{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="6"} 26
+# TYPE rPDU2BankStatusLoadState gauge
+rPDU2BankStatusLoadState{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="1"} 2
+rPDU2BankStatusLoadState{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="2"} 2
+rPDU2BankStatusLoadState{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="3"} 2
+rPDU2BankStatusLoadState{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="4"} 2
+rPDU2BankStatusLoadState{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="5"} 2
+rPDU2BankStatusLoadState{rPDU2BankStatusModule="1",rPDU2BankStatusNumber="6"} 4
+# TYPE rPDU2DeviceStatusApparentPower gauge
+rPDU2DeviceStatusApparentPower{rPDU2DeviceStatusModule="1"} 300
+rPDU2DeviceStatusApparentPower{rPDU2DeviceStatusModule="2"} 130
+# TYPE rPDU2DeviceStatusEnergy gauge
+rPDU2DeviceStatusEnergy{rPDU2DeviceStatusModule="1"} 12345
+rPDU2DeviceStatusEnergy{rPDU2DeviceStatusModule="2"} 678
+# TYPE rPDU2DeviceStatusLoadState gauge
+rPDU2DeviceStatusLoadState{rPDU2DeviceStatusModule="1"} 2
+rPDU2DeviceStatusLoadState{rPDU2DeviceStatusModule="2"} 3
+# TYPE rPDU2DeviceStatusPower gauge
+rPDU2DeviceStatusPower{rPDU2DeviceStatusModule="1"} 285
+rPDU2DeviceStatusPower{rPDU2DeviceStatusModule="2"} 120
+# TYPE rPDU2DeviceStatusPowerFactor gauge
+rPDU2DeviceStatusPowerFactor{rPDU2DeviceStatusModule="1"} 95
+rPDU2DeviceStatusPowerFactor{rPDU2DeviceStatusModule="2"} 92
+# TYPE rPDU2OutletMeteredStatusCurrent gauge
+rPDU2OutletMeteredStatusCurrent{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="1"} 5
+rPDU2OutletMeteredStatusCurrent{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="2"} 7
+rPDU2OutletMeteredStatusCurrent{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="3"} 0
+rPDU2OutletMeteredStatusCurrent{rPDU2OutletMeteredStatusModule="2",rPDU2OutletMeteredStatusNumber="1"} 9
+# TYPE rPDU2OutletMeteredStatusEnergy gauge
+rPDU2OutletMeteredStatusEnergy{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="1"} 456
+rPDU2OutletMeteredStatusEnergy{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="2"} 789
+rPDU2OutletMeteredStatusEnergy{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="3"} 12
+rPDU2OutletMeteredStatusEnergy{rPDU2OutletMeteredStatusModule="2",rPDU2OutletMeteredStatusNumber="1"} 999
+# TYPE rPDU2OutletMeteredStatusPower gauge
+rPDU2OutletMeteredStatusPower{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="1"} 110
+rPDU2OutletMeteredStatusPower{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="2"} 150
+rPDU2OutletMeteredStatusPower{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="3"} 0
+rPDU2OutletMeteredStatusPower{rPDU2OutletMeteredStatusModule="2",rPDU2OutletMeteredStatusNumber="1"} 200
+# TYPE rPDU2OutletMeteredStatusState gauge
+rPDU2OutletMeteredStatusState{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="1"} 2
+rPDU2OutletMeteredStatusState{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="2"} 2
+rPDU2OutletMeteredStatusState{rPDU2OutletMeteredStatusModule="1",rPDU2OutletMeteredStatusNumber="3"} 2
+rPDU2OutletMeteredStatusState{rPDU2OutletMeteredStatusModule="2",rPDU2OutletMeteredStatusNumber="1"} 2
+# TYPE rPDU2OutletSwitchedStatusState gauge
+rPDU2OutletSwitchedStatusState{rPDU2OutletSwitchedStatusModule="1",rPDU2OutletSwitchedStatusNumber="1"} 2
+rPDU2OutletSwitchedStatusState{rPDU2OutletSwitchedStatusModule="1",rPDU2OutletSwitchedStatusNumber="2"} 2
+rPDU2OutletSwitchedStatusState{rPDU2OutletSwitchedStatusModule="1",rPDU2OutletSwitchedStatusNumber="3"} 1
+rPDU2OutletSwitchedStatusState{rPDU2OutletSwitchedStatusModule="2",rPDU2OutletSwitchedStatusNumber="1"} 2
+# TYPE rPDU2PhaseStatusApparentPower gauge
+rPDU2PhaseStatusApparentPower{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="1"} 100
+rPDU2PhaseStatusApparentPower{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="2"} 100
+rPDU2PhaseStatusApparentPower{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="3"} 100
+rPDU2PhaseStatusApparentPower{rPDU2PhaseStatusModule="2",rPDU2PhaseStatusNumber="1"} 100
+# TYPE rPDU2PhaseStatusCurrent gauge
+rPDU2PhaseStatusCurrent{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="1"} 42
+rPDU2PhaseStatusCurrent{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="2"} 38
+rPDU2PhaseStatusCurrent{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="3"} 45
+rPDU2PhaseStatusCurrent{rPDU2PhaseStatusModule="2",rPDU2PhaseStatusNumber="1"} 52
+# TYPE rPDU2PhaseStatusLoadState gauge
+rPDU2PhaseStatusLoadState{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="1"} 2
+rPDU2PhaseStatusLoadState{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="2"} 2
+rPDU2PhaseStatusLoadState{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="3"} 3
+rPDU2PhaseStatusLoadState{rPDU2PhaseStatusModule="2",rPDU2PhaseStatusNumber="1"} 2
+# TYPE rPDU2PhaseStatusPower gauge
+rPDU2PhaseStatusPower{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="1"} 95
+rPDU2PhaseStatusPower{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="2"} 95
+rPDU2PhaseStatusPower{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="3"} 95
+rPDU2PhaseStatusPower{rPDU2PhaseStatusModule="2",rPDU2PhaseStatusNumber="1"} 95
+# TYPE rPDU2PhaseStatusPowerFactor gauge
+rPDU2PhaseStatusPowerFactor{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="1"} 95
+rPDU2PhaseStatusPowerFactor{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="2"} 95
+rPDU2PhaseStatusPowerFactor{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="3"} 95
+rPDU2PhaseStatusPowerFactor{rPDU2PhaseStatusModule="2",rPDU2PhaseStatusNumber="1"} 95
+# TYPE rPDU2PhaseStatusVoltage gauge
+rPDU2PhaseStatusVoltage{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="1"} 230
+rPDU2PhaseStatusVoltage{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="2"} 231
+rPDU2PhaseStatusVoltage{rPDU2PhaseStatusModule="1",rPDU2PhaseStatusNumber="3"} 229
+rPDU2PhaseStatusVoltage{rPDU2PhaseStatusModule="2",rPDU2PhaseStatusNumber="1"} 230
+# TYPE rPDU2SensorTempHumidityStatusCommStatus gauge
+rPDU2SensorTempHumidityStatusCommStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="1"} 2
+rPDU2SensorTempHumidityStatusCommStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="2"} 2
+rPDU2SensorTempHumidityStatusCommStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="3"} 1
+# TYPE rPDU2SensorTempHumidityStatusHumidityStatus gauge
+rPDU2SensorTempHumidityStatusHumidityStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="1"} 4
+rPDU2SensorTempHumidityStatusHumidityStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="2"} 1
+rPDU2SensorTempHumidityStatusHumidityStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="3"} 1
+# TYPE rPDU2SensorTempHumidityStatusRelativeHumidity gauge
+rPDU2SensorTempHumidityStatusRelativeHumidity{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="1"} 45
+rPDU2SensorTempHumidityStatusRelativeHumidity{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="2"} -1
+rPDU2SensorTempHumidityStatusRelativeHumidity{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="3"} -1
+# TYPE rPDU2SensorTempHumidityStatusTempC gauge
+rPDU2SensorTempHumidityStatusTempC{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="1"} 235
+rPDU2SensorTempHumidityStatusTempC{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="2"} 301
+rPDU2SensorTempHumidityStatusTempC{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="3"} -1
+# TYPE rPDU2SensorTempHumidityStatusTempStatus gauge
+rPDU2SensorTempHumidityStatusTempStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="1"} 4
+rPDU2SensorTempHumidityStatusTempStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="2"} 5
+rPDU2SensorTempHumidityStatusTempStatus{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="3"} 1
+# TYPE rPDU2SensorTempHumidityStatusType gauge
+rPDU2SensorTempHumidityStatusType{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="1"} 2
+rPDU2SensorTempHumidityStatusType{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="2"} 1
+rPDU2SensorTempHumidityStatusType{rPDU2SensorTempHumidityStatusModule="1",rPDU2SensorTempHumidityStatusNumber="3"} 4
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="pdu_apc_pdu_telemetry"} 0.0042295
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="pdu_apc_pdu_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="pdu_apc_pdu_telemetry"} 35
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="pdu_apc_pdu_telemetry"} 128
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="pdu_apc_pdu_telemetry"} 0.003967083

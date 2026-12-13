@@ -1,0 +1,291 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: dell
+module: telemetry
+mappings:
+  snmp_server_chassis_health_info:
+    sources:
+      - metric: globalSystemStatus_info
+        enum: health
+        enum_from_label: globalSystemStatus
+        labels: {}
+
+  snmp_server_thermal_sensor_temperature:
+    sources:
+      - metric: temperatureProbeReading
+        transforms:
+          - scale: 0.1
+        labels:
+          sensor_name: temperatureProbeLocationName
+          id: temperatureProbeIndex
+          chassis_id: temperatureProbechassisIndex
+
+  snmp_server_thermal_sensor_health_info:
+    sources:
+      - metric: temperatureProbeStatus_info
+        enum: health
+        enum_from_label: temperatureProbeStatus
+        labels:
+          sensor_name: temperatureProbeLocationName
+          id: temperatureProbeIndex
+          chassis_id: temperatureProbechassisIndex
+
+  snmp_server_thermal_fan_speed_rpm:
+    sources:
+      - metric: coolingDeviceReading
+        labels:
+          fan_name: coolingDeviceLocationName
+          id: coolingDeviceIndex
+          chassis_id: coolingDevicechassisIndex
+
+  snmp_server_thermal_fan_health_info:
+    sources:
+      - metric: coolingDeviceStatus_info
+        enum: health
+        enum_from_label: coolingDeviceStatus
+        labels:
+          fan_name: coolingDeviceLocationName
+          id: coolingDeviceIndex
+          chassis_id: coolingDevicechassisIndex
+
+  # iDRAC thresholds share the reading's unit: tenths of a degree, RPM.
+  snmp_server_thermal_sensor_upper_threshold_noncritical:
+    sources:
+      - metric: temperatureProbeUpperNonCriticalThreshold
+        transforms:
+          - scale: 0.1
+        labels:
+          sensor_name: temperatureProbeLocationName
+          id: temperatureProbeIndex
+          chassis_id: temperatureProbechassisIndex
+
+  snmp_server_thermal_sensor_upper_threshold_critical:
+    sources:
+      - metric: temperatureProbeUpperCriticalThreshold
+        transforms:
+          - scale: 0.1
+        labels:
+          sensor_name: temperatureProbeLocationName
+          id: temperatureProbeIndex
+          chassis_id: temperatureProbechassisIndex
+
+  snmp_server_thermal_sensor_lower_threshold_noncritical:
+    sources:
+      - metric: temperatureProbeLowerNonCriticalThreshold
+        transforms:
+          - scale: 0.1
+        labels:
+          sensor_name: temperatureProbeLocationName
+          id: temperatureProbeIndex
+          chassis_id: temperatureProbechassisIndex
+
+  snmp_server_thermal_sensor_lower_threshold_critical:
+    sources:
+      - metric: temperatureProbeLowerCriticalThreshold
+        transforms:
+          - scale: 0.1
+        labels:
+          sensor_name: temperatureProbeLocationName
+          id: temperatureProbeIndex
+          chassis_id: temperatureProbechassisIndex
+
+  snmp_server_thermal_fan_lower_threshold_noncritical:
+    sources:
+      - metric: coolingDeviceLowerNonCriticalThreshold
+        labels:
+          fan_name: coolingDeviceLocationName
+          id: coolingDeviceIndex
+          chassis_id: coolingDevicechassisIndex
+
+  snmp_server_thermal_fan_lower_threshold_critical:
+    sources:
+      - metric: coolingDeviceLowerCriticalThreshold
+        labels:
+          fan_name: coolingDeviceLocationName
+          id: coolingDeviceIndex
+          chassis_id: coolingDevicechassisIndex
+
+  snmp_server_powersupply_total_consumed_watts:
+    sources:
+      # amperageProbeType 26 = systemWatts (reading in W). Type 23 rows are
+      # PSU input current in 0.1 A and must not land here, whatever the name.
+      - metric: amperageProbeReading
+        when:
+          metric: amperageProbeType
+          equals: "26"
+        labels:
+          name: amperageProbeLocationName
+
+  snmp_server_power_voltage_info:
+    join_info:
+      indexes: [voltageProbechassisIndex, voltageProbeIndex]
+      fields:
+        id: voltageProbeIndex
+        name: voltageProbeLocationName
+        chassis_id: voltageProbechassisIndex
+
+  snmp_server_power_voltage_health_info:
+    join_info:
+      indexes: [voltageProbechassisIndex, voltageProbeIndex]
+      fields:
+        id: voltageProbeIndex
+        name: voltageProbeLocationName
+        chassis_id: voltageProbechassisIndex
+        health: voltageProbeStatus_info
+
+  snmp_server_power_voltage_state_info:
+    join_info:
+      indexes: [voltageProbechassisIndex, voltageProbeIndex]
+      fields:
+        id: voltageProbeIndex
+        name: voltageProbeLocationName
+        chassis_id: voltageProbechassisIndex
+        state: voltageProbeStateSettings
+
+  snmp_server_power_voltage_output:
+    sources:
+      - metric: voltageProbeReading
+        omit_zero: true
+        transforms:
+          - scale: 0.001
+        labels:
+          name: voltageProbeLocationName
+          id: voltageProbeIndex
+          chassis_id: voltageProbechassisIndex
+
+  snmp_server_processor_health_info:
+    join_info:
+      indexes: [processorDeviceIndex]
+      fields:
+        id: processorDeviceIndex
+        socket: processorDeviceFQDD
+        health: processorDeviceStatus_info
+
+  snmp_server_memory_health_info:
+    join_info:
+      indexes: [memoryDeviceIndex]
+      fields:
+        id: memoryDeviceIndex
+        slot: memoryDeviceFQDD
+        health: memoryDeviceStatus_info
+
+  snmp_server_powersupply_health_info:
+    join_info:
+      indexes: [powerSupplyIndex]
+      fields:
+        id: powerSupplyIndex
+        name: powerSupplyFQDD
+        fqdd: powerSupplyFQDD
+        health: powerSupplyStatus_info
+
+  snmp_server_powersupply_input_volts:
+    sources:
+      - metric: powerSupplyCurrentInputVoltage
+        omit_zero: true
+        labels:
+          name: powerSupplyFQDD
+          id: powerSupplyIndex
+          chassis_id: powerSupplychassisIndex
+
+  snmp_server_powersupply_state_info:
+    join_info:
+      indexes: [powerSupplyIndex]
+      field_enums:
+        state: powersupply_sensor_state
+      fields:
+        id: powerSupplyIndex
+        name: powerSupplyLocationName
+        state: powerSupplySensorState
+
+  snmp_server_thermal_fan_state_info:
+    join_info:
+      indexes: [coolingDeviceIndex]
+      fields:
+        fan_name: coolingDeviceLocationName
+        id: coolingDeviceIndex
+        chassis_id: coolingDevicechassisIndex
+        state: coolingDeviceStateSettings
+
+  snmp_server_storage_controller_health_info:
+    join_info:
+      indexes: [controllerNumber]
+      fields:
+        id: controllerNumber
+        name: controllerName
+        health: controllerRollUpStatus
+
+  snmp_server_storage_volume_health_info:
+    join_info:
+      indexes: [virtualDiskNumber]
+      fields:
+        id: virtualDiskNumber
+        name: virtualDiskName
+        health: virtualDiskComponentStatus
+        fqdd: virtualDiskFQDD
+
+  snmp_server_drive_health_info:
+    join_info:
+      indexes: [physicalDiskNumber]
+      fields:
+        id: physicalDiskNumber
+        name: physicalDiskName
+        health: physicalDiskComponentStatus
+
+  snmp_server_drive_predicted_media_life_percent:
+    sources:
+      - metric: physicalDiskRemainingRatedWriteEndurance
+        labels:
+          id: physicalDiskNumber
+          name: physicalDiskName
+
+  snmp_server_drive_failure_predicted:
+    sources:
+      - metric: physicalDiskSmartAlertIndication
+        labels:
+          id: physicalDiskNumber
+          name: physicalDiskName
+
+  snmp_server_drive_state_info:
+    join_info:
+      indexes: [physicalDiskNumber]
+      field_enums:
+        state: drive_operational_state
+      fields:
+        id: physicalDiskNumber
+        name: physicalDiskName
+        state: physicalDiskOperationalState
+
+  snmp_server_pcie_device_health_info:
+    join_info:
+      indexes: [pCIDeviceIndex]
+      fields:
+        id: pCIDeviceIndex
+        name: pCIDeviceDescriptionName
+        health: pCIDeviceStatus
+
+  snmp_server_powersupply_redundancy_info:
+    sources:
+      - metric: systemStatePowerUnitStatusRedundancy
+        labels:
+          status: systemStatePowerUnitStatusRedundancy
+          chassis_id: systemStatechassisIndex
+        label_enums:
+          status: power_redundancy
+
+  snmp_server_network_adapter_health_info:
+    join_info:
+      indexes: [networkDeviceIndex]
+      fields:
+        id: networkDeviceIndex
+        name: networkDeviceFQDD
+        fqdd: networkDeviceFQDD
+        health: networkDeviceStatus_info
+
+  snmp_server_intrusion_info:
+    join_info:
+      indexes: [intrusionIndex]
+      fields:
+        id: intrusionIndex
+        location: intrusionLocationName
+        status: intrusionStatus

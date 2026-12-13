@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Generic BMC fallback: standard MIBs only (ENTITY-SENSOR-MIB, ENTITY-MIB,
+# ENTITY-STATE-MIB). Written from the MIBs; checked against LibreNMS recordings of
+# appliances that expose ENTITY-SENSOR-MIB, not yet against a live BMC.
+#
+# No sysObjectID: the pack is only a fallback for devices no vendor pack claims.
+# Fallbacks are tried in ascending order: UPS (10, needs UPS-MIB), switch (20, needs
+# BRIDGE-MIB), supermicro (25, needs the ATEN sensorTable), then this one (30, needs
+# entPhySensorTable). A device that answers none of them stays unsupported.
+vendor: server_generic
+display_name: Generic BMC (ENTITY-SENSOR-MIB)
+auths:
+  - v2c
+requires_oid: 1.3.6.1.2.1.99.1.1
+fallback: 30
+modules:
+  telemetry: server_generic_telemetry
+  inventory: server_generic_inventory

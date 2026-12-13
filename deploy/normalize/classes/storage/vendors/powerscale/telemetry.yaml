@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: powerscale
+module: telemetry
+# Written from the MIBs; not yet validated against a live device.
+#
+# Each OneFS node answers the node group (12124.2) for itself: disks, fans and
+# sensors carry node_id from the scalar nodeName. /ifs capacity and cluster health are
+# cluster-wide.
+mappings:
+  snmp_storage_system_health_info:
+    sources:
+      - metric: clusterHealth
+        enum: storage_onefs_health
+
+  snmp_storage_node_health_info:
+    sources:
+      - metric: nodeHealth
+        enum: storage_onefs_health
+        label_fallbacks:
+          id: {metric: nodeName, label: nodeName}
+
+  # Empty bays report EMPTY and are skipped.
+  snmp_storage_disk_health_info:
+    sources:
+      - metric: diskStatus
+        when:
+          label: diskStatus
+          not_equals: EMPTY
+        enum: storage_onefs_disk_health
+        labels:
+          id: diskBay
+          state: diskStatus
+        label_fallbacks:
+          node_id: {metric: nodeName, label: nodeName}
+
+  snmp_storage_pool_capacity_bytes:
+    sources:
+      - metric: ifsTotalBytes
+        transforms:
+          - constant_label: {id: ifs, name: /ifs, type: filesystem}
+  snmp_storage_pool_used_bytes:
+    sources:
+      - metric: ifsUsedBytes
+        transforms:
+          - constant_label: {id: ifs, name: /ifs, type: filesystem}
+  # ifsAvailableBytes excludes the virtual hot spare reserve (ifsFreeBytes does not).
+  snmp_storage_pool_available_bytes:
+    sources:
+      - metric: ifsAvailableBytes
+        transforms:
+          - constant_label: {id: ifs, name: /ifs, type: filesystem}
+
+  snmp_storage_fan_speed_rpm:
+    sources:
+      - metric: fanSpeed
+        labels:
+          id: fanNumber
+          name: fanName
+        label_fallbacks:
+          node_id: {metric: nodeName, label: nodeName}
+
+  # tempSensorValue is a DisplayString in degrees Celsius.
+  snmp_storage_temperature_celsius:
+    sources:
+      - metric: tempSensorValue
+        transforms:
+          - parse_float: true
+        labels:
+          id: tempSensorNumber
+          name: tempSensorName
+        label_fallbacks:
+          node_id: {metric: nodeName, label: nodeName}
+
+  # clusterIfsInBytes / OutBytes: cumulative bytes into and out of /ifs.
+  snmp_storage_read_bytes_total:
+    sources:
+      - metric: clusterIfsOutBytes
+        transforms:
+          - constant_label: {layer: filesystem}
+  snmp_storage_write_bytes_total:
+    sources:
+      - metric: clusterIfsInBytes
+        transforms:
+          - constant_label: {layer: filesystem}

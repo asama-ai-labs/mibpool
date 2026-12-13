@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: eaton_pdu
+module: inventory
+# pdu_id is strappingIndex + 1 (enum eaton_pdu_id), one system row per unit in
+# a daisy chain. Ratings are milliamps in the MIB and plain amps here.
+mappings:
+  snmp_pdu_system_info:
+    join_info:
+      indexes: [strappingIndex]
+      constant_labels:
+        manufacturer: Eaton
+      fields:
+        pdu_id: strappingIndex
+        model: partNumber
+        part_number: partNumber
+        serial_number: serialNumber
+        firmware_version: firmwareVersion
+        hostname: unitName
+      field_enums:
+        pdu_id: eaton_pdu_id
+
+  snmp_pdu_inlet_info:
+    join_info:
+      indexes: [strappingIndex, inputIndex]
+      fields:
+        pdu_id: strappingIndex
+        id: inputIndex
+        name: inputFeedName
+        input_type: inputType
+        rated_va: inputPowerCapacity
+      ignore_values:
+        rated_va: ["0", "-1"]
+      field_enums:
+        pdu_id: eaton_pdu_id
+        input_type: eaton_input_type
+
+  # One row per input current row whose measurement type is a phase (or the
+  # single-phase wire); the neutral row is dropped.
+  snmp_pdu_phase_info:
+    join_info:
+      indexes: [strappingIndex, inputIndex, inputCurrentIndex]
+      fields:
+        pdu_id: strappingIndex
+        inlet_id: inputIndex
+        id: inputCurrentMeasType
+        name: inputPhaseDesignator
+        rated_amps: inputCurrentCapacity
+      scales:
+        rated_amps: 0.001
+      ignore_values:
+        rated_amps: ["-1"]
+      field_enums:
+        pdu_id: eaton_pdu_id
+        id: eaton_current_phase
+      keep_if_label_in:
+        id: ["1", "2", "3"]
+
+  snmp_pdu_breaker_info:
+    join_info:
+      indexes: [strappingIndex, groupIndex]
+      fields:
+        pdu_id: strappingIndex
+        id: groupIndex
+        name: groupName
+        group_type: groupType
+        pole_type: groupType
+        rated_amps: groupCurrentCapacity
+        phase_id: groupVoltageMeasType
+        outlet_count: groupChildCount
+      scales:
+        rated_amps: 0.001
+      ignore_values:
+        rated_amps: ["-1"]
+        phase_id: ["0", "5", "6", "7"]
+        pole_type: ["0", "5"]
+      field_enums:
+        pdu_id: eaton_pdu_id
+        pole_type: eaton_pole_type
+        phase_id: eaton_ln_phase
+      omit_if_label_contains:
+        group_type: "5"
+      drop_labels: [group_type]
+
+  snmp_pdu_outlet_info:
+    join_info:
+      indexes: [strappingIndex, outletIndex]
+      fields:
+        pdu_id: strappingIndex
+        id: outletIndex
+        name: outletName
+        receptacle: outletType
+        rated_amps: outletCurrentCapacity
+        phase_id: outletPhaseID
+        switchable: outletControlSwitchable
+      scales:
+        rated_amps: 0.001
+      ignore_values:
+        rated_amps: ["-1"]
+        receptacle: ["0"]
+        phase_id: ["5", "6", "7", "8", "9", "10", "11", "12"]
+      field_enums:
+        pdu_id: eaton_pdu_id
+        receptacle: eaton_receptacle
+        phase_id: eaton_ln_phase
+        switchable: eaton_switchable
+
+  snmp_pdu_sensor_info:
+    sources:
+      - metric: temperatureName
+        when: {metric: temperatureProbeStatus, equals: "1"}
+        labels: {pdu_id: strappingIndex, id: temperatureIndex, name: temperatureName}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{constant_label: {type: temperature}}]
+      - metric: humidityName
+        when: {metric: humidityProbeStatus, equals: "1"}
+        labels: {pdu_id: strappingIndex, id: humidityIndex, name: humidityName}
+        label_enums: {pdu_id: eaton_pdu_id}
+        transforms: [{constant_label: {type: humidity}}]

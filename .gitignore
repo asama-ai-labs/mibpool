@@ -1,0 +1,6 @@
+/mibpool
+/bin/
+/mibs-local/
+/.cache/
+__pycache__/
+*.pyc

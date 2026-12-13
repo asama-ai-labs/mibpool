@@ -1,0 +1,31 @@
+# Synthetic Eaton inventory scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# ups_eaton_inventory module. Replace with a sanitized capture once one is contributed.
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="inventory",snmp_module="ups_eaton_inventory",vendor="eaton_ups"} 0.000631291
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="ups_eaton_inventory"} 0.000286208
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="ups_eaton_inventory"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="ups_eaton_inventory"} 1
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="ups_eaton_inventory"} 8
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="ups_eaton_inventory"} 0.00024025
+# TYPE sysLocation gauge
+sysLocation{sysLocation="Lab row B rack 4"} 1
+# TYPE sysName gauge
+sysName{sysName="ups-eaton-1"} 1
+# TYPE xupsConfigOutputWatts gauge
+xupsConfigOutputWatts 30000
+# TYPE xupsIdentManufacturer gauge
+xupsIdentManufacturer{xupsIdentManufacturer="EATON"} 1
+# TYPE xupsIdentModel gauge
+xupsIdentModel{xupsIdentModel="Eaton 93PM 30kW          "} 1
+# TYPE xupsIdentPartNumber gauge
+xupsIdentPartNumber{xupsIdentPartNumber="93PM30-1234"} 1
+# TYPE xupsIdentSerialNumber gauge
+xupsIdentSerialNumber{xupsIdentSerialNumber="GA123A0001"} 1
+# TYPE xupsIdentSoftwareVersion gauge
+xupsIdentSoftwareVersion{xupsIdentSoftwareVersion="INV: 2.04  "} 1

@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: juniper
+module: inventory
+# Written from the MIBs; not yet validated against a live device.
+# Interfaces, LLDP, LAG, FDB and HOST-RESOURCES mappings come from the shared file.
+# Chassis, power supplies and fans come from JUNIPER-MIB instead of ENTITY-MIB.
+include:
+  - common/standard_inventory.yaml
+mappings:
+  # sysDescr: "Juniper Networks, Inc. qfx5120-48y-8c Ethernet Switch, kernel JUNOS 21.4R3-S4.9, Build date: ..."
+  snmp_switch_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Juniper
+      fields:
+        hostname: sysName
+        sys_descr: sysDescr
+        location: sysLocation
+        contact: sysContact
+        serial_number: jnxBoxSerialNo
+        hw_rev: jnxBoxRevision
+        box_descr: jnxBoxDescr
+      extract:
+        - label: firmware_version
+          from: sys_descr
+          regex: 'JUNOS ([^\s,\]]+)'
+        - label: model
+          from: sys_descr
+          regex: 'Juniper Networks, Inc\. (\S+)'
+        # jnxBoxDescr: "Juniper QFX5120-48Y-8C Switch", when sysDescr is not the default.
+        # Only a model-shaped token (letters then a digit) matches, so a virtual
+        # chassis ("Juniper Virtual Chassis Switch") leaves model unset.
+        - label: model
+          from: box_descr
+          regex: '^Juniper ([A-Za-z]+[0-9][^\s]*)'
+      drop_labels: [box_descr]
+
+  snmp_switch_chassis_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        id: "1"
+        manufacturer: Juniper
+      fields:
+        descr: jnxBoxDescr
+        serial_number: jnxBoxSerialNo
+        hw_rev: jnxBoxRevision
+
+  # jnxContentsTable, container 2 = power supplies. id is L1, matching
+  # snmp_switch_psu_health_info.
+  snmp_switch_psu_info:
+    join_info:
+      indexes: [jnxContentsContainerIndex, jnxContentsL1Index, jnxContentsL2Index, jnxContentsL3Index]
+      keep_if_label_equals:
+        container: "2"
+      fields:
+        container: jnxContentsContainerIndex
+        name: jnxContentsDescr
+        serial_number: jnxContentsSerialNo
+        part_number: jnxContentsPartNo
+        hw_rev: jnxContentsRevision
+      label_templates:
+        id: "{jnxContentsL1Index}"
+      drop_labels: [container]
+
+  # Container 4 = fans. id is "tray.fan", matching snmp_switch_fan_health_info.
+  snmp_switch_fan_info:
+    join_info:
+      indexes: [jnxContentsContainerIndex, jnxContentsL1Index, jnxContentsL2Index, jnxContentsL3Index]
+      keep_if_label_equals:
+        container: "4"
+      fields:
+        container: jnxContentsContainerIndex
+        name: jnxContentsDescr
+        serial_number: jnxContentsSerialNo
+      label_templates:
+        id: "{jnxContentsL1Index}.{jnxContentsL2Index}"
+        tray_id: "{jnxContentsL1Index}"
+      drop_labels: [container]

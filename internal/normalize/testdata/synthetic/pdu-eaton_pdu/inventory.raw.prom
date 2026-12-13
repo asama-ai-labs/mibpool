@@ -1,0 +1,138 @@
+# Synthetic eaton_pdu inventory scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# pdu_eaton_pdu_inventory module. Replace with a sanitized capture once one is contributed.
+# TYPE firmwareVersion gauge
+firmwareVersion{firmwareVersion="06.00.0003",strappingIndex="0"} 1
+firmwareVersion{firmwareVersion="06.00.0003",strappingIndex="1"} 1
+# TYPE groupChildCount gauge
+groupChildCount{groupIndex="1",strappingIndex="0"} 8
+groupChildCount{groupIndex="1",strappingIndex="1"} 8
+groupChildCount{groupIndex="2",strappingIndex="0"} 8
+groupChildCount{groupIndex="3",strappingIndex="0"} 8
+groupChildCount{groupIndex="4",strappingIndex="0"} 8
+# TYPE groupCurrentCapacity gauge
+groupCurrentCapacity{groupIndex="1",strappingIndex="0"} 16000
+groupCurrentCapacity{groupIndex="1",strappingIndex="1"} 16000
+groupCurrentCapacity{groupIndex="2",strappingIndex="0"} 16000
+groupCurrentCapacity{groupIndex="3",strappingIndex="0"} 16000
+groupCurrentCapacity{groupIndex="4",strappingIndex="0"} -1
+# TYPE groupName gauge
+groupName{groupIndex="1",groupName="Breaker 1",strappingIndex="0"} 1
+groupName{groupIndex="1",groupName="Section A",strappingIndex="1"} 1
+groupName{groupIndex="2",groupName="Breaker 2",strappingIndex="0"} 1
+groupName{groupIndex="3",groupName="Breaker 3",strappingIndex="0"} 1
+groupName{groupIndex="4",groupName="My servers",strappingIndex="0"} 1
+# TYPE groupType gauge
+groupType{groupIndex="1",strappingIndex="0"} 1
+groupType{groupIndex="1",strappingIndex="1"} 4
+groupType{groupIndex="2",strappingIndex="0"} 1
+groupType{groupIndex="3",strappingIndex="0"} 1
+groupType{groupIndex="4",strappingIndex="0"} 5
+# TYPE groupVoltageMeasType gauge
+groupVoltageMeasType{groupIndex="1",strappingIndex="0"} 2
+groupVoltageMeasType{groupIndex="1",strappingIndex="1"} 1
+groupVoltageMeasType{groupIndex="2",strappingIndex="0"} 3
+groupVoltageMeasType{groupIndex="3",strappingIndex="0"} 4
+groupVoltageMeasType{groupIndex="4",strappingIndex="0"} 0
+# TYPE humidityName gauge
+humidityName{humidityIndex="1",humidityName="Rack inlet",strappingIndex="0"} 1
+# TYPE humidityProbeStatus gauge
+humidityProbeStatus{humidityIndex="1",strappingIndex="0"} 1
+# TYPE inputCurrentCapacity gauge
+inputCurrentCapacity{inputCurrentIndex="1",inputIndex="1",strappingIndex="0"} 16000
+inputCurrentCapacity{inputCurrentIndex="1",inputIndex="1",strappingIndex="1"} 16000
+inputCurrentCapacity{inputCurrentIndex="2",inputIndex="1",strappingIndex="0"} 16000
+inputCurrentCapacity{inputCurrentIndex="3",inputIndex="1",strappingIndex="0"} 16000
+inputCurrentCapacity{inputCurrentIndex="4",inputIndex="1",strappingIndex="0"} 16000
+# TYPE inputCurrentMeasType gauge
+inputCurrentMeasType{inputCurrentIndex="1",inputIndex="1",strappingIndex="0"} 3
+inputCurrentMeasType{inputCurrentIndex="1",inputIndex="1",strappingIndex="1"} 1
+inputCurrentMeasType{inputCurrentIndex="2",inputIndex="1",strappingIndex="0"} 4
+inputCurrentMeasType{inputCurrentIndex="3",inputIndex="1",strappingIndex="0"} 5
+inputCurrentMeasType{inputCurrentIndex="4",inputIndex="1",strappingIndex="0"} 2
+# TYPE inputFeedName gauge
+inputFeedName{inputFeedName="Feed A",inputIndex="1",strappingIndex="0"} 1
+inputFeedName{inputFeedName="Feed B",inputIndex="1",strappingIndex="1"} 1
+# TYPE inputPhaseDesignator gauge
+inputPhaseDesignator{inputCurrentIndex="1",inputIndex="1",inputPhaseDesignator="L1",strappingIndex="0"} 1
+inputPhaseDesignator{inputCurrentIndex="1",inputIndex="1",inputPhaseDesignator="L1",strappingIndex="1"} 1
+inputPhaseDesignator{inputCurrentIndex="2",inputIndex="1",inputPhaseDesignator="L2",strappingIndex="0"} 1
+inputPhaseDesignator{inputCurrentIndex="3",inputIndex="1",inputPhaseDesignator="L3",strappingIndex="0"} 1
+inputPhaseDesignator{inputCurrentIndex="4",inputIndex="1",inputPhaseDesignator="N",strappingIndex="0"} 1
+# TYPE inputPowerCapacity gauge
+inputPowerCapacity{inputIndex="1",strappingIndex="0"} 11000
+inputPowerCapacity{inputIndex="1",strappingIndex="1"} 1920
+# TYPE inputType gauge
+inputType{inputIndex="1",strappingIndex="0"} 4
+inputType{inputIndex="1",strappingIndex="1"} 1
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="inventory",snmp_module="pdu_eaton_pdu_inventory",vendor="eaton_pdu"} 0.003926041
+# TYPE outletControlSwitchable gauge
+outletControlSwitchable{outletIndex="1",strappingIndex="0"} 1
+outletControlSwitchable{outletIndex="1",strappingIndex="1"} 1
+outletControlSwitchable{outletIndex="2",strappingIndex="0"} 1
+outletControlSwitchable{outletIndex="2",strappingIndex="1"} 1
+outletControlSwitchable{outletIndex="3",strappingIndex="0"} 1
+# TYPE outletCurrentCapacity gauge
+outletCurrentCapacity{outletIndex="1",strappingIndex="0"} 10000
+outletCurrentCapacity{outletIndex="1",strappingIndex="1"} 10000
+outletCurrentCapacity{outletIndex="2",strappingIndex="0"} 10000
+outletCurrentCapacity{outletIndex="2",strappingIndex="1"} 16000
+outletCurrentCapacity{outletIndex="3",strappingIndex="0"} 16000
+# TYPE outletName gauge
+outletName{outletIndex="1",outletName="server-a",strappingIndex="0"} 1
+outletName{outletIndex="1",outletName="switch",strappingIndex="1"} 1
+outletName{outletIndex="2",outletName="kvm",strappingIndex="1"} 1
+outletName{outletIndex="2",outletName="server-b",strappingIndex="0"} 1
+outletName{outletIndex="3",outletName="server-c",strappingIndex="0"} 1
+# TYPE outletPhaseID gauge
+outletPhaseID{outletIndex="1",strappingIndex="0"} 2
+outletPhaseID{outletIndex="1",strappingIndex="1"} 1
+outletPhaseID{outletIndex="2",strappingIndex="0"} 3
+outletPhaseID{outletIndex="2",strappingIndex="1"} 1
+outletPhaseID{outletIndex="3",strappingIndex="0"} 4
+# TYPE outletType gauge
+outletType{outletIndex="1",strappingIndex="0"} 1
+outletType{outletIndex="1",strappingIndex="1"} 1
+outletType{outletIndex="2",strappingIndex="0"} 1
+outletType{outletIndex="2",strappingIndex="1"} 12
+outletType{outletIndex="3",strappingIndex="0"} 2
+# TYPE partNumber gauge
+partNumber{partNumber="EMA107-10",strappingIndex="1"} 1
+partNumber{partNumber="EMAB03",strappingIndex="0"} 1
+# TYPE serialNumber gauge
+serialNumber{serialNumber="G123A45678",strappingIndex="0"} 1
+serialNumber{serialNumber="G123A45679",strappingIndex="1"} 1
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="pdu_eaton_pdu_inventory"} 0.003591792
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="pdu_eaton_pdu_inventory"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="pdu_eaton_pdu_inventory"} 25
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="pdu_eaton_pdu_inventory"} 93
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="pdu_eaton_pdu_inventory"} 0.003361709
+# TYPE sysContact gauge
+sysContact{sysContact="noc@example.net"} 1
+# TYPE sysDescr gauge
+sysDescr{sysDescr="EPDU MA 0U (C20 16A 3P)21XC13:3XC19"} 1
+# TYPE sysLocation gauge
+sysLocation{sysLocation="Lab rack A1"} 1
+# TYPE sysName gauge
+sysName{sysName="epdu-lab"} 1
+# TYPE sysObjectID gauge
+sysObjectID{sysObjectID="1.3.6.1.4.1.534.6.6.7"} 1
+# TYPE sysUpTime gauge
+sysUpTime 1.23456789e+08
+# TYPE temperatureName gauge
+temperatureName{strappingIndex="0",temperatureIndex="1",temperatureName="Rack inlet"} 1
+temperatureName{strappingIndex="0",temperatureIndex="2",temperatureName="Probe 2"} 1
+temperatureName{strappingIndex="1",temperatureIndex="1",temperatureName="Chain inlet"} 1
+# TYPE temperatureProbeStatus gauge
+temperatureProbeStatus{strappingIndex="0",temperatureIndex="1"} 1
+temperatureProbeStatus{strappingIndex="0",temperatureIndex="2"} 0
+temperatureProbeStatus{strappingIndex="1",temperatureIndex="1"} 1
+# TYPE unitName gauge
+unitName{strappingIndex="0",unitName="epdu-a"} 1
+unitName{strappingIndex="1",unitName="epdu-a-chain1"} 1

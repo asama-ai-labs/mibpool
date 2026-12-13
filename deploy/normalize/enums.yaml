@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  health:
+    ok: OK
+    nonCritical: Warning
+    noncritical: Warning
+    degraded: Warning
+    critical: Critical
+    failed: Critical
+    other: Unknown
+    unknown: Unknown
+    Normal: OK
+    Warning: Warning
+    Critical: Critical
+    Unknown: Unknown
+    good: OK
+    online: OK
+    ready: OK
+    nonRecoverable: Critical
+    "3": OK
+    "4": Warning
+    "5": Critical
+    "6": Critical
+    cleared: OK
+    informational: OK
+    minor: Warning
+    major: Critical
+    normal: OK
+    warning: Warning
+    critical: Critical
+    belowLowerWarning: Warning
+    aboveUpperWarning: Warning
+    belowLowerCritical: Critical
+    aboveUpperCritical: Critical
+    unavailable: Unknown
+  power_state:
+    "1": Off
+    "2": On
+    "3": PoweringOn
+    "4": PoweringOff
+  component_state:
+    "1": Disabled
+    "2": Enabled
+    "3": StandbyOffline
+    Normal: Enabled
+    Warning: Enabled
+    Critical: Disabled
+    Enabled: Enabled
+    Disabled: Disabled

@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: cisco
+module: inventory
+# Written from the MIBs; not yet validated against a live device.
+# Interfaces, ENTITY (chassis, power supplies, fans, modules), LLDP, LAG, FDB and
+# HOST-RESOURCES mappings come from the shared file.
+include:
+  - common/standard_inventory.yaml
+mappings:
+  # sysDescr carries the release:
+  #   NX-OS:  "Cisco NX-OS(tm) nxos.9.3.8.bin, Software (nxos), Version 9.3(8), RELEASE SOFTWARE ..."
+  #   IOS-XE: "Cisco IOS Software [Cupertino], Catalyst L3 Switch Software (CAT9K_IOSXE), Version 17.9.4a, RELEASE SOFTWARE ..."
+  # Model and serial come from the single ENTITY chassis row; a stack or VSS has
+  # several, and those labels stay empty (see snmp_switch_chassis_info).
+  snmp_switch_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Cisco
+      fields:
+        hostname: sysName
+        sys_descr: sysDescr
+        location: sysLocation
+        contact: sysContact
+      enrich_singleton:
+        - indexes: [entPhysicalIndex]
+          keep_if_field_equals:
+            class: "3"
+          fields:
+            model: entPhysicalModelName
+            serial_number: entPhysicalSerialNum
+            hw_rev: entPhysicalHardwareRev
+            class: entPhysicalClass
+      extract:
+        - label: firmware_version
+          from: sys_descr
+          regex: 'Version ([^,\s]+)'
+      drop_labels: [class]

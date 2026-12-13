@@ -1,0 +1,153 @@
+# Synthetic generic switch telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# switch_generic_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE dot3StatsAlignmentErrors gauge
+dot3StatsAlignmentErrors{dot3StatsIndex="1"} 1
+dot3StatsAlignmentErrors{dot3StatsIndex="2"} 1
+dot3StatsAlignmentErrors{dot3StatsIndex="3"} 1
+# TYPE dot3StatsFCSErrors gauge
+dot3StatsFCSErrors{dot3StatsIndex="1"} 10
+dot3StatsFCSErrors{dot3StatsIndex="2"} 20
+dot3StatsFCSErrors{dot3StatsIndex="3"} 30
+# TYPE dot3StatsRateControlAbility gauge
+dot3StatsRateControlAbility{dot3StatsIndex="1"} 0
+dot3StatsRateControlAbility{dot3StatsIndex="2"} 0
+dot3StatsRateControlAbility{dot3StatsIndex="3"} 0
+# TYPE entPhySensorOperStatus gauge
+entPhySensorOperStatus{entPhysicalIndex="5",entPhysicalName=""} 1
+# TYPE entPhySensorPrecision gauge
+entPhySensorPrecision{entPhysicalIndex="5",entPhysicalName=""} 1
+# TYPE entPhySensorScale gauge
+entPhySensorScale{entPhysicalIndex="5",entPhysicalName=""} 9
+# TYPE entPhySensorType gauge
+entPhySensorType{entPhysicalIndex="5",entPhysicalName=""} 8
+# TYPE entPhySensorValue gauge
+entPhySensorValue{entPhysicalIndex="5",entPhysicalName=""} 334
+# TYPE entPhysicalClass gauge
+entPhysicalClass{entPhysicalIndex="1",entPhysicalName="Chassis"} 3
+entPhysicalClass{entPhysicalIndex="2",entPhysicalName="PSU 1"} 6
+entPhysicalClass{entPhysicalIndex="3",entPhysicalName="PSU 2"} 6
+entPhysicalClass{entPhysicalIndex="4",entPhysicalName="Fan 1"} 7
+entPhysicalClass{entPhysicalIndex="5",entPhysicalName=""} 8
+entPhysicalClass{entPhysicalIndex="6",entPhysicalName="ge-1"} 10
+# TYPE entPhysicalDescr gauge
+entPhysicalDescr{entPhysicalDescr="Acme 48-port switch",entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+entPhysicalDescr{entPhysicalDescr="Fan 1",entPhysicalIndex="4",entPhysicalName="Fan 1"} 1
+entPhysicalDescr{entPhysicalDescr="Inlet temperature",entPhysicalIndex="5",entPhysicalName=""} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 1",entPhysicalIndex="2",entPhysicalName="PSU 1"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 2",entPhysicalIndex="3",entPhysicalName="PSU 2"} 1
+entPhysicalDescr{entPhysicalDescr="port",entPhysicalIndex="6",entPhysicalName="ge-1"} 1
+# TYPE entPhysicalName gauge
+entPhysicalName{entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+entPhysicalName{entPhysicalIndex="2",entPhysicalName="PSU 1"} 1
+entPhysicalName{entPhysicalIndex="3",entPhysicalName="PSU 2"} 1
+entPhysicalName{entPhysicalIndex="4",entPhysicalName="Fan 1"} 1
+entPhysicalName{entPhysicalIndex="5",entPhysicalName=""} 1
+entPhysicalName{entPhysicalIndex="6",entPhysicalName="ge-1"} 1
+# TYPE entStateOper gauge
+entStateOper{entPhysicalIndex="1",entPhysicalName="Chassis"} 3
+entStateOper{entPhysicalIndex="2",entPhysicalName="PSU 1"} 3
+entStateOper{entPhysicalIndex="3",entPhysicalName="PSU 2"} 2
+entStateOper{entPhysicalIndex="4",entPhysicalName="Fan 1"} 4
+# TYPE hrProcessorLoad gauge
+hrProcessorLoad{hrDeviceIndex="196608"} 9
+# TYPE hrStorageAllocationUnits gauge
+hrStorageAllocationUnits{hrStorageIndex="1"} 1024
+# TYPE hrStorageUsed gauge
+hrStorageUsed{hrStorageIndex="1"} 4e+06
+# TYPE ifAdminStatus_info gauge
+ifAdminStatus_info{ifAdminStatus="down",ifIndex="3",ifName="ge-3"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="1",ifName="ge-1"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="100",ifName="lag1"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="2",ifName="ge-2"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="200",ifName="vlan10"} 1
+# TYPE ifAlias gauge
+ifAlias{ifAlias="",ifIndex="2",ifName="ge-2"} 1
+ifAlias{ifAlias="servers",ifIndex="200",ifName="vlan10"} 1
+ifAlias{ifAlias="spare",ifIndex="3",ifName="ge-3"} 1
+ifAlias{ifAlias="to-spine",ifIndex="100",ifName="lag1"} 1
+ifAlias{ifAlias="uplink-spine1",ifIndex="1",ifName="ge-1"} 1
+# TYPE ifCounterDiscontinuityTime gauge
+ifCounterDiscontinuityTime{ifIndex="1",ifName="ge-1"} 0
+ifCounterDiscontinuityTime{ifIndex="100",ifName="lag1"} 0
+ifCounterDiscontinuityTime{ifIndex="2",ifName="ge-2"} 0
+ifCounterDiscontinuityTime{ifIndex="200",ifName="vlan10"} 0
+ifCounterDiscontinuityTime{ifIndex="3",ifName="ge-3"} 0
+# TYPE ifHCInOctets gauge
+ifHCInOctets{ifIndex="1",ifName="ge-1"} 1e+06
+ifHCInOctets{ifIndex="100",ifName="lag1"} 1e+08
+ifHCInOctets{ifIndex="2",ifName="ge-2"} 2e+06
+ifHCInOctets{ifIndex="200",ifName="vlan10"} 2e+08
+ifHCInOctets{ifIndex="3",ifName="ge-3"} 3e+06
+# TYPE ifHCInUcastPkts gauge
+ifHCInUcastPkts{ifIndex="1",ifName="ge-1"} 5000
+ifHCInUcastPkts{ifIndex="100",ifName="lag1"} 500000
+ifHCInUcastPkts{ifIndex="2",ifName="ge-2"} 10000
+ifHCInUcastPkts{ifIndex="200",ifName="vlan10"} 1e+06
+ifHCInUcastPkts{ifIndex="3",ifName="ge-3"} 15000
+# TYPE ifHCOutOctets gauge
+ifHCOutOctets{ifIndex="1",ifName="ge-1"} 2e+06
+ifHCOutOctets{ifIndex="100",ifName="lag1"} 2e+08
+ifHCOutOctets{ifIndex="2",ifName="ge-2"} 4e+06
+ifHCOutOctets{ifIndex="200",ifName="vlan10"} 4e+08
+ifHCOutOctets{ifIndex="3",ifName="ge-3"} 6e+06
+# TYPE ifHCOutUcastPkts gauge
+ifHCOutUcastPkts{ifIndex="1",ifName="ge-1"} 7000
+ifHCOutUcastPkts{ifIndex="100",ifName="lag1"} 700000
+ifHCOutUcastPkts{ifIndex="2",ifName="ge-2"} 14000
+ifHCOutUcastPkts{ifIndex="200",ifName="vlan10"} 1.4e+06
+ifHCOutUcastPkts{ifIndex="3",ifName="ge-3"} 21000
+# TYPE ifInDiscards gauge
+ifInDiscards{ifIndex="1",ifName="ge-1"} 3
+ifInDiscards{ifIndex="100",ifName="lag1"} 300
+ifInDiscards{ifIndex="2",ifName="ge-2"} 6
+ifInDiscards{ifIndex="200",ifName="vlan10"} 600
+ifInDiscards{ifIndex="3",ifName="ge-3"} 9
+# TYPE ifInErrors gauge
+ifInErrors{ifIndex="1",ifName="ge-1"} 2
+ifInErrors{ifIndex="100",ifName="lag1"} 200
+ifInErrors{ifIndex="2",ifName="ge-2"} 4
+ifInErrors{ifIndex="200",ifName="vlan10"} 400
+ifInErrors{ifIndex="3",ifName="ge-3"} 6
+# TYPE ifIndex gauge
+ifIndex{ifIndex="1",ifName="ge-1"} 1
+ifIndex{ifIndex="100",ifName="lag1"} 100
+ifIndex{ifIndex="2",ifName="ge-2"} 2
+ifIndex{ifIndex="200",ifName="vlan10"} 200
+ifIndex{ifIndex="3",ifName="ge-3"} 3
+# TYPE ifName gauge
+ifName{ifIndex="1",ifName="ge-1"} 1
+ifName{ifIndex="100",ifName="lag1"} 1
+ifName{ifIndex="2",ifName="ge-2"} 1
+ifName{ifIndex="200",ifName="vlan10"} 1
+ifName{ifIndex="3",ifName="ge-3"} 1
+# TYPE ifOperStatus_info gauge
+ifOperStatus_info{ifIndex="1",ifName="ge-1",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="100",ifName="lag1",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="2",ifName="ge-2",ifOperStatus="down"} 1
+ifOperStatus_info{ifIndex="200",ifName="vlan10",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="3",ifName="ge-3",ifOperStatus="down"} 1
+# TYPE ifOutDiscards gauge
+ifOutDiscards{ifIndex="1",ifName="ge-1"} 1
+ifOutDiscards{ifIndex="100",ifName="lag1"} 100
+ifOutDiscards{ifIndex="2",ifName="ge-2"} 2
+ifOutDiscards{ifIndex="200",ifName="vlan10"} 200
+ifOutDiscards{ifIndex="3",ifName="ge-3"} 3
+# TYPE ifOutErrors gauge
+ifOutErrors{ifIndex="1",ifName="ge-1"} 0
+ifOutErrors{ifIndex="100",ifName="lag1"} 0
+ifOutErrors{ifIndex="2",ifName="ge-2"} 0
+ifOutErrors{ifIndex="200",ifName="vlan10"} 0
+ifOutErrors{ifIndex="3",ifName="ge-3"} 0
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="switch_generic_telemetry",vendor="switch_generic"} 0.003907583
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="switch_generic_telemetry"} 0.003447625
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="switch_generic_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="switch_generic_telemetry"} 30
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="switch_generic_telemetry"} 109
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="switch_generic_telemetry"} 0.003211

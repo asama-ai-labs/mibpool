@@ -1,0 +1,17 @@
+inventory snmp_pdu_breaker_info 6
+inventory snmp_pdu_inlet_info 1
+inventory snmp_pdu_phase_info 3
+inventory snmp_pdu_system_info 1
+module inventory pdu_geist_v5_inventory
+module telemetry pdu_geist_v5_telemetry
+telemetry snmp_pdu_breaker_current_amperes 6
+telemetry snmp_pdu_inlet_energy_kwh 1
+telemetry snmp_pdu_inlet_power_apparent_va 1
+telemetry snmp_pdu_inlet_power_factor 1
+telemetry snmp_pdu_inlet_power_watts 1
+telemetry snmp_pdu_phase_current_amperes 3
+telemetry snmp_pdu_phase_energy_kwh 3
+telemetry snmp_pdu_phase_power_apparent_va 3
+telemetry snmp_pdu_phase_power_factor 3
+telemetry snmp_pdu_phase_power_watts 3
+telemetry snmp_pdu_phase_voltage_volts 3

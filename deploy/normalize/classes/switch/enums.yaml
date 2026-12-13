@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Shared switch enums (OS10 + IF-MIB numeric tokens).
+enums:
+  if_oper_status:
+    "1": up
+    "2": down
+    "3": testing
+    "4": unknown
+    "5": dormant
+    "6": notPresent
+    "7": lowerLayerDown
+  if_admin_status:
+    "1": up
+    "2": down
+    "3": testing
+  # IANA ifType (subset seen on switches; unknown nums pass through unchanged).
+  if_type:
+    "1": other
+    "2": regular1822
+    "6": ethernetCsmacd
+    "24": softwareLoopback
+    "53": propVirtual
+    "131": tunnel
+    "135": l2vlan
+    "136": l3ipvlan
+    "161": ieee8023adLag
+  # DELLEMC-OS10-CHASSIS-MIB os10PowerSupplyType
+  psu_type:
+    "1": unknown
+    "2": ac
+    "3": dc
+  # HOST-RESOURCES-TYPES
+  hr_device_type:
+    "1.3.6.1.2.1.25.3.1.3": processor
+    "1.3.6.1.2.1.25.3.1.6": diskStorage
+    "1.3.6.1.2.1.25.3.1.12": coprocessor
+  hr_storage_type:
+    "1.3.6.1.2.1.25.2.1.1": other
+    "1.3.6.1.2.1.25.2.1.2": ram
+    "1.3.6.1.2.1.25.2.1.3": virtualMemory
+    "1.3.6.1.2.1.25.2.1.4": fixedDisk
+    "1.3.6.1.2.1.25.2.1.5": removableDisk
+    "1.3.6.1.2.1.25.2.1.10": networkDisk
+  # UCD-SNMP-MIB laTable: laIndex 1/2/3 = 1/5/15 minute load averages.
+  loadavg_period:
+    "1": 1m
+    "2": 5m
+    "3": 15m
+  # Q-BRIDGE-MIB dot1qTpFdbStatus
+  fdb_status:
+    "1": other
+    "2": invalid
+    "3": learned
+    "4": self
+    "5": mgmt
+  os10_oper_status:
+    "1": OK
+    "2": Warning
+    "3": Critical
+    "4": Unknown
+    "5": NotPresent
+  # DELLEMC-OS10-TC-MIB Os10ProcessorCardType (os10CardType)
+  card_type:
+    "0": notPresent
+    "1": s6000on
+    "2": s4048on
+    "3": s4048Ton
+    "4": s3048on
+    "5": s6010on
+    "6": s4148Fon
+    "7": s4128Fon
+    "8": s4148Ton
+    "9": s4128Ton
+    "10": s4148FEon
+    "11": s4148Uon
+    "12": s4200on
+    "13": mx5108Non
+    "14": mx9116Non
+    "15": s5148Fon
+    "16": z9100on
+    "17": s4248FBon
+    "18": s4248FBLon
+    "19": s4112Fon
+    "20": s4112Ton
+    "21": z9264Fon
+    "22": z9232Fon
+    "23": s5212Fon
+    "24": s5224Fon
+    "25": s5232Fon
+    "26": s5248Fon
+    "27": s5296Fon
+    "28": z9332Fon
+    "29": n3248TEon
+    "9999": unknown

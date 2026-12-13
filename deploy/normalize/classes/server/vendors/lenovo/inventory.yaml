@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: lenovo
+module: inventory
+mappings:
+  snmp_server_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Lenovo
+      fields:
+        model: machineLevelProductName
+        serial_number: machineLevelSerialNumber
+        sku: machineLevelVpdMachineType
+        uuid: machineLevelUUID
+
+  snmp_server_bios_info:
+    join_info:
+      indexes: [xccVpdIndex]
+      keep_if_label_equals:
+        type: UEFI
+      fields:
+        version: xccVpdVersionString
+        release_date: xccVpdReleaseDate
+        type: xccVpdType
+
+  snmp_server_bmc_info:
+    sources:
+      - metric: xccVpdVersionString
+        when:
+          label: xccVpdType
+          contains: BMC(Active)
+        labels:
+          firmware_version: xccVpdVersionString
+
+  snmp_server_firmware_info:
+    join_info:
+      indexes: [xccVpdIndex]
+      fields:
+        component: xccVpdType
+        firmware_version: xccVpdVersionString
+
+  snmp_server_processor_info:
+    join_info:
+      indexes: [cpuVpdIndex]
+      fields:
+        id: cpuVpdIndex
+        model: cpuVpdCpuModel
+        total_cores: cpuVpdCores
+        total_threads: cpuVpdThreads
+        speed_mhz: cpuVpdSpeed
+        socket: cpuVpdDescription
+
+  snmp_server_memory_info:
+    join_info:
+      indexes: [memoryVpdIndex]
+      scales:
+        capacity_mib: 1024
+      omit_if_zero: [capacity_mib]
+      fields:
+        id: memoryVpdIndex
+        slot: memoryVpdDescription
+        capacity_mib: memoryVpdSize
+        part_number: memoryVpdPartNumber
+        serial_number: memoryVpdFRUSerialNumber
+        speed_mhz: memoryConfigSpeed
+        max_speed_mhz: memoryRatedSpeed
+
+  snmp_server_drive_info:
+    join_info:
+      indexes: [diskIndex]
+      fields:
+        id: diskIndex
+        name: diskFruName
+
+  snmp_server_powersupply_info:
+    join_info:
+      indexes: [powerIndex]
+      fields:
+        id: powerIndex
+        name: powerFruName
+        serial_number: powerFRUSerialNumber
+        part_number: powerPartNumber
+        fru_number: powerFRUNumber
+
+  snmp_server_powersupply_power_capacity_watts:
+    sources:
+      - metric: fuelGaugeTotalPowerAvailable
+        labels: {}
+
+  snmp_server_component_fru_info:
+    join_info:
+      indexes: [componentLevelVpdIndex]
+      omit_if_label_contains:
+        name: PSU_
+      fields:
+        id: componentLevelVpdIndex
+        name: componentLevelVpdFruName
+        fru_number: componentLevelVpdFruNumber
+        serial_number: componentLevelVpdSerialNumber
+        manufacturer: componentLevelVpdManufacturingId
+
+  snmp_server_network_adapter_info:
+    join_info:
+      indexes: [adapterGenericIndex]
+      fields:
+        id: adapterGenericIndex
+        model: adapterGenericVPDProdName
+        pci_location: adapterGenericLocation
+        connection_status: adapterNetworkPortPhyPortLinkStatus

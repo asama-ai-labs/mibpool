@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Validated against LibreNMS recording liebert_mph2rg (MPH2 on an RPC2 card);
+# other tables written from the MIB.
+vendor: vertiv_liebert_pdu
+display_name: Vertiv Liebert MPH2 / MPX
+auths:
+  - v2c
+  - public_v2
+# Liebert RPC2 / IntelliSlot cards report the bare liebertGlobalProducts OID
+# (1.3.6.1.4.1.476.1.42) for PDUs and UPSes alike. Only agents that answer the
+# lgpPdu subtree are PDUs. Geist-based Vertiv PDUs (21239) are geist_v5.
+sysObjectID:
+  - 1.3.6.1.4.1.476.1.42
+requires_oid: 1.3.6.1.4.1.476.1.42.3.8
+identity:
+  product_name_oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.20.1.1
+  serial_number_oid: 1.3.6.1.4.1.476.1.42.3.8.20.1.45.1
+modules:
+  telemetry: pdu_vertiv_liebert_pdu_telemetry
+  inventory: pdu_vertiv_liebert_pdu_inventory

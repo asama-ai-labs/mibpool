@@ -1,0 +1,1513 @@
+auths:
+  v3:
+    community: public
+    security_level: noAuthNoPriv
+    username: snmpuser
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 3
+modules:
+  server_lenovo_inventory:
+    walk:
+    - 1.3.6.1.4.1.19046.11.1.1.11.2.1
+    - 1.3.6.1.4.1.19046.11.1.1.12.2.1
+    - 1.3.6.1.4.1.19046.11.1.1.5.1.1
+    - 1.3.6.1.4.1.19046.11.1.1.5.17.1
+    - 1.3.6.1.4.1.19046.11.1.1.5.2.1
+    - 1.3.6.1.4.1.19046.11.1.1.5.20.1
+    - 1.3.6.1.4.1.19046.11.1.1.5.21.1
+    - 1.3.6.1.4.1.19046.11.1.1.8.2.1
+    get:
+    - 1.3.6.1.4.1.19046.11.1.1.10.1.9.0
+    metrics:
+    - name: fuelGaugeTotalPowerAvailable
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.9
+      type: gauge
+      help: This field displays the calculated total remaining power available value
+    - name: powerIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+      lookups:
+      - labels:
+        - powerIndex
+        labelname: powerFruName
+        oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.2
+        type: DisplayString
+    - name: powerFruName
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.2
+      type: DisplayString
+      help: PSU bay label (PSU 1, PSU 2).
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+      lookups:
+      - labels:
+        - powerIndex
+        labelname: powerFruName
+        oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.2
+        type: DisplayString
+    - name: powerPartNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.3
+      type: DisplayString
+      help: PSU part number.
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+      lookups:
+      - labels:
+        - powerIndex
+        labelname: powerFruName
+        oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.2
+        type: DisplayString
+    - name: powerFRUNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.4
+      type: DisplayString
+      help: power module FRU Number
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+      lookups:
+      - labels:
+        - powerIndex
+        labelname: powerFruName
+        oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.2
+        type: DisplayString
+    - name: powerFRUSerialNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.5
+      type: DisplayString
+      help: PSU serial number.
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+      lookups:
+      - labels:
+        - powerIndex
+        labelname: powerFruName
+        oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.2
+        type: DisplayString
+    - name: powerHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.6
+      type: DisplayString
+      help: PSU health text (e.g. Normal).
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+      lookups:
+      - labels:
+        - powerIndex
+        labelname: powerFruName
+        oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.2
+        type: DisplayString
+    - name: diskIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.12.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: diskIndex
+        type: gauge
+    - name: diskFruName
+      oid: 1.3.6.1.4.1.19046.11.1.1.12.2.1.2
+      type: DisplayString
+      help: Drive bay label (Drive 0, M2 Drive 0, etc.).
+      indexes:
+      - labelname: diskIndex
+        type: gauge
+    - name: diskHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.12.2.1.3
+      type: DisplayString
+      help: Drive health status text (e.g. Normal).
+      indexes:
+      - labelname: diskIndex
+        type: gauge
+    - name: xccVpdIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.1.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: xccVpdIndex
+        type: gauge
+    - name: xccVpdType
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.1.1.2
+      type: DisplayString
+      help: Firmware component type (BMC, UEFI, LXPM, etc.).
+      indexes:
+      - labelname: xccVpdIndex
+        type: gauge
+    - name: xccVpdVersionString
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.1.1.3
+      type: DisplayString
+      help: Firmware version string for the indexed component.
+      indexes:
+      - labelname: xccVpdIndex
+        type: gauge
+    - name: xccVpdReleaseDate
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.1.1.4
+      type: DisplayString
+      help: Firmware release date (YYYY-MM-DD).
+      indexes:
+      - labelname: xccVpdIndex
+        type: gauge
+    - name: componentLevelVpdIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.17.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: componentLevelVpdIndex
+        type: gauge
+    - name: componentLevelVpdFruNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.17.1.2
+      type: DisplayString
+      help: FRU part number for an installed component.
+      indexes:
+      - labelname: componentLevelVpdIndex
+        type: gauge
+    - name: componentLevelVpdFruName
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.17.1.3
+      type: DisplayString
+      help: FRU name for an installed system component.
+      indexes:
+      - labelname: componentLevelVpdIndex
+        type: gauge
+    - name: componentLevelVpdSerialNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.17.1.4
+      type: DisplayString
+      help: FRU serial number for an installed component.
+      indexes:
+      - labelname: componentLevelVpdIndex
+        type: gauge
+    - name: componentLevelVpdManufacturingId
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.17.1.5
+      type: DisplayString
+      help: FRU manufacturer ID string.
+      indexes:
+      - labelname: componentLevelVpdIndex
+        type: gauge
+    - name: machineLevelVpdMachineType
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.2.1.1
+      type: DisplayString
+      help: ThinkSystem machine type code (e.g. 7Z71).
+    - name: machineLevelVpdMachineModel
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.2.1.2
+      type: DisplayString
+      help: Machine model string from VPD (e.g. CTO1WW).
+    - name: machineLevelSerialNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.2.1.3
+      type: DisplayString
+      help: Chassis serial number from XCC machine-level VPD.
+    - name: machineLevelUUID
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.2.1.4
+      type: DisplayString
+      help: System UUID in hex without dashes.
+    - name: machineLevelProductName
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.2.1.5
+      type: DisplayString
+      help: Marketing product name (e.g. ThinkSystem SR630 V2).
+    - name: cpuVpdIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdDescription
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.2
+      type: DisplayString
+      help: CPU slot/name label from XCC inventory.
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdSpeed
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.3
+      type: gauge
+      help: CPU rated speed in MHz.
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdIdentifier
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.4
+      type: DisplayString
+      help: System CPU Identifier
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdType
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.5
+      type: DisplayString
+      help: System cpu Type
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdFamily
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.6
+      type: DisplayString
+      help: System cpu Family
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdCores
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.7
+      type: gauge
+      help: Number of CPU cores.
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdThreads
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.8
+      type: gauge
+      help: Number of CPU hardware threads.
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdVoltage
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.9
+      type: gauge
+      help: System cpu voltage in millivolts (1125 = 1.125 volts)
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdDataWidth
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.10
+      type: gauge
+      help: System cpu data width in bits
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.11
+      type: DisplayString
+      help: CPU health status text reported by XCC (e.g. Normal).
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: cpuVpdCpuModel
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+      type: DisplayString
+      help: CPU marketing model string.
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdCpuModel
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.12
+        type: DisplayString
+    - name: memoryVpdIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryVpdDescription
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+      type: DisplayString
+      help: DIMM slot label (e.g. DIMM_3).
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryVpdPartNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.3
+      type: DisplayString
+      help: DIMM manufacturer part number.
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryVpdFRUSerialNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.4
+      type: DisplayString
+      help: DIMM serial number.
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryVpdManufactureDate
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.5
+      type: DisplayString
+      help: System memory Manufacture Date in week/year format
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryVpdType
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.6
+      type: DisplayString
+      help: Memory technology (e.g. DDR4).
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryVpdSize
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.7
+      type: gauge
+      help: Installed DIMM size in GB.
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.8
+      type: DisplayString
+      help: DIMM health status text reported by XCC (e.g. Normal).
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryConfigSpeed
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.9
+      type: gauge
+      help: Configured memory speed in MT/s.
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryRatedSpeed
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.10
+      type: gauge
+      help: Rated memory speed in MT/s.
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryLenovoPartNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.11
+      type: DisplayString
+      help: Manufacturer or FRU part number.
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryVpdAEPFlag
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.12
+      type: gauge
+      help: 'Whether the DIMM is an Intel Optane/AEP module. Values: 0=standardDIMM,
+        1=AEP.'
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: ledIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.8.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: ledIndex
+        type: gauge
+    - name: ledIdentifier
+      oid: 1.3.6.1.4.1.19046.11.1.1.8.2.1.2
+      type: gauge
+      help: The unique identifier for this LED For consistent results, view as a table
+        and not as individual entries.
+      indexes:
+      - labelname: ledIndex
+        type: gauge
+    - name: ledLabel
+      oid: 1.3.6.1.4.1.19046.11.1.1.8.2.1.4
+      type: DisplayString
+      help: Human-readable LED label (chassis, DIMM, fan, etc.).
+      indexes:
+      - labelname: ledIndex
+        type: gauge
+    - name: ledState
+      oid: 1.3.6.1.4.1.19046.11.1.1.8.2.1.5
+      type: gauge
+      help: LED state description (color, on/off, blink).
+      indexes:
+      - labelname: ledIndex
+        type: gauge
+      enum_values:
+        0: 'off'
+        1: 'on'
+        2: blinking
+    - name: ledColor
+      oid: 1.3.6.1.4.1.19046.11.1.1.8.2.1.6
+      type: DisplayString
+      help: LED color name.
+      indexes:
+      - labelname: ledIndex
+        type: gauge
+  server_lenovo_pcie:
+    walk:
+    - 1.3.6.1.4.1.19046.11.1.1.14.2.1
+    - 1.3.6.1.4.1.19046.11.1.1.14.4.1
+    metrics:
+    - name: adapterGenericIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: adapterGenericIndex
+        type: gauge
+      lookups:
+      - labels:
+        - adapterGenericIndex
+        labelname: adapterGenericVPDProdName
+        oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.2
+        type: DisplayString
+    - name: adapterGenericVPDProdName
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.2
+      type: DisplayString
+      help: PCIe adapter product name from XCC inventory.
+      indexes:
+      - labelname: adapterGenericIndex
+        type: gauge
+      lookups:
+      - labels:
+        - adapterGenericIndex
+        labelname: adapterGenericVPDProdName
+        oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.2
+        type: DisplayString
+    - name: adapterGenericSlotNo
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.3
+      type: gauge
+      help: Physical PCI slot number (0 for onboard).
+      indexes:
+      - labelname: adapterGenericIndex
+        type: gauge
+      lookups:
+      - labels:
+        - adapterGenericIndex
+        labelname: adapterGenericVPDProdName
+        oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.2
+        type: DisplayString
+    - name: adapterGenericLocation
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.4
+      type: DisplayString
+      help: The Location of a particular PCI adapter.
+      indexes:
+      - labelname: adapterGenericIndex
+        type: gauge
+      lookups:
+      - labels:
+        - adapterGenericIndex
+        labelname: adapterGenericVPDProdName
+        oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.2
+        type: DisplayString
+    - name: adapterGenericCardInterface
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.5
+      type: DisplayString
+      help: The Card Interface of a particular PCI adapter.
+      indexes:
+      - labelname: adapterGenericIndex
+        type: gauge
+      lookups:
+      - labels:
+        - adapterGenericIndex
+        labelname: adapterGenericVPDProdName
+        oid: 1.3.6.1.4.1.19046.11.1.1.14.2.1.2
+        type: DisplayString
+    - name: adapterNetworkPortIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortNetworkVPDProdName
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.2
+      type: DisplayString
+      help: The Product Name and PFA of the network function for this port and PFA
+        is in HEX.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortPhyPortNo
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.3
+      type: gauge
+      help: The Physical Port No
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortPhyPortConnector
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.4
+      type: DisplayString
+      help: The Physical Port Connector Layout in the network function for this port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortPhyPortBurnedinAddress
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.5
+      type: DisplayString
+      help: The Physical Permanent (burned-In) Address of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortNo
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.6
+      type: gauge
+      help: The Port No
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortMaxDataSize
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.7
+      type: gauge
+      help: The Port Max Data Size of this network port in the network function.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortPermanentAddress
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.8
+      type: DisplayString
+      help: The Permanent Address of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortNetworkAddress
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.9
+      type: DisplayString
+      help: The Network Address of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortLinkTechnology
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.10
+      type: DisplayString
+      help: The Link Technology of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortvNICMode
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.11
+      type: DisplayString
+      help: If the logical port vNIC mode is Virtual Fabric mode, Switch Independent
+        mode, or Unified Fabric Protocol mode, this column returns 1(enabled), otherwise,
+        the columen returns 0(disabled)
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortMaxSpeed
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.12
+      type: DisplayString
+      help: The Maximum Bandwidth in Gbps of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortProtocolType
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.13
+      type: DisplayString
+      help: The Protocol Type of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortCurrentProtocol
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.14
+      type: DisplayString
+      help: The Current Work Protocol of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortFCoEPermanentAddress
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.15
+      type: DisplayString
+      help: The FCoE Permanent Address of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortFCoENetworkAddress
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.16
+      type: DisplayString
+      help: The FCoE Network Address of a particular network port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortConnectionType
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.17
+      type: DisplayString
+      help: The Connection Type of a particular network port if its current work protocol
+        is FC or FCoE.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortRole
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.18
+      type: DisplayString
+      help: The Port Role of a particular network port if its current work protocol
+        is FC or FCoE.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortTargetRelativePortNo
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.19
+      type: gauge
+      help: The Target Relative Port No
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortPhyPortLinkStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.20
+      type: DisplayString
+      help: Physical port link status from adapterNetworkPortTable.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+    - name: adapterNetworkPortPhyPortLinkSpeed
+      oid: 1.3.6.1.4.1.19046.11.1.1.14.4.1.21
+      type: DisplayString
+      help: The Physical Port Link Speed in the network function for this port.
+      indexes:
+      - labelname: adapterNetworkPortIndex
+        type: gauge
+  server_lenovo_telemetry:
+    walk:
+    - 1.3.6.1.4.1.19046.11.1.1.1
+    - 1.3.6.1.4.1.19046.11.1.1.10.1
+    - 1.3.6.1.4.1.19046.11.1.1.10.2
+    - 1.3.6.1.4.1.19046.11.1.1.11.2.1
+    - 1.3.6.1.4.1.19046.11.1.1.12.2.1
+    - 1.3.6.1.4.1.19046.11.1.1.2
+    - 1.3.6.1.4.1.19046.11.1.1.3
+    - 1.3.6.1.4.1.19046.11.1.1.4.2.1
+    - 1.3.6.1.4.1.19046.11.1.1.5.20.1.1
+    - 1.3.6.1.4.1.19046.11.1.1.5.20.1.11
+    - 1.3.6.1.4.1.19046.11.1.1.5.20.1.2
+    - 1.3.6.1.4.1.19046.11.1.1.5.21.1.1
+    - 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+    - 1.3.6.1.4.1.19046.11.1.1.5.21.1.8
+    metrics:
+    - name: tempNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.1
+      type: gauge
+      help: Row count in the corresponding SNMP table on this host.
+    - name: tempIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempDescr
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+      type: DisplayString
+      help: Temperature sensor name (e.g. Ambient Temp, CPU 1 Temp).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempReading
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.3
+      type: DisplayString
+      help: Current temperature reading in degrees Celsius (string from XCC).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempNominalReading
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.4
+      type: DisplayString
+      help: Current measured sensor reading.
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempNonRecovLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.5
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempCritLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.6
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempNonCritLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.7
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempNonRecovLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.8
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempCritLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.9
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempNonCritLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.10
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: tempHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.11
+      type: DisplayString
+      help: Temperature sensor health text (e.g. Normal).
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.1.2.1.2
+        type: DisplayString
+    - name: fuelGaugePowerCappingPolicySetting
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.1
+      type: gauge
+      help: 'Active power capping policy (rack systems). Values: 0=noPowerLimit, 1=staticPowerLimit.'
+      enum_values:
+        0: noPowerLimit
+        1: staticPowerLimit
+    - name: fuelGaugeStaticPowerPcapSoftMin
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.2
+      type: gauge
+      help: This field displays power capping soft minimum value
+    - name: fuelGaugeStaticPowerPcapMin
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.3
+      type: gauge
+      help: This field displays power capping minimum value
+    - name: fuelGaugeStaticPowerPcapCurrentSetting
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.4
+      type: gauge
+      help: This field is used to display or set the current power capping value
+    - name: fuelGaugeStaticPowerPcapMax
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.5
+      type: gauge
+      help: This field displays power capping maximum value
+    - name: fuelGaugeStaticPowerPcapMode
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.6
+      type: gauge
+      help: 'Whether power cap limits apply to output or input power. Values: 0=output,
+        1=input.'
+      enum_values:
+        0: output
+        1: input
+    - name: fuelGaugeSystemMaxPower
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.7
+      type: gauge
+      help: This field displays the system maximum power available value
+    - name: fuelGaugePowerRemaining
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.8
+      type: gauge
+      help: This field displays power remaining value
+    - name: fuelGaugeTotalPowerAvailable
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.9
+      type: gauge
+      help: This field displays the calculated total remaining power available value
+    - name: fuelGaugeTotalPowerInUse
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.10
+      type: gauge
+      help: Total system power draw in watts.
+    - name: fuelGaugePowerConsumptionCpu
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.11
+      type: gauge
+      help: Processor power draw in watts.
+    - name: fuelGaugePowerConsumptionMemory
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.12
+      type: gauge
+      help: Memory power draw in watts.
+    - name: fuelGaugePowerConsumptionOther
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.1.13
+      type: gauge
+      help: Non-CPU/memory power draw in watts.
+    - name: powerPolicyIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.2.1.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: powerPolicyIndex
+        type: gauge
+    - name: powerPolicyName
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.2.1.1.2
+      type: OctetString
+      help: Power redundancy policy name.
+      indexes:
+      - labelname: powerPolicyIndex
+        type: gauge
+    - name: powerPolicyPwrSupplyFailureLimit
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.2.1.1.3
+      type: gauge
+      help: The maximum number of power supplies that can fail in a chassis while
+        still providing redundancy.
+      indexes:
+      - labelname: powerPolicyIndex
+        type: gauge
+    - name: powerPolicyMaxPowerLimit
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.2.1.1.4
+      type: gauge
+      help: Maximum available power in watts for this policy.
+      indexes:
+      - labelname: powerPolicyIndex
+        type: gauge
+    - name: powerPolicyEstimatedUtilization
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.2.1.1.5
+      type: gauge
+      help: The estimated utilization (as a percentage) based on current power usage.
+      indexes:
+      - labelname: powerPolicyIndex
+        type: gauge
+    - name: powerPolicyActivate
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.2.1.1.6
+      type: gauge
+      help: 'Whether this power redundancy policy row is active. Values: 0=disabled,
+        1=enabled.'
+      indexes:
+      - labelname: powerPolicyIndex
+        type: gauge
+      enum_values:
+        0: disabled
+        1: enabled
+    - name: powerRestorePolicy
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.2.2.1
+      type: gauge
+      help: 'AC power restore behavior after an outage. Values: 0=alwaysoff, 1=restore,
+        2=alwayson.'
+      enum_values:
+        0: alwaysoff
+        1: restore
+        2: alwayson
+    - name: powerRestoreDelay
+      oid: 1.3.6.1.4.1.19046.11.1.1.10.2.2.2
+      type: gauge
+      help: 'Delay before auto power-on when restore policy applies. Values: 0=disabled,
+        1=random.'
+      enum_values:
+        0: disabled
+        1: random
+    - name: powerIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+    - name: powerFruName
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.2
+      type: DisplayString
+      help: PSU bay label (PSU 1, PSU 2).
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+    - name: powerPartNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.3
+      type: DisplayString
+      help: PSU part number.
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+    - name: powerFRUNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.4
+      type: DisplayString
+      help: power module FRU Number
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+    - name: powerFRUSerialNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.5
+      type: DisplayString
+      help: PSU serial number.
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+    - name: powerHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.11.2.1.6
+      type: DisplayString
+      help: PSU health text (e.g. Normal).
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+    - name: diskIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.12.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: diskIndex
+        type: gauge
+    - name: diskFruName
+      oid: 1.3.6.1.4.1.19046.11.1.1.12.2.1.2
+      type: DisplayString
+      help: Drive bay label (Drive 0, M2 Drive 0, etc.).
+      indexes:
+      - labelname: diskIndex
+        type: gauge
+    - name: diskHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.12.2.1.3
+      type: DisplayString
+      help: Drive health status text (e.g. Normal).
+      indexes:
+      - labelname: diskIndex
+        type: gauge
+    - name: voltNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.1
+      type: gauge
+      help: Row count in the corresponding SNMP table on this host.
+    - name: voltIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltDescr
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+      type: DisplayString
+      help: Voltage rail name (e.g. SysBrd 12V, CMOS Battery).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltReading
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.3
+      type: DisplayString
+      help: Current voltage reading in volts (string from XCC).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltNominalReading
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.4
+      type: DisplayString
+      help: Current measured sensor reading.
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltNonRecovLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.5
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltCritLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.6
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltNonCritLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.7
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltNonRecovLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.8
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltCritLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.9
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltNonCritLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.10
+      type: DisplayString
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: voltHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.11
+      type: DisplayString
+      help: Voltage sensor health text (e.g. Normal).
+      indexes:
+      - labelname: voltIndex
+        type: gauge
+      lookups:
+      - labels:
+        - voltIndex
+        labelname: voltDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.2.2.1.2
+        type: DisplayString
+    - name: fanNumber
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.1
+      type: gauge
+      help: Row count in the corresponding SNMP table on this host.
+    - name: fanIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanDescr
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+      type: DisplayString
+      help: Fan tachometer name (front/rear pair per rotor).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanSpeed
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.3
+      type: DisplayString
+      help: Fan speed as percent of maximum RPM (string from XCC).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanNonRecovLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.4
+      type: gauge
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanCritLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.5
+      type: gauge
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanNonCritLimitHigh
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.6
+      type: gauge
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanNonRecovLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.7
+      type: gauge
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanCritLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.8
+      type: gauge
+      help: Current fan tachometer RPM (XCC returns RPM here; MIB name is misleading).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanNonCritLimitLow
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.9
+      type: gauge
+      help: Configured threshold limit for the sensor (see paired Descr/Location label).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: fanHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.10
+      type: DisplayString
+      help: Fan health text (e.g. Normal).
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanDescr
+        oid: 1.3.6.1.4.1.19046.11.1.1.3.2.1.2
+        type: DisplayString
+    - name: systemHealthSummaryIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.4.2.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: systemHealthSummaryIndex
+        type: gauge
+    - name: systemHealthSummarySeverity
+      oid: 1.3.6.1.4.1.19046.11.1.1.4.2.1.2
+      type: DisplayString
+      help: System health summary severity.
+      indexes:
+      - labelname: systemHealthSummaryIndex
+        type: gauge
+    - name: systemHealthSummaryDescription
+      oid: 1.3.6.1.4.1.19046.11.1.1.4.2.1.3
+      type: DisplayString
+      help: System health summary description.
+      indexes:
+      - labelname: systemHealthSummaryIndex
+        type: gauge
+    - name: cpuVpdIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.2
+        type: DisplayString
+    - name: cpuVpdHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.11
+      type: DisplayString
+      help: CPU health status text reported by XCC (e.g. Normal).
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.2
+        type: DisplayString
+    - name: cpuVpdDescription
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.2
+      type: DisplayString
+      help: CPU slot/name label from XCC inventory.
+      indexes:
+      - labelname: cpuVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - cpuVpdIndex
+        labelname: cpuVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.20.1.2
+        type: DisplayString
+    - name: memoryVpdIndex
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryVpdDescription
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+      type: DisplayString
+      help: DIMM slot label (e.g. DIMM_3).
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString
+    - name: memoryHealthStatus
+      oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.8
+      type: DisplayString
+      help: DIMM health status text reported by XCC (e.g. Normal).
+      indexes:
+      - labelname: memoryVpdIndex
+        type: gauge
+      lookups:
+      - labels:
+        - memoryVpdIndex
+        labelname: memoryVpdDescription
+        oid: 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+        type: DisplayString

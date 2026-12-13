@@ -1,0 +1,190 @@
+# Synthetic generic switch inventory scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# switch_generic_inventory module. Replace with a sanitized capture once one is contributed.
+# TYPE dot1dBaseBridgeAddress gauge
+dot1dBaseBridgeAddress{dot1dBaseBridgeAddress="00:16:3E:00:00:01"} 1
+# TYPE dot1dBaseNumPorts gauge
+dot1dBaseNumPorts 52
+# TYPE dot1dBaseType gauge
+dot1dBaseType 2
+# TYPE dot3adAggActorAdminKey gauge
+dot3adAggActorAdminKey{dot3adAggIndex="100"} 1001
+# TYPE dot3adAggPortActorOperKey gauge
+dot3adAggPortActorOperKey{dot3adAggPortIndex="1"} 1001
+dot3adAggPortActorOperKey{dot3adAggPortIndex="2"} 1001
+dot3adAggPortActorOperKey{dot3adAggPortIndex="3"} 0
+# TYPE dot3adAggPortAttachedAggID gauge
+dot3adAggPortAttachedAggID{dot3adAggPortIndex="1"} 100
+dot3adAggPortAttachedAggID{dot3adAggPortIndex="2"} 100
+dot3adAggPortAttachedAggID{dot3adAggPortIndex="3"} 0
+# TYPE entPhysicalClass gauge
+entPhysicalClass{entPhysicalIndex="1"} 3
+entPhysicalClass{entPhysicalIndex="2"} 6
+entPhysicalClass{entPhysicalIndex="3"} 6
+entPhysicalClass{entPhysicalIndex="4"} 7
+entPhysicalClass{entPhysicalIndex="5"} 8
+entPhysicalClass{entPhysicalIndex="6"} 10
+# TYPE entPhysicalContainedIn gauge
+entPhysicalContainedIn{entPhysicalIndex="1"} 0
+entPhysicalContainedIn{entPhysicalIndex="2"} 1
+entPhysicalContainedIn{entPhysicalIndex="3"} 1
+entPhysicalContainedIn{entPhysicalIndex="4"} 1
+entPhysicalContainedIn{entPhysicalIndex="5"} 1
+entPhysicalContainedIn{entPhysicalIndex="6"} 1
+# TYPE entPhysicalDescr gauge
+entPhysicalDescr{entPhysicalDescr="Acme 48-port switch",entPhysicalIndex="1"} 1
+entPhysicalDescr{entPhysicalDescr="Fan 1",entPhysicalIndex="4"} 1
+entPhysicalDescr{entPhysicalDescr="Inlet temperature",entPhysicalIndex="5"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 1",entPhysicalIndex="2"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 2",entPhysicalIndex="3"} 1
+entPhysicalDescr{entPhysicalDescr="port",entPhysicalIndex="6"} 1
+# TYPE entPhysicalFirmwareRev gauge
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="1"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="2"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="3"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="4"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="5"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="6"} 1
+# TYPE entPhysicalHardwareRev gauge
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="2"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="3"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="4"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="5"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="6"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="B1",entPhysicalIndex="1"} 1
+# TYPE entPhysicalIsFRU gauge
+entPhysicalIsFRU{entPhysicalIndex="1"} 1
+entPhysicalIsFRU{entPhysicalIndex="2"} 1
+entPhysicalIsFRU{entPhysicalIndex="3"} 1
+entPhysicalIsFRU{entPhysicalIndex="4"} 1
+entPhysicalIsFRU{entPhysicalIndex="5"} 2
+entPhysicalIsFRU{entPhysicalIndex="6"} 2
+# TYPE entPhysicalMfgName gauge
+entPhysicalMfgName{entPhysicalIndex="1",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="2",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="3",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="4",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="5",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="6",entPhysicalMfgName=""} 1
+# TYPE entPhysicalModelName gauge
+entPhysicalModelName{entPhysicalIndex="1",entPhysicalModelName="ACME-48G"} 1
+entPhysicalModelName{entPhysicalIndex="2",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="3",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="4",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="5",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="6",entPhysicalModelName=""} 1
+# TYPE entPhysicalName gauge
+entPhysicalName{entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+entPhysicalName{entPhysicalIndex="2",entPhysicalName="PSU 1"} 1
+entPhysicalName{entPhysicalIndex="3",entPhysicalName="PSU 2"} 1
+entPhysicalName{entPhysicalIndex="4",entPhysicalName="Fan 1"} 1
+entPhysicalName{entPhysicalIndex="5",entPhysicalName=""} 1
+entPhysicalName{entPhysicalIndex="6",entPhysicalName="ge-1"} 1
+# TYPE entPhysicalSerialNum gauge
+entPhysicalSerialNum{entPhysicalIndex="1",entPhysicalSerialNum="ACM0000001"} 1
+entPhysicalSerialNum{entPhysicalIndex="2",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="3",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="4",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="5",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="6",entPhysicalSerialNum=""} 1
+# TYPE entPhysicalSoftwareRev gauge
+entPhysicalSoftwareRev{entPhysicalIndex="1",entPhysicalSoftwareRev="2.1.0"} 1
+entPhysicalSoftwareRev{entPhysicalIndex="2",entPhysicalSoftwareRev=""} 1
+entPhysicalSoftwareRev{entPhysicalIndex="3",entPhysicalSoftwareRev=""} 1
+entPhysicalSoftwareRev{entPhysicalIndex="4",entPhysicalSoftwareRev=""} 1
+entPhysicalSoftwareRev{entPhysicalIndex="5",entPhysicalSoftwareRev=""} 1
+entPhysicalSoftwareRev{entPhysicalIndex="6",entPhysicalSoftwareRev=""} 1
+# TYPE hrDeviceDescr gauge
+hrDeviceDescr{hrDeviceDescr="ARM Cortex-A9",hrDeviceIndex="196608"} 1
+# TYPE hrDeviceType gauge
+hrDeviceType{hrDeviceIndex="196608",hrDeviceType="1.3.6.1.2.1.25.3.1.3"} 1
+# TYPE hrStorageAllocationUnits gauge
+hrStorageAllocationUnits{hrStorageIndex="1"} 1024
+# TYPE hrStorageDescr gauge
+hrStorageDescr{hrStorageDescr="Physical memory",hrStorageIndex="1"} 1
+# TYPE hrStorageSize gauge
+hrStorageSize{hrStorageIndex="1"} 1.6e+07
+# TYPE hrStorageType gauge
+hrStorageType{hrStorageIndex="1",hrStorageType="1.3.6.1.2.1.25.2.1.2"} 1
+# TYPE ifAlias gauge
+ifAlias{ifAlias="",ifIndex="2",ifName="ge-2"} 1
+ifAlias{ifAlias="servers",ifIndex="200",ifName="vlan10"} 1
+ifAlias{ifAlias="spare",ifIndex="3",ifName="ge-3"} 1
+ifAlias{ifAlias="to-spine",ifIndex="100",ifName="lag1"} 1
+ifAlias{ifAlias="uplink-spine1",ifIndex="1",ifName="ge-1"} 1
+# TYPE ifDescr gauge
+ifDescr{ifDescr="ge-1",ifIndex="1",ifName="ge-1"} 1
+ifDescr{ifDescr="ge-2",ifIndex="2",ifName="ge-2"} 1
+ifDescr{ifDescr="ge-3",ifIndex="3",ifName="ge-3"} 1
+ifDescr{ifDescr="lag1",ifIndex="100",ifName="lag1"} 1
+ifDescr{ifDescr="vlan10",ifIndex="200",ifName="vlan10"} 1
+# TYPE ifHighSpeed gauge
+ifHighSpeed{ifIndex="1",ifName="ge-1"} 25000
+ifHighSpeed{ifIndex="100",ifName="lag1"} 50000
+ifHighSpeed{ifIndex="2",ifName="ge-2"} 25000
+ifHighSpeed{ifIndex="200",ifName="vlan10"} 0
+ifHighSpeed{ifIndex="3",ifName="ge-3"} 100000
+# TYPE ifIndex gauge
+ifIndex{ifIndex="1",ifName="ge-1"} 1
+ifIndex{ifIndex="100",ifName="lag1"} 100
+ifIndex{ifIndex="2",ifName="ge-2"} 2
+ifIndex{ifIndex="200",ifName="vlan10"} 200
+ifIndex{ifIndex="3",ifName="ge-3"} 3
+# TYPE ifName gauge
+ifName{ifIndex="1",ifName="ge-1"} 1
+ifName{ifIndex="100",ifName="lag1"} 1
+ifName{ifIndex="2",ifName="ge-2"} 1
+ifName{ifIndex="200",ifName="vlan10"} 1
+ifName{ifIndex="3",ifName="ge-3"} 1
+# TYPE ifPhysAddress gauge
+ifPhysAddress{ifIndex="1",ifName="ge-1",ifPhysAddress="00:1C:73:00:00:01"} 1
+ifPhysAddress{ifIndex="100",ifName="lag1",ifPhysAddress="00:1C:73:00:00:64"} 1
+ifPhysAddress{ifIndex="2",ifName="ge-2",ifPhysAddress="00:1C:73:00:00:02"} 1
+ifPhysAddress{ifIndex="200",ifName="vlan10",ifPhysAddress="00:1C:73:00:00:C8"} 1
+ifPhysAddress{ifIndex="3",ifName="ge-3",ifPhysAddress="00:1C:73:00:00:03"} 1
+# TYPE ifType gauge
+ifType{ifIndex="1",ifName="ge-1"} 6
+ifType{ifIndex="100",ifName="lag1"} 161
+ifType{ifIndex="2",ifName="ge-2"} 6
+ifType{ifIndex="200",ifName="vlan10"} 135
+ifType{ifIndex="3",ifName="ge-3"} 6
+# TYPE lldpLocPortId gauge
+lldpLocPortId{lldpLocPortId="eth1",lldpLocPortNum="1"} 1
+# TYPE lldpLocPortIdSubtype gauge
+lldpLocPortIdSubtype{lldpLocPortNum="1"} 5
+# TYPE lldpRemChassisId gauge
+lldpRemChassisId{lldpRemChassisId="0x001122334455",lldpRemIndex="1",lldpRemLocalPortNum="1",lldpRemTimeMark="0"} 1
+# TYPE lldpRemChassisIdSubtype_info gauge
+lldpRemChassisIdSubtype_info{lldpRemChassisIdSubtype="macAddress",lldpRemIndex="1",lldpRemLocalPortNum="1",lldpRemTimeMark="0"} 1
+# TYPE lldpRemPortDesc gauge
+lldpRemPortDesc{lldpRemIndex="1",lldpRemLocalPortNum="1",lldpRemPortDesc="to-leaf1",lldpRemTimeMark="0"} 1
+# TYPE lldpRemPortId gauge
+lldpRemPortId{lldpRemIndex="1",lldpRemLocalPortNum="1",lldpRemPortId="Ethernet1/49",lldpRemTimeMark="0"} 1
+# TYPE lldpRemPortIdSubtype_info gauge
+lldpRemPortIdSubtype_info{lldpRemIndex="1",lldpRemLocalPortNum="1",lldpRemPortIdSubtype="interfaceName",lldpRemTimeMark="0"} 1
+# TYPE lldpRemSysName gauge
+lldpRemSysName{lldpRemIndex="1",lldpRemLocalPortNum="1",lldpRemSysName="spine1",lldpRemTimeMark="0"} 1
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="inventory",snmp_module="switch_generic_inventory",vendor="switch_generic"} 0.003505916
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="switch_generic_inventory"} 0.003291125
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="switch_generic_inventory"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="switch_generic_inventory"} 45
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="switch_generic_inventory"} 131
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="switch_generic_inventory"} 0.003009125
+# TYPE sysContact gauge
+sysContact{sysContact="noc@example.net"} 1
+# TYPE sysDescr gauge
+sysDescr{sysDescr="Acme Switch OS 2.1.0"} 1
+# TYPE sysLocation gauge
+sysLocation{sysLocation="Lab rack A1"} 1
+# TYPE sysName gauge
+sysName{sysName="edge-generic"} 1
+# TYPE sysObjectID gauge
+sysObjectID{sysObjectID="1.3.6.1.4.1.99999.1.42"} 1
+# TYPE sysUpTime gauge
+sysUpTime 1.23456789e+08

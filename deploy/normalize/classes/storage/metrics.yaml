@@ -1,0 +1,229 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Canonical storage-array metrics (NAS clusters and block arrays). Vendor packs only
+# choose which OIDs fill these names. See docs/storage/snmp-canonical-metrics.md.
+#
+# Label conventions:
+#   id        the vendor's stable key for the row; info, health and reading metrics of
+#             the same object share it.
+#   node_id   the node or controller name the row belongs to (NetApp node name,
+#             OneFS node hostname). Absent when the agent does not say.
+#   health    normalized: OK, Warning, Critical, Unknown.
+#   state     the vendor's own state word, kept for detail (online, smartfail, ...).
+#   type      for pools: aggregate, volume, filesystem or pool.
+metrics:
+  # ---- System / cluster -------------------------------------------------------
+  snmp_storage_system_info:
+    kind: info
+    labels: [manufacturer, model, serial_number, firmware_version, hostname, location, contact, cluster_name, cluster_id]
+    help: >
+      Storage system identity. manufacturer is NetApp, Dell or DDN. firmware_version is the
+      storage OS release (ONTAP, OneFS). cluster_name and cluster_id identify the cluster
+      (NetApp clusterIdentity, OneFS clusterName/clusterGUID, DDN SFA systemName).
+      hostname is sysName. Info metric (value always 1).
+
+  snmp_storage_system_health_info:
+    kind: info
+    labels: [health]
+    help: >
+      Overall system or cluster health as the array reports it (NetApp miscGlobalStatus,
+      OneFS clusterHealth). Allowed health values: OK, Warning, Critical, Unknown.
+      Info metric (value always 1).
+
+  # ---- Nodes / controllers ----------------------------------------------------
+  snmp_storage_node_info:
+    kind: info
+    labels: [id, name, manufacturer, model, serial_number, firmware_version, location, type]
+    help: >
+      Node or controller identity. id is the node name. type is the node role when the
+      vendor reports one (OneFS storage or accelerator). Info metric (value always 1).
+
+  snmp_storage_node_health_info:
+    kind: info
+    labels: [id, health]
+    help: >
+      Node or controller health. id matches snmp_storage_node_info. Allowed health values:
+      OK, Warning, Critical, Unknown. Info metric (value always 1).
+
+  snmp_storage_node_cluster_connected:
+    kind: gauge
+    labels: [id]
+    help: >
+      1 when the node can communicate with the rest of the cluster, 0 when it cannot
+      (NetApp nodeHealth).
+
+  snmp_storage_node_uptime_seconds:
+    kind: gauge
+    unit: seconds
+    labels: [id]
+    help: Time since the node last booted, in seconds.
+
+  snmp_storage_node_over_temperature:
+    kind: gauge
+    labels: [id]
+    help: >
+      1 when the node hardware is running outside its recommended temperature range,
+      otherwise 0.
+
+  snmp_storage_node_failed_fans:
+    kind: gauge
+    labels: [id]
+    help: Number of node chassis fans that are failed or outside their RPM range.
+
+  snmp_storage_node_failed_psus:
+    kind: gauge
+    labels: [id]
+    help: Number of node power supplies that are failed or degraded.
+
+  snmp_storage_battery_health_info:
+    kind: info
+    labels: [node_id, health, state]
+    help: >
+      Health of the node's cache or NVRAM backup battery. state is the vendor state
+      (ok, partially_discharged, near_end_of_life, ...). Allowed health values: OK, Warning,
+      Critical, Unknown. Info metric (value always 1).
+
+  # ---- Enclosures / shelves ---------------------------------------------------
+  snmp_storage_enclosure_info:
+    kind: info
+    labels: [id, name, node_id, manufacturer, model, serial_number, hw_rev, disk_bays]
+    help: >
+      Disk shelf or enclosure identity. name is the shelf address the array shows.
+      disk_bays is the number of drive bays. Info metric (value always 1).
+
+  snmp_storage_enclosure_health_info:
+    kind: info
+    labels: [id, name, health, state]
+    help: >
+      Disk shelf or enclosure health. id matches snmp_storage_enclosure_info.
+      Allowed health values: OK, Warning, Critical, Unknown. Info metric (value always 1).
+
+  # ---- Disks ------------------------------------------------------------------
+  snmp_storage_disk_info:
+    kind: info
+    labels: [id, name, node_id, enclosure_id, bay, pool_id, model, serial_number, firmware_version, wwn]
+    help: >
+      Physical drive identity. id is unique within node_id (OneFS bay) or the system
+      (DDN disk id). enclosure_id and bay locate the drive; pool_id is the disk pool it
+      belongs to. Info metric (value always 1).
+
+  snmp_storage_disk_capacity_bytes:
+    kind: gauge
+    unit: bytes
+    labels: [id, node_id]
+    help: Raw capacity of a physical drive in bytes. id and node_id match snmp_storage_disk_info.
+
+  snmp_storage_disk_health_info:
+    kind: info
+    labels: [id, node_id, health, state]
+    help: >
+      Physical drive health. state is the vendor drive state (HEALTHY, SMARTFAIL, DEAD,
+      normal, failed, predicted_failure, ...). Allowed health values: OK, Warning, Critical,
+      Unknown. Info metric (value always 1).
+
+  snmp_storage_disks:
+    kind: gauge
+    labels: [state]
+    help: >
+      Number of drives in a state, for arrays that report a summary rather than a drive
+      table (NetApp diskSummary). state is total, active, spare, failed, prefailed or
+      reconstructing.
+
+  # ---- Pools, aggregates, volumes, filesystems --------------------------------
+  snmp_storage_pool_info:
+    kind: info
+    labels: [id, name, type, svm, node_id, parent, raid_type, usage]
+    help: >
+      Storage pool identity. type is aggregate, volume, filesystem or pool. svm is the
+      NetApp storage VM of a volume; parent is the aggregate holding a volume; node_id the
+      owning node; usage is the pool role when the vendor reports one (storage, spare,
+      unassigned). The key of a pool is (type, svm, id). Info metric (value always 1).
+
+  snmp_storage_pool_health_info:
+    kind: info
+    labels: [id, name, type, svm, health, state, status]
+    help: >
+      Pool, aggregate or volume health. state is the vendor state word (online, offline,
+      restricted); status is the vendor status text when present (raid_dp, normal).
+      Allowed health values: OK, Warning, Critical, Unknown. Info metric (value always 1).
+
+  snmp_storage_pool_capacity_bytes:
+    kind: gauge
+    unit: bytes
+    labels: [id, name, type, svm]
+    help: >
+      Usable capacity of a pool, aggregate, volume or filesystem in bytes. Snapshot reserve
+      rows are not included.
+
+  snmp_storage_pool_used_bytes:
+    kind: gauge
+    unit: bytes
+    labels: [id, name, type, svm]
+    help: Space used in a pool, aggregate, volume or filesystem in bytes.
+
+  snmp_storage_pool_available_bytes:
+    kind: gauge
+    unit: bytes
+    labels: [id, name, type, svm]
+    help: >
+      Space available for new data in a pool, aggregate, volume or filesystem in bytes.
+      It can be less than capacity minus used (reserves, virtual hot spare).
+
+  snmp_storage_pool_disks:
+    kind: gauge
+    labels: [id, name, type]
+    help: Number of drives in a disk pool.
+
+  # ---- Environment ------------------------------------------------------------
+  snmp_storage_fan_speed_rpm:
+    kind: gauge
+    unit: rpm
+    labels: [id, name, node_id]
+    help: Fan speed in revolutions per minute.
+
+  snmp_storage_fan_health_info:
+    kind: info
+    labels: [id, name, node_id, enclosure_id, position, health]
+    help: >
+      Fan health. enclosure_id and position locate the fan when the vendor reports them.
+      Allowed health values: OK, Warning, Critical, Unknown. Info metric (value always 1).
+
+  snmp_storage_psu_health_info:
+    kind: info
+    labels: [id, name, node_id, enclosure_id, position, health]
+    help: >
+      Power supply health. Allowed health values: OK, Warning, Critical, Unknown.
+      Info metric (value always 1).
+
+  snmp_storage_temperature_celsius:
+    kind: gauge
+    unit: celsius
+    labels: [id, name, node_id]
+    help: Temperature sensor reading in degrees Celsius.
+
+  snmp_storage_temperature_health_info:
+    kind: info
+    labels: [id, name, node_id, enclosure_id, position, health]
+    help: >
+      Temperature sensor status, for arrays that report a status rather than a reading
+      (DDN SFA). Allowed health values: OK, Warning, Critical, Unknown.
+      Info metric (value always 1).
+
+  # ---- Throughput -------------------------------------------------------------
+  snmp_storage_read_bytes_total:
+    kind: counter
+    unit: bytes
+    labels: [layer]
+    help: >
+      Bytes read since boot. layer says what is counted: disk (NetApp, reads from the
+      drives, including RAID and WAFL work) or filesystem (OneFS, bytes served out of /ifs
+      to clients, cluster-wide). The two are not comparable across vendors.
+
+  snmp_storage_write_bytes_total:
+    kind: counter
+    unit: bytes
+    labels: [layer]
+    help: >
+      Bytes written since boot. layer is disk (NetApp, writes to the drives) or filesystem
+      (OneFS, bytes written into /ifs by clients, cluster-wide).

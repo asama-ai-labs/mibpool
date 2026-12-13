@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: ups_generic
+module: inventory
+mappings:
+  snmp_ups_system_info:
+    join_info:
+      singleton: true
+      fields:
+        manufacturer_raw: upsIdentManufacturer
+        model_raw: upsIdentModel
+        firmware_version_raw: upsIdentUPSSoftwareVersion
+        agent_firmware_version_raw: upsIdentAgentSoftwareVersion
+        name: upsIdentName
+        rated_va: upsConfigOutputVA
+        rated_watts: upsConfigOutputPower
+        hostname: sysName
+        location: sysLocation
+      # Agents pad these strings with spaces; the extract trims them.
+      extract:
+        - {label: manufacturer, from: manufacturer_raw, regex: "(.+)"}
+        - {label: model, from: model_raw, regex: "(.+)"}
+        - {label: firmware_version, from: firmware_version_raw, regex: "(.+)"}
+        - {label: agent_firmware_version, from: agent_firmware_version_raw, regex: "(.+)"}
+      drop_labels: [manufacturer_raw, model_raw, firmware_version_raw, agent_firmware_version_raw]
+      field_enums:
+        manufacturer: ups_manufacturer

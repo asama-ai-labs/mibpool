@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: powerscale
+display_name: Dell PowerScale / Isilon OneFS
+# Written from the MIBs; not yet validated against a live device.
+auths:
+  - v2c
+  - public_v2
+sysObjectID:
+  # ISILON-MIB isilon (enterprise 12124). OneFS 7 reports .12124.1. OneFS 8 and later
+  # run bsnmpd and report the FreeBSD BEGEMOT agent .12325.1.1.2.1.1, which other
+  # FreeBSD systems share, so the pack also stands as a fallback gated on the
+  # ISILON-MIB subtree. The fallback order is ahead of the generic standard-MIB packs
+  # (10-30) because the gate is a vendor-private subtree.
+  - 1.3.6.1.4.1.12124
+  - 1.3.6.1.4.1.12325.1.1.2.1.1
+requires_oid: 1.3.6.1.4.1.12124   # any ISILON-MIB object (cluster or node group)
+fallback: 5
+identity:
+  product_name_oid: 1.3.6.1.4.1.12124.2.51.1.4.1    # chassisModel.1
+  serial_number_oid: 1.3.6.1.4.1.12124.2.51.1.3.1   # chassisSerialNumber.1
+modules:
+  telemetry: storage_powerscale_telemetry
+  inventory: storage_powerscale_inventory

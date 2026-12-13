@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Canonical UPS metrics. Vendor packs only choose which OIDs fill these names.
+# The model is UPS-MIB (RFC 1628): one UPS per target, input / output / bypass
+# lines indexed by id (1, 2, 3). Every value is in base units: volts, amperes,
+# watts, hertz, percent, seconds, degrees Celsius. See docs/ups/snmp-canonical-metrics.md.
+metrics:
+  snmp_ups_system_info:
+    kind: info
+    labels: [manufacturer, model, serial_number, firmware_version, agent_firmware_version, name, part_number, hw_rev, rated_va, rated_watts, hostname, location]
+    help: >
+      UPS identity. manufacturer is APC, Eaton, Vertiv, or what the agent reports.
+      firmware_version is the UPS (not the network card) firmware; agent_firmware_version
+      is the management card. name is the administrator-set UPS name. rated_va and
+      rated_watts are the output nameplate in VA and W. hostname is sysName, location
+      is sysLocation. Info metric (value always 1).
+
+  snmp_ups_battery_status_info:
+    kind: info
+    labels: [status]
+    help: >
+      Battery state. status is Normal, Low (the UPS cannot hold the load much longer),
+      Depleted (the UPS will not sustain the load when on battery), Fault,
+      NotPresent, or Unknown. Info metric (value always 1).
+  snmp_ups_battery_replace_needed:
+    kind: gauge
+    help: 1 when the UPS reports that its batteries need replacing, else 0.
+  snmp_ups_battery_charge_percent:
+    kind: gauge
+    unit: percent
+    help: Remaining battery charge, 0 to 100 percent.
+  snmp_ups_battery_runtime_seconds:
+    kind: gauge
+    unit: seconds
+    help: Estimated run time on battery at the present load, in seconds.
+  snmp_ups_battery_voltage_volts:
+    kind: gauge
+    unit: volts
+    help: Battery (DC bus) voltage in volts.
+  snmp_ups_battery_current_amperes:
+    kind: gauge
+    unit: amperes
+    help: Battery current in amperes. Positive is charging on some agents, discharging on others.
+  snmp_ups_battery_temperature_celsius:
+    kind: gauge
+    unit: celsius
+    help: Battery or UPS internal temperature in degrees Celsius.
+  snmp_ups_on_battery_seconds:
+    kind: gauge
+    unit: seconds
+    help: Time since the UPS switched to battery, in seconds. 0 when on utility power.
+
+  snmp_ups_input_voltage_volts:
+    kind: gauge
+    unit: volts
+    labels: [id]
+    help: Input line voltage in volts (line to neutral where the agent reports both).
+  snmp_ups_input_current_amperes:
+    kind: gauge
+    unit: amperes
+    labels: [id]
+    help: Input line current in amperes.
+  snmp_ups_input_power_watts:
+    kind: gauge
+    unit: watts
+    labels: [id]
+    help: Input line active power in watts.
+  snmp_ups_input_frequency_hertz:
+    kind: gauge
+    unit: hertz
+    help: Input frequency in hertz (line 1 where the agent reports it per line).
+
+  snmp_ups_output_status_info:
+    kind: info
+    labels: [status]
+    help: >
+      What feeds the load. status is normal (inverter or line, utility present),
+      battery, bypass, boost, trim, eco, test, sleeping, off, other, or unknown.
+      Info metric (value always 1).
+  snmp_ups_output_voltage_volts:
+    kind: gauge
+    unit: volts
+    labels: [id]
+    help: Output line voltage in volts.
+  snmp_ups_output_current_amperes:
+    kind: gauge
+    unit: amperes
+    labels: [id]
+    help: Output line current in amperes.
+  snmp_ups_output_power_watts:
+    kind: gauge
+    unit: watts
+    labels: [id]
+    help: Output line active power in watts.
+  snmp_ups_output_load_percent:
+    kind: gauge
+    unit: percent
+    labels: [id]
+    help: Output line load as a percentage of the line rating.
+  snmp_ups_load_percent:
+    kind: gauge
+    unit: percent
+    help: Total UPS load as a percentage of its rating, when the agent reports one figure.
+  snmp_ups_output_frequency_hertz:
+    kind: gauge
+    unit: hertz
+    help: Output frequency in hertz.
+
+  snmp_ups_bypass_voltage_volts:
+    kind: gauge
+    unit: volts
+    labels: [id]
+    help: Bypass line voltage in volts.
+  snmp_ups_bypass_frequency_hertz:
+    kind: gauge
+    unit: hertz
+    help: Bypass frequency in hertz.
+
+  snmp_ups_ambient_temperature_celsius:
+    kind: gauge
+    unit: celsius
+    help: Ambient temperature from a probe attached to the UPS card, in degrees Celsius.
+  snmp_ups_alarms_active:
+    kind: gauge
+    help: Number of alarms (conditions) active on the UPS now.
+  snmp_ups_self_test_status_info:
+    kind: info
+    labels: [status]
+    help: >
+      Result of the last UPS self-test. status is passed, warning, failed, aborted,
+      in_progress, not_run, or unknown. Info metric (value always 1).

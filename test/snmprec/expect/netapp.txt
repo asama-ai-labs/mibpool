@@ -1,0 +1,3 @@
+inventory snmp_storage_system_info 1
+module inventory storage_netapp_inventory
+module telemetry storage_netapp_telemetry

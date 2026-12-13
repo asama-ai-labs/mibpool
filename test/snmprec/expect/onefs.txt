@@ -1,0 +1,4 @@
+inventory snmp_storage_node_info 1
+inventory snmp_storage_system_info 1
+module inventory storage_powerscale_inventory
+module telemetry storage_powerscale_telemetry

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Storage enums. Class tables are merged into one catalog-wide set, so every table
+# name starts with storage_. Vendor numeric codes live in the vendor enums.yaml files.
+enums:
+  # Text states that several storage OSes share (NetApp aggrState/volState).
+  storage_pool_state_health:
+    online: OK
+    restricted: Warning
+    creating: Warning
+    mounting: Warning
+    unmounting: Warning
+    destroying: Warning
+    partial: Critical
+    failed: Critical
+    offline: Critical
+    unknown: Unknown
+  # Two-value hardware status: healthy(1) / failure(2) (DDN fan and power).
+  storage_ok_failed:
+    "1": OK
+    "2": Critical
+    healthy: OK
+    failure: Critical

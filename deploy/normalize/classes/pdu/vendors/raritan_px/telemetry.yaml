@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: raritan_px
+module: telemetry
+mappings:
+  snmp_pdu_inlet_current_amperes:
+    sources:
+      - metric: measurementsInletSensorValue
+        when: {label: sensorType, equals: "1"}
+        labels: {pdu_id: pduId, id: inletId}
+        transforms: [{decimal_digits_metric: inletSensorDecimalDigits, decimal_digits_default: 3}]
+  snmp_pdu_inlet_voltage_volts:
+    sources:
+      - metric: measurementsInletSensorValue
+        when: {label: sensorType, equals: "4"}
+        labels: {pdu_id: pduId, id: inletId}
+        transforms: [{decimal_digits_metric: inletSensorDecimalDigits, decimal_digits_default: 0}]
+  snmp_pdu_inlet_power_watts:
+    sources:
+      - metric: measurementsInletSensorValue
+        when: {label: sensorType, equals: "5"}
+        labels: {pdu_id: pduId, id: inletId}
+        transforms: [{decimal_digits_metric: inletSensorDecimalDigits, decimal_digits_default: 0}]
+  snmp_pdu_inlet_power_apparent_va:
+    sources:
+      - metric: measurementsInletSensorValue
+        when: {label: sensorType, equals: "6"}
+        labels: {pdu_id: pduId, id: inletId}
+        transforms: [{decimal_digits_metric: inletSensorDecimalDigits, decimal_digits_default: 0}]
+  snmp_pdu_inlet_power_factor:
+    sources:
+      - metric: measurementsInletSensorValue
+        when: {label: sensorType, equals: "7"}
+        labels: {pdu_id: pduId, id: inletId}
+        transforms: [{decimal_digits_metric: inletSensorDecimalDigits, decimal_digits_default: 2}]
+  snmp_pdu_inlet_energy_kwh:
+    sources:
+      - metric: measurementsInletSensorValue
+        when: {label: sensorType, equals: "8"}
+        labels: {pdu_id: pduId, id: inletId}
+        transforms: [{decimal_digits_metric: inletSensorDecimalDigits, decimal_digits_default: 0}, {scale: 0.001}]
+  snmp_pdu_inlet_frequency_hertz:
+    sources:
+      - metric: measurementsInletSensorValue
+        when: {label: sensorType, equals: "23"}
+        labels: {pdu_id: pduId, id: inletId}
+        transforms: [{decimal_digits_metric: inletSensorDecimalDigits, decimal_digits_default: 1}]
+  snmp_pdu_inlet_power_health_info:
+    sources:
+      - metric: measurementsInletSensorState
+        when: {label: sensorType, equals: "5"}
+        enum: raritan_sensor_state
+        labels: {pdu_id: pduId, id: inletId}
+
+  snmp_pdu_phase_current_amperes:
+    sources:
+      - metric: measurementsInletPoleSensorValue
+        when: {label: sensorType, equals: "1"}
+        labels: {pdu_id: pduId, inlet_id: inletId, id: inletPoleIndex}
+        transforms: [{decimal_digits_metric: inletPoleSensorDecimalDigits, decimal_digits_default: 3}]
+  snmp_pdu_phase_voltage_volts:
+    sources:
+      # rmsVoltageLN. Type 4 on these poles is line-to-line (~400 V).
+      - metric: measurementsInletPoleSensorValue
+        when: {label: sensorType, equals: "25"}
+        labels: {pdu_id: pduId, inlet_id: inletId, id: inletPoleIndex}
+        transforms: [{decimal_digits_metric: inletPoleSensorDecimalDigits, decimal_digits_default: 0}]
+  snmp_pdu_phase_power_health_info:
+    sources:
+      - metric: measurementsInletPoleSensorState
+        when: {label: sensorType, equals: "1"}
+        enum: raritan_sensor_state
+        labels: {pdu_id: pduId, inlet_id: inletId, id: inletPoleIndex}
+
+  snmp_pdu_breaker_current_amperes:
+    sources:
+      - metric: measurementsOverCurrentProtectorSensorValue
+        when: {label: sensorType, equals: "1"}
+        labels: {pdu_id: pduId, id: overCurrentProtectorIndex}
+        transforms: [{decimal_digits_metric: overCurrentProtectorSensorDecimalDigits, decimal_digits_default: 3}]
+  snmp_pdu_breaker_power_health_info:
+    sources:
+      - metric: measurementsOverCurrentProtectorSensorState
+        when: {label: sensorType, equals: "1"}
+        enum: raritan_sensor_state
+        labels: {pdu_id: pduId, id: overCurrentProtectorIndex}
+  snmp_pdu_breaker_state_info:
+    join_info:
+      indexes: [pduId, overCurrentProtectorIndex, sensorType]
+      fields:
+        pdu_id: pduId
+        id: overCurrentProtectorIndex
+        sensor_type: sensorType
+        status: measurementsOverCurrentProtectorSensorState
+      keep_if_label_equals:
+        sensor_type: "15"
+      field_enums:
+        status: raritan_breaker
+
+  snmp_pdu_outlet_current_amperes:
+    sources:
+      - metric: measurementsOutletSensorValue
+        when: {label: sensorType, equals: "1"}
+        labels: {pdu_id: pduId, id: outletId}
+        transforms: [{decimal_digits_metric: outletSensorDecimalDigits, decimal_digits_default: 3}]
+  snmp_pdu_outlet_voltage_volts:
+    sources:
+      - metric: measurementsOutletSensorValue
+        when: {label: sensorType, equals: "4"}
+        labels: {pdu_id: pduId, id: outletId}
+        transforms: [{decimal_digits_metric: outletSensorDecimalDigits, decimal_digits_default: 0}]
+  snmp_pdu_outlet_power_watts:
+    sources:
+      - metric: measurementsOutletSensorValue
+        when: {label: sensorType, equals: "5"}
+        labels: {pdu_id: pduId, id: outletId}
+        transforms: [{decimal_digits_metric: outletSensorDecimalDigits, decimal_digits_default: 0}]
+  snmp_pdu_outlet_power_apparent_va:
+    sources:
+      - metric: measurementsOutletSensorValue
+        when: {label: sensorType, equals: "6"}
+        labels: {pdu_id: pduId, id: outletId}
+        transforms: [{decimal_digits_metric: outletSensorDecimalDigits, decimal_digits_default: 0}]
+  snmp_pdu_outlet_power_factor:
+    sources:
+      - metric: measurementsOutletSensorValue
+        when: {label: sensorType, equals: "7"}
+        labels: {pdu_id: pduId, id: outletId}
+        transforms: [{decimal_digits_metric: outletSensorDecimalDigits, decimal_digits_default: 2}]
+  snmp_pdu_outlet_energy_kwh:
+    sources:
+      - metric: measurementsOutletSensorValue
+        when: {label: sensorType, equals: "8"}
+        labels: {pdu_id: pduId, id: outletId}
+        transforms: [{decimal_digits_metric: outletSensorDecimalDigits, decimal_digits_default: 0}, {scale: 0.001}]
+  snmp_pdu_outlet_frequency_hertz:
+    sources:
+      - metric: measurementsOutletSensorValue
+        when: {label: sensorType, equals: "23"}
+        labels: {pdu_id: pduId, id: outletId}
+        transforms: [{decimal_digits_metric: outletSensorDecimalDigits, decimal_digits_default: 1}]
+  snmp_pdu_outlet_power_health_info:
+    sources:
+      - metric: measurementsOutletSensorState
+        when: {label: sensorType, equals: "5"}
+        enum: raritan_sensor_state
+        labels: {pdu_id: pduId, id: outletId}
+  snmp_pdu_outlet_power_info:
+    join_info:
+      indexes: [pduId, outletId]
+      fields:
+        pdu_id: pduId
+        id: outletId
+        status: outletSwitchingState
+      field_enums:
+        status: outlet_power_raritan

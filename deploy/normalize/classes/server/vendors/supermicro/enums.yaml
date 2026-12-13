@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # ATEN-IPMI-MIB psuStatus
+  supermicro_psu_status:
+    "0": Critical
+    "1": OK
+  # SUPERMICRO-HEALTH-MIB smHealthMonitorStatus / smHealthAllinoneStatus
+  supermicro_sm_status:
+    "0": OK
+    "1": Warning
+    "2": Critical
+  # ATEN-IPMI-MIB hddEntry fwState (MegaRAID physical drive state)
+  supermicro_hdd_state:
+    "0": OK          # unconfigured good
+    "1": Critical    # unconfigured bad
+    "2": OK          # hot spare
+    "16": Warning    # configured good, data invalid
+    "17": Critical   # configured bad
+    "20": Warning    # rebuilding
+    "24": OK         # online
+    "32": OK         # copyback
+    "64": OK         # JBOD / exposed to host
+    "128": OK        # unconfigured, shielded
+    "130": OK        # hot spare, shielded
+    "144": Warning   # configured, shielded
+  # ATEN-IPMI-MIB volumeEntry state
+  supermicro_volume_state:
+    "0": Critical    # offline
+    "1": Warning     # partially degraded
+    "2": Warning     # degraded
+    "3": OK          # optimal
+  # "Chassis Intru" discrete reading: bit 0 is general chassis intrusion.
+  # Values use the Redfish IntrusionSensor names.
+  supermicro_intrusion:
+    "0.000": Normal
+    "0": Normal
+    "1.000": HardwareIntrusion
+    "1": HardwareIntrusion

@@ -1,0 +1,314 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Canonical rack PDU metrics. Vendor packs only choose which OIDs fill these names.
+# See docs/pdu/rack-pdu-design.md.
+metrics:
+  snmp_pdu_system_info:
+    kind: info
+    labels: [pdu_id, manufacturer, model, serial_number, firmware_version, hostname, part_number, hw_rev, rating, rated_amps, rated_voltage_min, rated_voltage_max, rated_va_min, rated_va_max]
+    help: >
+      PDU identity. manufacturer is the vendor name (Panduit, Raritan, Vertiv, APC, Eaton).
+      model is the orderable model (E42G05L, P36E09M, PX3-5730-V2).
+      rating is the long electrical sentence when that is separate from model.
+      rated_amps is a plain number of amps. rated_voltage_min and rated_voltage_max are volts.
+      rated_va_min and rated_va_max are VA. hostname is sysName.
+      Info metric (value always 1).
+
+  snmp_pdu_inlet_info:
+    kind: info
+    labels: [pdu_id, id, name, input_type, rated_va, voltage_type]
+    help: >
+      Inlet / feed identity. input_type is single_phase, split, delta, or wye.
+      Info metric (value always 1).
+
+  snmp_pdu_phase_info:
+    kind: info
+    labels: [pdu_id, inlet_id, id, name, rated_amps]
+    help: >
+      Line or line-to-neutral identity. rated_amps is a plain number of amps.
+      Info metric (value always 1).
+
+  snmp_pdu_breaker_info:
+    kind: info
+    labels: [pdu_id, id, name, pole_type, rated_amps, phase_id, outlet_count]
+    help: >
+      Branch breaker (Panduit group or Raritan overcurrent protector).
+      pole_type is single, double, triple, virtual, or fuse.
+      Info metric (value always 1).
+
+  snmp_pdu_outlet_info:
+    kind: info
+    labels: [pdu_id, id, name, receptacle, rated_amps, phase_id, breaker_id, switchable]
+    help: >
+      Outlet identity. receptacle is c13, c19, c13_c15, c13_c15_c19, nema_5_15r,
+      nema_5_20r, or other. switchable is true or false. Info metric (value always 1).
+
+  snmp_pdu_inlet_current_amperes:
+    kind: gauge
+    unit: amperes
+    labels: [pdu_id, id]
+    help: Inlet current in amperes.
+  snmp_pdu_phase_current_amperes:
+    kind: gauge
+    unit: amperes
+    labels: [pdu_id, inlet_id, id]
+    help: Phase current in amperes.
+  snmp_pdu_breaker_current_amperes:
+    kind: gauge
+    unit: amperes
+    labels: [pdu_id, id]
+    help: Breaker current in amperes.
+  snmp_pdu_outlet_current_amperes:
+    kind: gauge
+    unit: amperes
+    labels: [pdu_id, id]
+    help: Outlet current in amperes.
+
+  snmp_pdu_inlet_voltage_volts:
+    kind: gauge
+    unit: volts
+    labels: [pdu_id, id]
+    help: Inlet voltage in volts, when the agent reports it.
+  snmp_pdu_phase_voltage_volts:
+    kind: gauge
+    unit: volts
+    labels: [pdu_id, inlet_id, id]
+    help: Phase voltage in volts.
+  snmp_pdu_breaker_voltage_volts:
+    kind: gauge
+    unit: volts
+    labels: [pdu_id, id]
+    help: Breaker voltage in volts.
+  snmp_pdu_outlet_voltage_volts:
+    kind: gauge
+    unit: volts
+    labels: [pdu_id, id]
+    help: Outlet voltage in volts.
+
+  snmp_pdu_inlet_power_watts:
+    kind: gauge
+    unit: watts
+    labels: [pdu_id, id]
+    help: Inlet active power in watts.
+  snmp_pdu_phase_power_watts:
+    kind: gauge
+    unit: watts
+    labels: [pdu_id, inlet_id, id]
+    help: Phase active power in watts.
+  snmp_pdu_breaker_power_watts:
+    kind: gauge
+    unit: watts
+    labels: [pdu_id, id]
+    help: Breaker active power in watts.
+  snmp_pdu_outlet_power_watts:
+    kind: gauge
+    unit: watts
+    labels: [pdu_id, id]
+    help: Outlet active power in watts.
+
+  snmp_pdu_inlet_power_apparent_va:
+    kind: gauge
+    unit: volt_amperes
+    labels: [pdu_id, id]
+    help: Inlet apparent power in volt-amps.
+  snmp_pdu_phase_power_apparent_va:
+    kind: gauge
+    unit: volt_amperes
+    labels: [pdu_id, inlet_id, id]
+    help: Phase apparent power in volt-amps.
+  snmp_pdu_breaker_power_apparent_va:
+    kind: gauge
+    unit: volt_amperes
+    labels: [pdu_id, id]
+    help: Breaker apparent power in volt-amps.
+  snmp_pdu_outlet_power_apparent_va:
+    kind: gauge
+    unit: volt_amperes
+    labels: [pdu_id, id]
+    help: Outlet apparent power in volt-amps.
+
+  snmp_pdu_inlet_power_reactive_var:
+    kind: gauge
+    unit: vars
+    labels: [pdu_id, id]
+    help: Inlet reactive power in vars.
+  snmp_pdu_phase_power_reactive_var:
+    kind: gauge
+    unit: vars
+    labels: [pdu_id, inlet_id, id]
+    help: Phase reactive power in vars.
+  snmp_pdu_breaker_power_reactive_var:
+    kind: gauge
+    unit: vars
+    labels: [pdu_id, id]
+    help: Breaker reactive power in vars.
+  snmp_pdu_outlet_power_reactive_var:
+    kind: gauge
+    unit: vars
+    labels: [pdu_id, id]
+    help: Outlet reactive power in vars.
+
+  snmp_pdu_inlet_power_factor:
+    kind: gauge
+    unit: "1"
+    labels: [pdu_id, id]
+    help: Inlet power factor, 0 to 1.
+  snmp_pdu_phase_power_factor:
+    kind: gauge
+    unit: "1"
+    labels: [pdu_id, inlet_id, id]
+    help: Phase power factor, 0 to 1.
+  snmp_pdu_breaker_power_factor:
+    kind: gauge
+    unit: "1"
+    labels: [pdu_id, id]
+    help: Breaker power factor, 0 to 1.
+  snmp_pdu_outlet_power_factor:
+    kind: gauge
+    unit: "1"
+    labels: [pdu_id, id]
+    help: Outlet power factor, 0 to 1.
+
+  snmp_pdu_inlet_frequency_hertz:
+    kind: gauge
+    unit: hertz
+    labels: [pdu_id, id]
+    help: Inlet frequency in hertz.
+  snmp_pdu_phase_frequency_hertz:
+    kind: gauge
+    unit: hertz
+    labels: [pdu_id, inlet_id, id]
+    help: Phase frequency in hertz.
+  snmp_pdu_breaker_frequency_hertz:
+    kind: gauge
+    unit: hertz
+    labels: [pdu_id, id]
+    help: Breaker frequency in hertz.
+  snmp_pdu_outlet_frequency_hertz:
+    kind: gauge
+    unit: hertz
+    labels: [pdu_id, id]
+    help: Outlet frequency in hertz.
+
+  snmp_pdu_inlet_energy_kwh:
+    kind: counter
+    unit: kilowatt_hours
+    labels: [pdu_id, id]
+    help: Resettable inlet energy in kilowatt-hours.
+  snmp_pdu_phase_energy_kwh:
+    kind: counter
+    unit: kilowatt_hours
+    labels: [pdu_id, inlet_id, id]
+    help: Resettable phase energy in kilowatt-hours.
+  snmp_pdu_breaker_energy_kwh:
+    kind: counter
+    unit: kilowatt_hours
+    labels: [pdu_id, id]
+    help: Resettable breaker energy in kilowatt-hours.
+  snmp_pdu_outlet_energy_kwh:
+    kind: counter
+    unit: kilowatt_hours
+    labels: [pdu_id, id]
+    help: Resettable outlet energy in kilowatt-hours.
+
+  snmp_pdu_inlet_lifetime_energy_kwh:
+    kind: counter
+    unit: kilowatt_hours
+    labels: [pdu_id, id]
+    help: Lifetime inlet energy in kilowatt-hours. Panduit only.
+  snmp_pdu_phase_lifetime_energy_kwh:
+    kind: counter
+    unit: kilowatt_hours
+    labels: [pdu_id, inlet_id, id]
+    help: Lifetime phase energy in kilowatt-hours. Panduit only.
+  snmp_pdu_breaker_lifetime_energy_kwh:
+    kind: counter
+    unit: kilowatt_hours
+    labels: [pdu_id, id]
+    help: Lifetime breaker energy in kilowatt-hours. Panduit only.
+  snmp_pdu_outlet_lifetime_energy_kwh:
+    kind: counter
+    unit: kilowatt_hours
+    labels: [pdu_id, id]
+    help: Lifetime outlet energy in kilowatt-hours. Panduit only.
+
+  snmp_pdu_inlet_load_ratio:
+    kind: gauge
+    unit: "1"
+    labels: [pdu_id, id]
+    help: Inlet load as a fraction of rating, 0 to 1.
+  snmp_pdu_phase_load_ratio:
+    kind: gauge
+    unit: "1"
+    labels: [pdu_id, inlet_id, id]
+    help: Phase load as a fraction of rating, 0 to 1.
+  snmp_pdu_breaker_load_ratio:
+    kind: gauge
+    unit: "1"
+    labels: [pdu_id, id]
+    help: Breaker load as a fraction of rating, 0 to 1.
+
+  snmp_pdu_inlet_power_health_info:
+    kind: info
+    labels: [pdu_id, id, health]
+    help: >
+      Agent alarm or sensor state for the inlet. health is OK, Warning, Critical, or Unknown.
+      Info metric (value always 1).
+  snmp_pdu_phase_power_health_info:
+    kind: info
+    labels: [pdu_id, inlet_id, id, health]
+    help: >
+      Agent alarm or sensor state for the phase. health is OK, Warning, Critical, or Unknown.
+      Info metric (value always 1).
+  snmp_pdu_breaker_power_health_info:
+    kind: info
+    labels: [pdu_id, id, health]
+    help: >
+      Agent alarm or sensor state for the breaker. health is OK, Warning, Critical, or Unknown.
+      Info metric (value always 1).
+  snmp_pdu_outlet_power_health_info:
+    kind: info
+    labels: [pdu_id, id, health]
+    help: >
+      Agent alarm or sensor state for the outlet. health is OK, Warning, Critical, or Unknown.
+      Info metric (value always 1).
+
+  snmp_pdu_breaker_state_info:
+    kind: info
+    labels: [pdu_id, id, status]
+    help: >
+      Breaker contact state. status is closed, open, or unknown.
+      Info metric (value always 1).
+
+  snmp_pdu_outlet_power_info:
+    kind: info
+    labels: [pdu_id, id, status]
+    help: >
+      Outlet switch state. status is on, off, pending, or unknown.
+      Info metric (value always 1).
+
+  # Environment probes attached to the PDU (APC rPDU2Sensor, Eaton EMP,
+  # Liebert auxiliary sensors). id is the probe number within its pdu_id.
+  snmp_pdu_sensor_info:
+    kind: info
+    labels: [pdu_id, id, type, name]
+    help: >
+      Environment probe identity, one row per measurement. type is temperature or humidity.
+      Info metric (value always 1).
+  snmp_pdu_sensor_temperature_celsius:
+    kind: gauge
+    unit: celsius
+    labels: [pdu_id, id]
+    help: Environment probe temperature in degrees Celsius.
+  snmp_pdu_sensor_humidity_ratio:
+    kind: gauge
+    unit: "1"
+    labels: [pdu_id, id]
+    help: Environment probe relative humidity, 0 to 1.
+  snmp_pdu_sensor_health_info:
+    kind: info
+    labels: [pdu_id, id, type, health]
+    help: >
+      Agent threshold state of an environment probe measurement. type is temperature or humidity.
+      health is OK, Warning, Critical, or Unknown. Info metric (value always 1).

@@ -1,0 +1,237 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: panduit_pdu
+module: telemetry
+mappings:
+  snmp_pdu_inlet_current_amperes:
+    sources:
+      - metric: panduitPduInputCurrent
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_inlet_power_watts:
+    sources:
+      - metric: panduitPduInputActPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_inlet_power_apparent_va:
+    sources:
+      - metric: panduitPduInputAppPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_inlet_power_reactive_var:
+    sources:
+      - metric: panduitPduInputReActPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_inlet_power_factor:
+    sources:
+      - metric: panduitPduInputPowerFactor
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.001}]
+  snmp_pdu_inlet_frequency_hertz:
+    sources:
+      - metric: panduitPduInputFrequency
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_inlet_energy_kwh:
+    sources:
+      - metric: panduitPduInputEnergy
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_inlet_lifetime_energy_kwh:
+    sources:
+      - metric: panduitPduInputLifetimeEnergy
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_inlet_load_ratio:
+    sources:
+      - metric: panduitPduInputAppPowerPercent
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+        transforms: [{scale: 0.001}]
+  snmp_pdu_inlet_power_health_info:
+    sources:
+      - metric: panduitPduInputActPowerStatus
+        enum: panduit_alarm
+        labels: {pdu_id: panduitPduIndex, id: panduitPduIndex}
+
+  snmp_pdu_phase_current_amperes:
+    sources:
+      - metric: panduitPduPhaseCurrent
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_phase_voltage_volts:
+    sources:
+      - metric: panduitPduPhaseVoltage
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_power_watts:
+    sources:
+      - metric: panduitPduPhaseActPower
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_power_apparent_va:
+    sources:
+      - metric: panduitPduPhaseAppPower
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_power_reactive_var:
+    sources:
+      - metric: panduitPduPhaseReActPower
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_power_factor:
+    sources:
+      - metric: panduitPduPhasePowerFactor
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.001}]
+  snmp_pdu_phase_frequency_hertz:
+    sources:
+      - metric: panduitPduPhaseFrequency
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_energy_kwh:
+    sources:
+      - metric: panduitPduPhaseEnergy
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_lifetime_energy_kwh:
+    sources:
+      - metric: panduitPduPhaseLifetimeEnergy
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_load_ratio:
+    sources:
+      - metric: panduitPduPhaseCurrentLoadPercent
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+        transforms: [{scale: 0.001}]
+  snmp_pdu_phase_power_health_info:
+    sources:
+      - metric: panduitPduPhaseActPowerStatus
+        enum: panduit_alarm
+        labels: {pdu_id: panduitPduIndex, inlet_id: panduitPduIndex, id: panduitPduPhaseIndex}
+
+  snmp_pdu_breaker_current_amperes:
+    sources:
+      - metric: panduitPduGroupCurrent
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_breaker_voltage_volts:
+    sources:
+      - metric: panduitPduGroupVoltage
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_power_watts:
+    sources:
+      - metric: panduitPduGroupActPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_power_apparent_va:
+    sources:
+      - metric: panduitPduGroupAppPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_power_reactive_var:
+    sources:
+      - metric: panduitPduGroupReActPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_power_factor:
+    sources:
+      - metric: panduitPduGroupPowerFactor
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.001}]
+  snmp_pdu_breaker_frequency_hertz:
+    sources:
+      - metric: panduitPduGroupFrequency
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_energy_kwh:
+    sources:
+      - metric: panduitPduGroupEnergy
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_lifetime_energy_kwh:
+    sources:
+      - metric: panduitPduGroupLifetimeEnergy
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_load_ratio:
+    sources:
+      - metric: panduitPduGroupCurrentLoadPercent
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+        transforms: [{scale: 0.001}]
+  snmp_pdu_breaker_power_health_info:
+    sources:
+      - metric: panduitPduGroupCurrentStatus
+        enum: panduit_alarm
+        labels: {pdu_id: panduitPduIndex, id: panduitPduGroupIndex}
+  snmp_pdu_breaker_state_info:
+    join_info:
+      indexes: [panduitPduIndex, panduitPduGroupIndex]
+      fields:
+        pdu_id: panduitPduIndex
+        id: panduitPduGroupIndex
+        status: panduitPduGroupBreakerState
+      field_enums:
+        status: breaker_state_panduit_pdu
+
+  snmp_pdu_outlet_current_amperes:
+    sources:
+      - metric: panduitPduOutletCurrent
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_outlet_voltage_volts:
+    sources:
+      - metric: panduitPduOutletVoltage
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_power_watts:
+    sources:
+      - metric: panduitPduOutletActPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_power_apparent_va:
+    sources:
+      - metric: panduitPduOutletAppPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_power_reactive_var:
+    sources:
+      - metric: panduitPduOutletReActPower
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_power_factor:
+    sources:
+      - metric: panduitPduOutletPowerFactor
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.001}]
+  snmp_pdu_outlet_frequency_hertz:
+    sources:
+      - metric: panduitPduOutletFrequency
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_energy_kwh:
+    sources:
+      - metric: panduitPduOutletEnergy
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_lifetime_energy_kwh:
+    sources:
+      - metric: panduitPduOutletLifetimeEnergy
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_power_health_info:
+    sources:
+      - metric: panduitPduOutletActPowerStatus
+        enum: panduit_alarm
+        labels: {pdu_id: panduitPduIndex, id: panduitPduOutletIndex}
+  snmp_pdu_outlet_power_info:
+    join_info:
+      indexes: [panduitPduIndex, panduitPduOutletIndex]
+      fields:
+        pdu_id: panduitPduIndex
+        id: panduitPduOutletIndex
+        status: panduitPduOutletPowerState
+      field_enums:
+        status: outlet_power

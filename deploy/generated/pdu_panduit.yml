@@ -1,0 +1,822 @@
+# WARNING: This file was auto-generated using snmp_exporter generator, manual changes will be lost.
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  pdu_panduit_inventory:
+    walk:
+    - 1.3.6.1.2.1.1
+    - 1.3.6.1.4.1.19536.16.1.2.1.1.2
+    - 1.3.6.1.4.1.19536.16.1.2.1.1.3
+    - 1.3.6.1.4.1.19536.16.1.2.1.1.5
+    - 1.3.6.1.4.1.19536.16.1.2.1.1.6
+    - 1.3.6.1.4.1.19536.16.1.2.1.1.7
+    - 1.3.6.1.4.1.19536.16.1.2.1.1.8
+    - 1.3.6.1.4.1.19536.16.1.3.1.1.1
+    - 1.3.6.1.4.1.19536.16.1.3.1.1.2
+    - 1.3.6.1.4.1.19536.16.1.3.1.1.3
+    - 1.3.6.1.4.1.19536.16.1.4.1.1.2
+    - 1.3.6.1.4.1.19536.16.1.4.1.1.3
+    - 1.3.6.1.4.1.19536.16.1.5.1.1.2
+    - 1.3.6.1.4.1.19536.16.1.5.1.1.3
+    - 1.3.6.1.4.1.19536.16.1.5.1.1.4
+    - 1.3.6.1.4.1.19536.16.1.5.1.1.5
+    - 1.3.6.1.4.1.19536.16.1.5.1.1.6
+    - 1.3.6.1.4.1.19536.16.1.6.1.1.2
+    - 1.3.6.1.4.1.19536.16.1.6.1.1.3
+    - 1.3.6.1.4.1.19536.16.1.6.1.1.4
+    - 1.3.6.1.4.1.19536.16.1.6.1.1.5
+    - 1.3.6.1.4.1.19536.16.1.6.1.1.6
+    - 1.3.6.1.4.1.19536.16.1.6.1.1.7
+    metrics:
+    - name: sysDescr
+      oid: 1.3.6.1.2.1.1.1
+      type: DisplayString
+      help: A textual description of the entity - 1.3.6.1.2.1.1.1
+    - name: sysObjectID
+      oid: 1.3.6.1.2.1.1.2
+      type: OctetString
+      help: The vendor's authoritative identification of the network management subsystem
+        contained in the entity - 1.3.6.1.2.1.1.2
+    - name: sysUpTime
+      oid: 1.3.6.1.2.1.1.3
+      type: gauge
+      help: The time (in hundredths of a second) since the network management portion
+        of the system was last re-initialized. - 1.3.6.1.2.1.1.3
+    - name: sysContact
+      oid: 1.3.6.1.2.1.1.4
+      type: DisplayString
+      help: The textual identification of the contact person for this managed node,
+        together with information on how to contact this person - 1.3.6.1.2.1.1.4
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node - 1.3.6.1.2.1.1.5
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., 'telephone closet, 3rd floor')
+        - 1.3.6.1.2.1.1.6
+    - name: sysServices
+      oid: 1.3.6.1.2.1.1.7
+      type: gauge
+      help: A value which indicates the set of services that this entity may potentially
+        offer - 1.3.6.1.2.1.1.7
+    - name: sysORLastChange
+      oid: 1.3.6.1.2.1.1.8
+      type: gauge
+      help: The value of sysUpTime at the time of the most recent change in state
+        or value of any instance of sysORID. - 1.3.6.1.2.1.1.8
+    - name: sysORIndex
+      oid: 1.3.6.1.2.1.1.9.1.1
+      type: gauge
+      help: The auxiliary variable used for identifying instances of the columnar
+        objects in the sysORTable. - 1.3.6.1.2.1.1.9.1.1
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORID
+      oid: 1.3.6.1.2.1.1.9.1.2
+      type: OctetString
+      help: An authoritative identification of a capabilities statement with respect
+        to various MIB modules supported by the local SNMP application acting as a
+        command responder. - 1.3.6.1.2.1.1.9.1.2
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORDescr
+      oid: 1.3.6.1.2.1.1.9.1.3
+      type: DisplayString
+      help: A textual description of the capabilities identified by the corresponding
+        instance of sysORID. - 1.3.6.1.2.1.1.9.1.3
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORUpTime
+      oid: 1.3.6.1.2.1.1.9.1.4
+      type: gauge
+      help: The value of sysUpTime at the time this conceptual row was last instantiated.
+        - 1.3.6.1.2.1.1.9.1.4
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: panduitPduName
+      oid: 1.3.6.1.4.1.19536.16.1.2.1.1.2
+      type: DisplayString
+      help: The name of the PDU. - 1.3.6.1.4.1.19536.16.1.2.1.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduManufacturer
+      oid: 1.3.6.1.4.1.19536.16.1.2.1.1.3
+      type: DisplayString
+      help: The name of the manufacturer of the PDU. - 1.3.6.1.4.1.19536.16.1.2.1.1.3
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduPartNumber
+      oid: 1.3.6.1.4.1.19536.16.1.2.1.1.5
+      type: DisplayString
+      help: The part number of the PDU. - 1.3.6.1.4.1.19536.16.1.2.1.1.5
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduSerialNum
+      oid: 1.3.6.1.4.1.19536.16.1.2.1.1.6
+      type: DisplayString
+      help: The serial Number of the PDU. - 1.3.6.1.4.1.19536.16.1.2.1.1.6
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduHwVersion
+      oid: 1.3.6.1.4.1.19536.16.1.2.1.1.7
+      type: DisplayString
+      help: The hardware version of the PDU. - 1.3.6.1.4.1.19536.16.1.2.1.1.7
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduNmcFwVersion
+      oid: 1.3.6.1.4.1.19536.16.1.2.1.1.8
+      type: DisplayString
+      help: The firmware version of the PDU. - 1.3.6.1.4.1.19536.16.1.2.1.1.8
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputType
+      oid: 1.3.6.1.4.1.19536.16.1.3.1.1.1
+      type: gauge
+      help: The input type of the PDU - 1.3.6.1.4.1.19536.16.1.3.1.1.1
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      enum_values:
+        1: singlePhase
+        2: delta
+        3: wye
+    - name: panduitPduInputRating
+      oid: 1.3.6.1.4.1.19536.16.1.3.1.1.2
+      type: gauge
+      help: The KVA input rating of the PDU. - 1.3.6.1.4.1.19536.16.1.3.1.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduOutputVoltType
+      oid: 1.3.6.1.4.1.19536.16.1.3.1.1.3
+      type: gauge
+      help: The output voltage type - 1.3.6.1.4.1.19536.16.1.3.1.1.3
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      enum_values:
+        1: lineToLine
+        2: lineToNeutral
+    - name: panduitPduPhaseName
+      oid: 1.3.6.1.4.1.19536.16.1.4.1.1.2
+      type: DisplayString
+      help: The name of the phase. - 1.3.6.1.4.1.19536.16.1.4.1.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseCurrentRating
+      oid: 1.3.6.1.4.1.19536.16.1.4.1.1.3
+      type: gauge
+      help: The max current of the phase. - 1.3.6.1.4.1.19536.16.1.4.1.1.3
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduGroupName
+      oid: 1.3.6.1.4.1.19536.16.1.5.1.1.2
+      type: DisplayString
+      help: The name of the group/breaker. - 1.3.6.1.4.1.19536.16.1.5.1.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupType
+      oid: 1.3.6.1.4.1.19536.16.1.5.1.1.3
+      type: gauge
+      help: The group type - 1.3.6.1.4.1.19536.16.1.5.1.1.3
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+      enum_values:
+        1: virtual
+        2: singlePole
+        3: doublePole
+    - name: panduitPduGroupBreakerRating
+      oid: 1.3.6.1.4.1.19536.16.1.5.1.1.4
+      type: gauge
+      help: The max current of the group or breaker. - 1.3.6.1.4.1.19536.16.1.5.1.1.4
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupPhaseNumber
+      oid: 1.3.6.1.4.1.19536.16.1.5.1.1.5
+      type: gauge
+      help: The phase number of the this group. - 1.3.6.1.4.1.19536.16.1.5.1.1.5
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupOutletCount
+      oid: 1.3.6.1.4.1.19536.16.1.5.1.1.6
+      type: gauge
+      help: The outlet count this group. - 1.3.6.1.4.1.19536.16.1.5.1.1.6
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduOutletName
+      oid: 1.3.6.1.4.1.19536.16.1.6.1.1.2
+      type: DisplayString
+      help: The name of the outlet. - 1.3.6.1.4.1.19536.16.1.6.1.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletControllable
+      oid: 1.3.6.1.4.1.19536.16.1.6.1.1.3
+      type: gauge
+      help: Is the outlet controllable - 1.3.6.1.4.1.19536.16.1.6.1.1.3
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+      enum_values:
+        1: enabled
+        2: disabled
+    - name: panduitPduOutletType
+      oid: 1.3.6.1.4.1.19536.16.1.6.1.1.4
+      type: gauge
+      help: The type of outlet - 1.3.6.1.4.1.19536.16.1.6.1.1.4
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+      enum_values:
+        1: c13
+        2: c19
+        3: c13c15
+        4: c13c15c19
+        5: nema515R
+        6: nema520R
+    - name: panduitPduOutletCurrentRating
+      oid: 1.3.6.1.4.1.19536.16.1.6.1.1.5
+      type: gauge
+      help: Current rating of the outlet. - 1.3.6.1.4.1.19536.16.1.6.1.1.5
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletPhaseNumber
+      oid: 1.3.6.1.4.1.19536.16.1.6.1.1.6
+      type: gauge
+      help: The first phase the outlet is on. - 1.3.6.1.4.1.19536.16.1.6.1.1.6
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletGroupNumber
+      oid: 1.3.6.1.4.1.19536.16.1.6.1.1.7
+      type: gauge
+      help: The group number the outlet is on. - 1.3.6.1.4.1.19536.16.1.6.1.1.7
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+  pdu_panduit_telemetry:
+    walk:
+    - 1.3.6.1.4.1.19536.16.1.2.2.1.1
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.1
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.10
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.2
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.3
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.4
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.5
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.6
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.7
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.8
+    - 1.3.6.1.4.1.19536.16.1.3.2.1.9
+    - 1.3.6.1.4.1.19536.16.1.4.1.1.2
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.1
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.10
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.11
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.12
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.13
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.14
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.15
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.4
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.6
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.8
+    - 1.3.6.1.4.1.19536.16.1.4.2.1.9
+    - 1.3.6.1.4.1.19536.16.1.5.1.1.2
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.1
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.10
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.11
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.13
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.2
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.3
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.4
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.5
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.6
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.7
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.8
+    - 1.3.6.1.4.1.19536.16.1.5.2.1.9
+    - 1.3.6.1.4.1.19536.16.1.6.1.1.2
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.1
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.10
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.11
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.12
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.2
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.3
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.4
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.5
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.6
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.7
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.8
+    - 1.3.6.1.4.1.19536.16.1.6.2.1.9
+    metrics:
+    - name: panduitPduStatus
+      oid: 1.3.6.1.4.1.19536.16.1.2.2.1.1
+      type: gauge
+      help: Indicates the highest severity alarm on the PDU - 1.3.6.1.4.1.19536.16.1.2.2.1.1
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      enum_values:
+        1: cleared
+        2: informational
+        3: warning
+        4: minor
+        5: major
+        6: critical
+    - name: panduitPduInputCurrent
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.1
+      type: gauge
+      help: The total current of the PDU. - 1.3.6.1.4.1.19536.16.1.3.2.1.1
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputLifetimeEnergy
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.10
+      type: gauge
+      help: The total energy of the PDU. - 1.3.6.1.4.1.19536.16.1.3.2.1.10
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputAppPower
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.2
+      type: gauge
+      help: The apperent power of the PDU. - 1.3.6.1.4.1.19536.16.1.3.2.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputAppPowerPercent
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.3
+      type: gauge
+      help: The percentage of apperent power of the used - 1.3.6.1.4.1.19536.16.1.3.2.1.3
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputActPower
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.4
+      type: gauge
+      help: The active power of the PDU. - 1.3.6.1.4.1.19536.16.1.3.2.1.4
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputActPowerStatus
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.5
+      type: gauge
+      help: Indicates the alarm state of the Active power on the PDU. - 1.3.6.1.4.1.19536.16.1.3.2.1.5
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      enum_values:
+        1: cleared
+        2: informational
+        3: warning
+        4: minor
+        5: major
+        6: critical
+    - name: panduitPduInputFrequency
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.6
+      type: gauge
+      help: The frequency of the input to the PDU. - 1.3.6.1.4.1.19536.16.1.3.2.1.6
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputReActPower
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.7
+      type: gauge
+      help: The VAR of the input to the PDU. - 1.3.6.1.4.1.19536.16.1.3.2.1.7
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputPowerFactor
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.8
+      type: gauge
+      help: The power factor of the PDU. - 1.3.6.1.4.1.19536.16.1.3.2.1.8
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduInputEnergy
+      oid: 1.3.6.1.4.1.19536.16.1.3.2.1.9
+      type: gauge
+      help: The total energy of the PDU since the last reset energy request. - 1.3.6.1.4.1.19536.16.1.3.2.1.9
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+    - name: panduitPduPhaseName
+      oid: 1.3.6.1.4.1.19536.16.1.4.1.1.2
+      type: DisplayString
+      help: The name of the phase. - 1.3.6.1.4.1.19536.16.1.4.1.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseCurrent
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.1
+      type: gauge
+      help: The phase current. - 1.3.6.1.4.1.19536.16.1.4.2.1.1
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseFrequency
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.10
+      type: gauge
+      help: The frequency of the phase. - 1.3.6.1.4.1.19536.16.1.4.2.1.10
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseCurrentLoadPercent
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.11
+      type: gauge
+      help: The percentage of current capacity. - 1.3.6.1.4.1.19536.16.1.4.2.1.11
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseReActPower
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.12
+      type: gauge
+      help: The VAR of the PDU phase. - 1.3.6.1.4.1.19536.16.1.4.2.1.12
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhasePowerFactor
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.13
+      type: gauge
+      help: The power factor of the phase of the PDU. - 1.3.6.1.4.1.19536.16.1.4.2.1.13
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseEnergy
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.14
+      type: gauge
+      help: The accumlated energy of the phase since the last reset energy request.
+        - 1.3.6.1.4.1.19536.16.1.4.2.1.14
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseLifetimeEnergy
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.15
+      type: gauge
+      help: The accumlated energy of the phase of the PDU. - 1.3.6.1.4.1.19536.16.1.4.2.1.15
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseVoltage
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.4
+      type: gauge
+      help: The phase voltage. - 1.3.6.1.4.1.19536.16.1.4.2.1.4
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseAppPower
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.6
+      type: gauge
+      help: The apperent power of the PDU. - 1.3.6.1.4.1.19536.16.1.4.2.1.6
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseActPower
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.8
+      type: gauge
+      help: The active power of the PDU. - 1.3.6.1.4.1.19536.16.1.4.2.1.8
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+    - name: panduitPduPhaseActPowerStatus
+      oid: 1.3.6.1.4.1.19536.16.1.4.2.1.9
+      type: gauge
+      help: Indicates the alarm state of the active power of the phase. - 1.3.6.1.4.1.19536.16.1.4.2.1.9
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduPhaseIndex
+        type: gauge
+      enum_values:
+        1: cleared
+        2: informational
+        3: warning
+        4: minor
+        5: major
+        6: critical
+    - name: panduitPduGroupName
+      oid: 1.3.6.1.4.1.19536.16.1.5.1.1.2
+      type: DisplayString
+      help: The name of the group/breaker. - 1.3.6.1.4.1.19536.16.1.5.1.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupCurrent
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.1
+      type: gauge
+      help: The group/breaker current. - 1.3.6.1.4.1.19536.16.1.5.2.1.1
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupEnergy
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.10
+      type: gauge
+      help: The accumlated energy of the group/breaker since the last reset energy
+        request. - 1.3.6.1.4.1.19536.16.1.5.2.1.10
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupLifetimeEnergy
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.11
+      type: gauge
+      help: The accumlated energy of the group/breaker of the PDU. - 1.3.6.1.4.1.19536.16.1.5.2.1.11
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupBreakerState
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.13
+      type: gauge
+      help: The state of the breaker. - 1.3.6.1.4.1.19536.16.1.5.2.1.13
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+      enum_values:
+        1: closed
+        2: open
+    - name: panduitPduGroupCurrentStatus
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.2
+      type: gauge
+      help: Indicates the alarm state of the group/breaker current. - 1.3.6.1.4.1.19536.16.1.5.2.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+      enum_values:
+        1: cleared
+        2: informational
+        3: warning
+        4: minor
+        5: major
+        6: critical
+    - name: panduitPduGroupVoltage
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.3
+      type: gauge
+      help: The group/breaker voltage. - 1.3.6.1.4.1.19536.16.1.5.2.1.3
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupAppPower
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.4
+      type: gauge
+      help: The apperent power of the group/breaker. - 1.3.6.1.4.1.19536.16.1.5.2.1.4
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupActPower
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.5
+      type: gauge
+      help: The active power of the group/breaker. - 1.3.6.1.4.1.19536.16.1.5.2.1.5
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupFrequency
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.6
+      type: gauge
+      help: The frequency of the group/breaker. - 1.3.6.1.4.1.19536.16.1.5.2.1.6
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupCurrentLoadPercent
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.7
+      type: gauge
+      help: The percentage of current capacity. - 1.3.6.1.4.1.19536.16.1.5.2.1.7
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupReActPower
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.8
+      type: gauge
+      help: The VAR of the group/breaker. - 1.3.6.1.4.1.19536.16.1.5.2.1.8
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduGroupPowerFactor
+      oid: 1.3.6.1.4.1.19536.16.1.5.2.1.9
+      type: gauge
+      help: The power factor of the group/breaker of the PDU. - 1.3.6.1.4.1.19536.16.1.5.2.1.9
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduGroupIndex
+        type: gauge
+    - name: panduitPduOutletName
+      oid: 1.3.6.1.4.1.19536.16.1.6.1.1.2
+      type: DisplayString
+      help: The name of the outlet. - 1.3.6.1.4.1.19536.16.1.6.1.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletPowerState
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.1
+      type: gauge
+      help: The power state of the outlet - 1.3.6.1.4.1.19536.16.1.6.2.1.1
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+      enum_values:
+        1: active
+        2: inactive
+    - name: panduitPduOutletPowerFactor
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.10
+      type: gauge
+      help: The power factor of the outlet of the PDU. - 1.3.6.1.4.1.19536.16.1.6.2.1.10
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletEnergy
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.11
+      type: gauge
+      help: The accumlated energy of the outlet since the last reset energy request.
+        - 1.3.6.1.4.1.19536.16.1.6.2.1.11
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletLifetimeEnergy
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.12
+      type: gauge
+      help: The accumlated energy of the outlet of the PDU. - 1.3.6.1.4.1.19536.16.1.6.2.1.12
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletCurrent
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.2
+      type: gauge
+      help: The outlet current. - 1.3.6.1.4.1.19536.16.1.6.2.1.2
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletVoltage
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.3
+      type: gauge
+      help: The outlet voltage. - 1.3.6.1.4.1.19536.16.1.6.2.1.3
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletAppPower
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.4
+      type: gauge
+      help: The apperent power of the outlet. - 1.3.6.1.4.1.19536.16.1.6.2.1.4
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletActPower
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.5
+      type: gauge
+      help: The active power of the outlet. - 1.3.6.1.4.1.19536.16.1.6.2.1.5
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletActPowerStatus
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.6
+      type: gauge
+      help: Indicates the alarm state of the outlet active power. - 1.3.6.1.4.1.19536.16.1.6.2.1.6
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+      enum_values:
+        1: cleared
+        2: informational
+        3: warning
+        4: minor
+        5: major
+        6: critical
+    - name: panduitPduOutletFrequency
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.7
+      type: gauge
+      help: The frequency of the outlet. - 1.3.6.1.4.1.19536.16.1.6.2.1.7
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletCurrentLoadPercent
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.8
+      type: gauge
+      help: The percentage of current capacity. - 1.3.6.1.4.1.19536.16.1.6.2.1.8
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge
+    - name: panduitPduOutletReActPower
+      oid: 1.3.6.1.4.1.19536.16.1.6.2.1.9
+      type: gauge
+      help: The VAR of the outlet. - 1.3.6.1.4.1.19536.16.1.6.2.1.9
+      indexes:
+      - labelname: panduitPduIndex
+        type: gauge
+      - labelname: panduitPduOutletIndex
+        type: gauge

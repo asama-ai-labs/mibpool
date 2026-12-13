@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: apc_pdu
+module: inventory
+mappings:
+  # rPDU2Ident and rPDU2DeviceProperties are joined on the Ident module number
+  # (the generator looks it up on the properties rows by table position).
+  snmp_pdu_system_info:
+    join_info:
+      indexes: [rPDU2IdentModule]
+      constant_labels:
+        manufacturer: APC
+      fields:
+        pdu_id: rPDU2IdentModule
+        model: rPDU2IdentModelNumber
+        serial_number: rPDU2IdentSerialNumber
+        firmware_version: rPDU2IdentFirmwareRev
+        hw_rev: rPDU2IdentHardwareRev
+        hostname: rPDU2IdentName
+        rated_amps: rPDU2DevicePropertiesMaxCurrentRating
+
+  snmp_pdu_inlet_info:
+    join_info:
+      indexes: [rPDU2DevicePropertiesModule]
+      constant_labels:
+        id: "1"
+      fields:
+        pdu_id: rPDU2DevicePropertiesModule
+        num_phases: rPDU2DevicePropertiesNumPhases
+        input_type: rPDU2DevicePropertiesNumPhases
+      ignore_values:
+        input_type: ["2", "3"]
+      field_enums:
+        input_type: apc_num_phases
+      drop_labels: [num_phases]
+
+  snmp_pdu_phase_info:
+    join_info:
+      indexes: [rPDU2PhasePropertiesIndex, rPDU2PhasePropertiesModule]
+      constant_labels:
+        inlet_id: "1"
+      fields:
+        pdu_id: rPDU2PhasePropertiesModule
+        id: rPDU2PhasePropertiesNumber
+      label_templates:
+        name: "L{id}"
+      drop_labels: [rPDU2PhasePropertiesIndex]
+
+  snmp_pdu_breaker_info:
+    join_info:
+      indexes: [rPDU2BankPropertiesModule, rPDU2BankPropertiesNumber]
+      fields:
+        pdu_id: rPDU2BankPropertiesModule
+        id: rPDU2BankPropertiesNumber
+        rated_amps: rPDU2BankPropertiesBreakerRating
+        phase_id: rPDU2BankPropertiesPhaseLayout
+      ignore_values:
+        phase_id: ["4", "5", "6"]
+        rated_amps: ["0", "-1"]
+      field_enums:
+        phase_id: apc_phase_layout
+      label_templates:
+        name: "Bank {id}"
+
+  # Outlet identity comes from the switched-outlet table (AP79xx, AP86xx).
+  # Metered-only outlet PDUs (AP88xx) have metered gauges but no outlet_info.
+  snmp_pdu_outlet_info:
+    join_info:
+      indexes: [rPDU2OutletSwitchedPropertiesModule, rPDU2OutletSwitchedPropertiesNumber]
+      constant_labels:
+        switchable: "true"
+      fields:
+        pdu_id: rPDU2OutletSwitchedPropertiesModule
+        id: rPDU2OutletSwitchedPropertiesNumber
+        name: rPDU2OutletSwitchedPropertiesName
+        phase_id: rPDU2OutletSwitchedPropertiesPhaseLayout
+        breaker_id: rPDU2OutletSwitchedPropertiesBank
+      ignore_values:
+        phase_id: ["4", "5", "6"]
+        breaker_id: ["0"]
+      field_enums:
+        phase_id: apc_phase_layout
+
+  # One row per measurement: temperature for every probe that answers
+  # (commsOK), humidity only for temperatureHumidity(2) probes.
+  snmp_pdu_sensor_info:
+    sources:
+      - metric: rPDU2SensorTempHumidityStatusName
+        when: {label: rPDU2SensorTempHumidityStatusCommStatus, equals: "2"}
+        labels:
+          pdu_id: rPDU2SensorTempHumidityStatusModule
+          id: rPDU2SensorTempHumidityStatusNumber
+          name: rPDU2SensorTempHumidityStatusName
+        transforms: [{constant_label: {type: temperature}}]
+      - metric: rPDU2SensorTempHumidityStatusName
+        when: {metric: rPDU2SensorTempHumidityStatusType, equals: "2"}
+        labels:
+          pdu_id: rPDU2SensorTempHumidityStatusModule
+          id: rPDU2SensorTempHumidityStatusNumber
+          name: rPDU2SensorTempHumidityStatusName
+        transforms: [{constant_label: {type: humidity}}]

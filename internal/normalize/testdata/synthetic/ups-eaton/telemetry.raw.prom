@@ -1,0 +1,75 @@
+# Synthetic Eaton telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# ups_eaton_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="ups_eaton_telemetry",vendor="eaton_ups"} 0.002501833
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="ups_eaton_telemetry"} 0.001964666
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="ups_eaton_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="ups_eaton_telemetry"} 9
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="ups_eaton_telemetry"} 38
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="ups_eaton_telemetry"} 0.001800333
+# TYPE xupsAlarms gauge
+xupsAlarms 3
+# TYPE xupsBatCapacity gauge
+xupsBatCapacity 97
+# TYPE xupsBatCurrent gauge
+xupsBatCurrent -2
+# TYPE xupsBatTimeRemaining gauge
+xupsBatTimeRemaining 1520
+# TYPE xupsBatVoltage gauge
+xupsBatVoltage 432
+# TYPE xupsBatteryAbmStatus gauge
+xupsBatteryAbmStatus 8
+# TYPE xupsBatteryAged gauge
+xupsBatteryAged 1
+# TYPE xupsBypassFrequency gauge
+xupsBypassFrequency 500
+# TYPE xupsBypassVoltage gauge
+xupsBypassVoltage{xupsBypassPhase="1"} 231
+xupsBypassVoltage{xupsBypassPhase="2"} 229
+xupsBypassVoltage{xupsBypassPhase="3"} 232
+# TYPE xupsEnvAmbientTemp gauge
+xupsEnvAmbientTemp 24
+# TYPE xupsInputCurrent gauge
+xupsInputCurrent{xupsInputPhase="1"} 18
+xupsInputCurrent{xupsInputPhase="2"} 17
+xupsInputCurrent{xupsInputPhase="3"} 19
+# TYPE xupsInputFrequency gauge
+xupsInputFrequency 501
+# TYPE xupsInputVoltage gauge
+xupsInputVoltage{xupsInputPhase="1"} 231
+xupsInputVoltage{xupsInputPhase="2"} 229
+xupsInputVoltage{xupsInputPhase="3"} 232
+# TYPE xupsInputWatts gauge
+xupsInputWatts{xupsInputPhase="1"} 4100
+xupsInputWatts{xupsInputPhase="2"} 3900
+xupsInputWatts{xupsInputPhase="3"} 4300
+# TYPE xupsOutputCurrent gauge
+xupsOutputCurrent{xupsOutputPhase="1"} 17
+xupsOutputCurrent{xupsOutputPhase="2"} 16
+xupsOutputCurrent{xupsOutputPhase="3"} 18
+# TYPE xupsOutputFrequency gauge
+xupsOutputFrequency 500
+# TYPE xupsOutputLoad gauge
+xupsOutputLoad 42
+# TYPE xupsOutputPercentLoad gauge
+xupsOutputPercentLoad{xupsOutputPhase="1"} 40
+xupsOutputPercentLoad{xupsOutputPhase="2"} 38
+xupsOutputPercentLoad{xupsOutputPhase="3"} 44
+# TYPE xupsOutputSource gauge
+xupsOutputSource 10
+# TYPE xupsOutputVoltage gauge
+xupsOutputVoltage{xupsOutputPhase="1"} 230
+xupsOutputVoltage{xupsOutputPhase="2"} 230
+xupsOutputVoltage{xupsOutputPhase="3"} 231
+# TYPE xupsOutputWatts gauge
+xupsOutputWatts{xupsOutputPhase="1"} 3800
+xupsOutputWatts{xupsOutputPhase="2"} 3600
+xupsOutputWatts{xupsOutputPhase="3"} 4000
+# TYPE xupsTestBatteryStatus gauge
+xupsTestBatteryStatus 3

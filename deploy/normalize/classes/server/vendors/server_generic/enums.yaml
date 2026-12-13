@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # ENTITY-SENSOR-MIB entPhySensorOperStatus
+  entity_sensor_health:
+    "1": OK          # ok
+    "2": Unknown     # unavailable
+    "3": Critical    # nonoperational
+  # ENTITY-STATE-MIB entStateOper
+  entity_oper_health:
+    "1": Unknown     # unknown
+    "2": Critical    # disabled
+    "3": OK          # enabled
+    "4": Warning     # testing

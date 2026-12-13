@@ -1,0 +1,1557 @@
+# WARNING: This file was auto-generated using snmp_exporter generator, manual changes will be lost.
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  pdu_raritan_px_inventory:
+    walk:
+    - 1.3.6.1.2.1.1
+    - 1.3.6.1.4.1.13742.6.3.2.1.1.2
+    - 1.3.6.1.4.1.13742.6.3.2.1.1.3
+    - 1.3.6.1.4.1.13742.6.3.2.1.1.4
+    - 1.3.6.1.4.1.13742.6.3.2.1.1.5
+    - 1.3.6.1.4.1.13742.6.3.2.1.1.6
+    - 1.3.6.1.4.1.13742.6.3.2.1.1.7
+    - 1.3.6.1.4.1.13742.6.3.2.1.1.8
+    - 1.3.6.1.4.1.13742.6.3.2.2.1.13
+    - 1.3.6.1.4.1.13742.6.3.2.3.1.6
+    - 1.3.6.1.4.1.13742.6.3.3.3.1.2
+    - 1.3.6.1.4.1.13742.6.3.3.3.1.5
+    - 1.3.6.1.4.1.13742.6.3.3.4.1.7
+    - 1.3.6.1.4.1.13742.6.3.3.5.1.1
+    - 1.3.6.1.4.1.13742.6.3.3.6.1.7
+    - 1.3.6.1.4.1.13742.6.3.4.3.1.2
+    - 1.3.6.1.4.1.13742.6.3.4.3.1.4
+    - 1.3.6.1.4.1.13742.6.3.4.3.1.5
+    - 1.3.6.1.4.1.13742.6.3.4.4.1.7
+    - 1.3.6.1.4.1.13742.6.3.5.3.1.2
+    - 1.3.6.1.4.1.13742.6.3.5.3.1.7
+    - 1.3.6.1.4.1.13742.6.3.5.4.1.7
+    - 1.3.6.1.4.1.13742.6.3.4.5.1.2
+    - 1.3.6.1.4.1.13742.6.3.5.3.1.28
+    - 1.3.6.1.4.1.13742.6.3.5.3.1.29
+    - 1.3.6.1.4.1.13742.6.3.5.3.1.33
+    - 1.3.6.1.4.1.13742.6.3.5.5.1.1
+    metrics:
+    - name: sysDescr
+      oid: 1.3.6.1.2.1.1.1
+      type: DisplayString
+      help: A textual description of the entity - 1.3.6.1.2.1.1.1
+    - name: sysObjectID
+      oid: 1.3.6.1.2.1.1.2
+      type: OctetString
+      help: The vendor's authoritative identification of the network management subsystem
+        contained in the entity - 1.3.6.1.2.1.1.2
+    - name: sysUpTime
+      oid: 1.3.6.1.2.1.1.3
+      type: gauge
+      help: The time (in hundredths of a second) since the network management portion
+        of the system was last re-initialized. - 1.3.6.1.2.1.1.3
+    - name: sysContact
+      oid: 1.3.6.1.2.1.1.4
+      type: DisplayString
+      help: The textual identification of the contact person for this managed node,
+        together with information on how to contact this person - 1.3.6.1.2.1.1.4
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node - 1.3.6.1.2.1.1.5
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., 'telephone closet, 3rd floor')
+        - 1.3.6.1.2.1.1.6
+    - name: sysServices
+      oid: 1.3.6.1.2.1.1.7
+      type: gauge
+      help: A value which indicates the set of services that this entity may potentially
+        offer - 1.3.6.1.2.1.1.7
+    - name: sysORLastChange
+      oid: 1.3.6.1.2.1.1.8
+      type: gauge
+      help: The value of sysUpTime at the time of the most recent change in state
+        or value of any instance of sysORID. - 1.3.6.1.2.1.1.8
+    - name: sysORIndex
+      oid: 1.3.6.1.2.1.1.9.1.1
+      type: gauge
+      help: The auxiliary variable used for identifying instances of the columnar
+        objects in the sysORTable. - 1.3.6.1.2.1.1.9.1.1
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORID
+      oid: 1.3.6.1.2.1.1.9.1.2
+      type: OctetString
+      help: An authoritative identification of a capabilities statement with respect
+        to various MIB modules supported by the local SNMP application acting as a
+        command responder. - 1.3.6.1.2.1.1.9.1.2
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORDescr
+      oid: 1.3.6.1.2.1.1.9.1.3
+      type: DisplayString
+      help: A textual description of the capabilities identified by the corresponding
+        instance of sysORID. - 1.3.6.1.2.1.1.9.1.3
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORUpTime
+      oid: 1.3.6.1.2.1.1.9.1.4
+      type: gauge
+      help: The value of sysUpTime at the time this conceptual row was last instantiated.
+        - 1.3.6.1.2.1.1.9.1.4
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: pduManufacturer
+      oid: 1.3.6.1.4.1.13742.6.3.2.1.1.2
+      type: DisplayString
+      help: The PDU manufacturer. - 1.3.6.1.4.1.13742.6.3.2.1.1.2
+      indexes:
+      - labelname: pduId
+        type: gauge
+    - name: pduModel
+      oid: 1.3.6.1.4.1.13742.6.3.2.1.1.3
+      type: DisplayString
+      help: The PDU model name. - 1.3.6.1.4.1.13742.6.3.2.1.1.3
+      indexes:
+      - labelname: pduId
+        type: gauge
+    - name: pduSerialNumber
+      oid: 1.3.6.1.4.1.13742.6.3.2.1.1.4
+      type: DisplayString
+      help: The PDU serial number. - 1.3.6.1.4.1.13742.6.3.2.1.1.4
+      indexes:
+      - labelname: pduId
+        type: gauge
+    - name: pduRatedVoltage
+      oid: 1.3.6.1.4.1.13742.6.3.2.1.1.5
+      type: DisplayString
+      help: The PDU voltage rating. - 1.3.6.1.4.1.13742.6.3.2.1.1.5
+      indexes:
+      - labelname: pduId
+        type: gauge
+    - name: pduRatedCurrent
+      oid: 1.3.6.1.4.1.13742.6.3.2.1.1.6
+      type: DisplayString
+      help: The PDU current rating. - 1.3.6.1.4.1.13742.6.3.2.1.1.6
+      indexes:
+      - labelname: pduId
+        type: gauge
+    - name: pduRatedFrequency
+      oid: 1.3.6.1.4.1.13742.6.3.2.1.1.7
+      type: DisplayString
+      help: The PDU frequency rating. - 1.3.6.1.4.1.13742.6.3.2.1.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+    - name: pduRatedVA
+      oid: 1.3.6.1.4.1.13742.6.3.2.1.1.8
+      type: DisplayString
+      help: The PDU VA (VoltAmps) rating. - 1.3.6.1.4.1.13742.6.3.2.1.1.8
+      indexes:
+      - labelname: pduId
+        type: gauge
+    - name: pduName
+      oid: 1.3.6.1.4.1.13742.6.3.2.2.1.13
+      type: DisplayString
+      help: The user-defined name for the PDU. - 1.3.6.1.4.1.13742.6.3.2.2.1.13
+      indexes:
+      - labelname: pduId
+        type: gauge
+    - name: boardFirmwareVersion
+      oid: 1.3.6.1.4.1.13742.6.3.2.3.1.6
+      type: DisplayString
+      help: The firmware version. - 1.3.6.1.4.1.13742.6.3.2.3.1.6
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: boardType
+        type: gauge
+        enum_values:
+          1: mainController
+          2: inletController
+          3: outletController
+          4: meteringController
+      - labelname: boardIndex
+        type: gauge
+    - name: inletLabel
+      oid: 1.3.6.1.4.1.13742.6.3.3.3.1.2
+      type: DisplayString
+      help: The label on the PDU identifying the inlet. - 1.3.6.1.4.1.13742.6.3.3.3.1.2
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+    - name: inletSensorDecimalDigits
+      oid: 1.3.6.1.4.1.13742.6.3.3.4.1.7
+      type: gauge
+      help: The number of digits displayed to the right of the decimal point - 1.3.6.1.4.1.13742.6.3.3.4.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: inletPoleLine
+      oid: 1.3.6.1.4.1.13742.6.3.3.5.1.1
+      type: gauge
+      help: The phase for this inlet pole. - 1.3.6.1.4.1.13742.6.3.3.5.1.1
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: inletPoleIndex
+        type: gauge
+      enum_values:
+        1: lineL1
+        2: lineL2
+        3: lineL3
+        4: lineNeutral
+    - name: inletPoleSensorDecimalDigits
+      oid: 1.3.6.1.4.1.13742.6.3.3.6.1.7
+      type: gauge
+      help: The number of digits displayed to the right of the decimal point - 1.3.6.1.4.1.13742.6.3.3.6.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: inletPoleIndex
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: overCurrentProtectorLabel
+      oid: 1.3.6.1.4.1.13742.6.3.4.3.1.2
+      type: DisplayString
+      help: The label on the PDU identifying the overcurrent protector. - 1.3.6.1.4.1.13742.6.3.4.3.1.2
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+    - name: overCurrentProtectorRatedCurrent
+      oid: 1.3.6.1.4.1.13742.6.3.4.3.1.5
+      type: DisplayString
+      help: The current rating. - 1.3.6.1.4.1.13742.6.3.4.3.1.5
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+    - name: overCurrentProtectorSensorDecimalDigits
+      oid: 1.3.6.1.4.1.13742.6.3.4.4.1.7
+      type: gauge
+      help: The number of digits displayed to the right of the decimal point - 1.3.6.1.4.1.13742.6.3.4.4.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: outletLabel
+      oid: 1.3.6.1.4.1.13742.6.3.5.3.1.2
+      type: DisplayString
+      help: The label on the PDU identifying the outlet. - 1.3.6.1.4.1.13742.6.3.5.3.1.2
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+    - name: outletRatedCurrent
+      oid: 1.3.6.1.4.1.13742.6.3.5.3.1.7
+      type: DisplayString
+      help: The outlet current rating. - 1.3.6.1.4.1.13742.6.3.5.3.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+    - name: outletSensorDecimalDigits
+      oid: 1.3.6.1.4.1.13742.6.3.5.4.1.7
+      type: gauge
+      help: The number of digits displayed to the right of the decimal point This
+        parameter does not apply to sensors without numerical reading. - 1.3.6.1.4.1.13742.6.3.5.4.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: overCurrentProtectorPoleLine
+      oid: 1.3.6.1.4.1.13742.6.3.4.5.1.2
+      type: gauge
+      help: The phase for this overcurrent protector pole. - 1.3.6.1.4.1.13742.6.3.4.5.1.2
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+      - labelname: overCurrentProtectorPoleIndex
+        type: gauge
+      enum_values:
+        1: lineL1
+        2: lineL2
+        3: lineL3
+        4: lineNeutral
+    - name: outletSwitchable
+      oid: 1.3.6.1.4.1.13742.6.3.5.3.1.28
+      type: gauge
+      help: Is this outlet switchable? - 1.3.6.1.4.1.13742.6.3.5.3.1.28
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+      enum_values:
+        1: 'true'
+        2: 'false'
+    - name: outletReceptacleDescriptor
+      oid: 1.3.6.1.4.1.13742.6.3.5.3.1.29
+      type: DisplayString
+      help: The outlet receptacle type as a string. - 1.3.6.1.4.1.13742.6.3.5.3.1.29
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+    - name: outletPowerSource
+      oid: 1.3.6.1.4.1.13742.6.3.5.3.1.33
+      type: DisplayString
+      help: The outlet power source as the OID of an inlet, overcurrent protector, or transfer switch label. - 1.3.6.1.4.1.13742.6.3.5.3.1.33
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+    - name: outletPoleLine
+      oid: 1.3.6.1.4.1.13742.6.3.5.5.1.1
+      type: gauge
+      help: The phase for this outlet pole. - 1.3.6.1.4.1.13742.6.3.5.5.1.1
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+      - labelname: outletPoleIndex
+        type: gauge
+      enum_values:
+        1: lineL1
+        2: lineL2
+        3: lineL3
+        4: lineNeutral
+    - name: inletPoleCount
+      oid: 1.3.6.1.4.1.13742.6.3.3.3.1.5
+      type: gauge
+      help: The number of inlet poles - 1.3.6.1.4.1.13742.6.3.3.3.1.5
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+    - name: overCurrentProtectorType
+      oid: 1.3.6.1.4.1.13742.6.3.4.3.1.4
+      type: gauge
+      help: The overcurrent protector type - 1.3.6.1.4.1.13742.6.3.4.3.1.4
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+  pdu_raritan_px_telemetry:
+    walk:
+    - 1.3.6.1.4.1.13742.6.3.3.3.1.2
+    - 1.3.6.1.4.1.13742.6.3.3.4.1.7
+    - 1.3.6.1.4.1.13742.6.3.3.5.1.1
+    - 1.3.6.1.4.1.13742.6.3.3.6.1.7
+    - 1.3.6.1.4.1.13742.6.3.4.3.1.2
+    - 1.3.6.1.4.1.13742.6.3.4.4.1.7
+    - 1.3.6.1.4.1.13742.6.3.5.3.1.2
+    - 1.3.6.1.4.1.13742.6.3.5.4.1.7
+    - 1.3.6.1.4.1.13742.6.4.1.2.1.3
+    - 1.3.6.1.4.1.13742.6.5.2.3.1.3
+    - 1.3.6.1.4.1.13742.6.5.2.3.1.4
+    - 1.3.6.1.4.1.13742.6.5.2.4.1.3
+    - 1.3.6.1.4.1.13742.6.5.2.4.1.4
+    - 1.3.6.1.4.1.13742.6.5.3.3.1.3
+    - 1.3.6.1.4.1.13742.6.5.3.3.1.4
+    - 1.3.6.1.4.1.13742.6.5.4.3.1.3
+    - 1.3.6.1.4.1.13742.6.5.4.3.1.4
+    metrics:
+    - name: inletLabel
+      oid: 1.3.6.1.4.1.13742.6.3.3.3.1.2
+      type: DisplayString
+      help: The label on the PDU identifying the inlet. - 1.3.6.1.4.1.13742.6.3.3.3.1.2
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+    - name: inletSensorDecimalDigits
+      oid: 1.3.6.1.4.1.13742.6.3.3.4.1.7
+      type: gauge
+      help: The number of digits displayed to the right of the decimal point - 1.3.6.1.4.1.13742.6.3.3.4.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: inletPoleLine
+      oid: 1.3.6.1.4.1.13742.6.3.3.5.1.1
+      type: gauge
+      help: The phase for this inlet pole. - 1.3.6.1.4.1.13742.6.3.3.5.1.1
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: inletPoleIndex
+        type: gauge
+      enum_values:
+        1: lineL1
+        2: lineL2
+        3: lineL3
+        4: lineNeutral
+    - name: inletPoleSensorDecimalDigits
+      oid: 1.3.6.1.4.1.13742.6.3.3.6.1.7
+      type: gauge
+      help: The number of digits displayed to the right of the decimal point - 1.3.6.1.4.1.13742.6.3.3.6.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: inletPoleIndex
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: overCurrentProtectorLabel
+      oid: 1.3.6.1.4.1.13742.6.3.4.3.1.2
+      type: DisplayString
+      help: The label on the PDU identifying the overcurrent protector. - 1.3.6.1.4.1.13742.6.3.4.3.1.2
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+    - name: overCurrentProtectorSensorDecimalDigits
+      oid: 1.3.6.1.4.1.13742.6.3.4.4.1.7
+      type: gauge
+      help: The number of digits displayed to the right of the decimal point - 1.3.6.1.4.1.13742.6.3.4.4.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: outletLabel
+      oid: 1.3.6.1.4.1.13742.6.3.5.3.1.2
+      type: DisplayString
+      help: The label on the PDU identifying the outlet. - 1.3.6.1.4.1.13742.6.3.5.3.1.2
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+    - name: outletSensorDecimalDigits
+      oid: 1.3.6.1.4.1.13742.6.3.5.4.1.7
+      type: gauge
+      help: The number of digits displayed to the right of the decimal point This
+        parameter does not apply to sensors without numerical reading. - 1.3.6.1.4.1.13742.6.3.5.4.1.7
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: outletSwitchingState
+      oid: 1.3.6.1.4.1.13742.6.4.1.2.1.3
+      type: gauge
+      help: The outlet state at present - 1.3.6.1.4.1.13742.6.4.1.2.1.3
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+      enum_values:
+        -1: unavailable
+        0: open
+        1: closed
+        2: belowLowerCritical
+        3: belowLowerWarning
+        4: normal
+        5: aboveUpperWarning
+        6: aboveUpperCritical
+        7: "on"
+        8: "off"
+        9: detected
+        10: notDetected
+        11: alarmed
+        12: ok
+        14: fail
+        15: "yes"
+        16: "no"
+        17: standby
+        18: one
+        19: two
+        20: inSync
+        21: outOfSync
+        22: i1OpenFault
+        23: i1ShortFault
+        24: i2OpenFault
+        25: i2ShortFault
+        26: fault
+        27: warning
+        28: critical
+        29: selfTest
+        30: nonRedundant
+    - name: measurementsInletSensorState
+      oid: 1.3.6.1.4.1.13742.6.5.2.3.1.3
+      type: gauge
+      help: The sensor state. - 1.3.6.1.4.1.13742.6.5.2.3.1.3
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+      enum_values:
+        -1: unavailable
+        0: open
+        1: closed
+        2: belowLowerCritical
+        3: belowLowerWarning
+        4: normal
+        5: aboveUpperWarning
+        6: aboveUpperCritical
+        7: "on"
+        8: "off"
+        9: detected
+        10: notDetected
+        11: alarmed
+        12: ok
+        14: fail
+        15: "yes"
+        16: "no"
+        17: standby
+        18: one
+        19: two
+        20: inSync
+        21: outOfSync
+        22: i1OpenFault
+        23: i1ShortFault
+        24: i2OpenFault
+        25: i2ShortFault
+        26: fault
+        27: warning
+        28: critical
+        29: selfTest
+        30: nonRedundant
+    - name: measurementsInletSensorValue
+      oid: 1.3.6.1.4.1.13742.6.5.2.3.1.4
+      type: gauge
+      help: The sensor reading as an unsigned integer - 1.3.6.1.4.1.13742.6.5.2.3.1.4
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: measurementsInletPoleSensorState
+      oid: 1.3.6.1.4.1.13742.6.5.2.4.1.3
+      type: gauge
+      help: The sensor state. - 1.3.6.1.4.1.13742.6.5.2.4.1.3
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: inletPoleIndex
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+      enum_values:
+        -1: unavailable
+        0: open
+        1: closed
+        2: belowLowerCritical
+        3: belowLowerWarning
+        4: normal
+        5: aboveUpperWarning
+        6: aboveUpperCritical
+        7: "on"
+        8: "off"
+        9: detected
+        10: notDetected
+        11: alarmed
+        12: ok
+        14: fail
+        15: "yes"
+        16: "no"
+        17: standby
+        18: one
+        19: two
+        20: inSync
+        21: outOfSync
+        22: i1OpenFault
+        23: i1ShortFault
+        24: i2OpenFault
+        25: i2ShortFault
+        26: fault
+        27: warning
+        28: critical
+        29: selfTest
+        30: nonRedundant
+    - name: measurementsInletPoleSensorValue
+      oid: 1.3.6.1.4.1.13742.6.5.2.4.1.4
+      type: gauge
+      help: The sensor reading as an unsigned integer - 1.3.6.1.4.1.13742.6.5.2.4.1.4
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: inletId
+        type: gauge
+      - labelname: inletPoleIndex
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: measurementsOverCurrentProtectorSensorState
+      oid: 1.3.6.1.4.1.13742.6.5.3.3.1.3
+      type: gauge
+      help: The sensor state. - 1.3.6.1.4.1.13742.6.5.3.3.1.3
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+      enum_values:
+        -1: unavailable
+        0: open
+        1: closed
+        2: belowLowerCritical
+        3: belowLowerWarning
+        4: normal
+        5: aboveUpperWarning
+        6: aboveUpperCritical
+        7: "on"
+        8: "off"
+        9: detected
+        10: notDetected
+        11: alarmed
+        12: ok
+        14: fail
+        15: "yes"
+        16: "no"
+        17: standby
+        18: one
+        19: two
+        20: inSync
+        21: outOfSync
+        22: i1OpenFault
+        23: i1ShortFault
+        24: i2OpenFault
+        25: i2ShortFault
+        26: fault
+        27: warning
+        28: critical
+        29: selfTest
+        30: nonRedundant
+    - name: measurementsOverCurrentProtectorSensorValue
+      oid: 1.3.6.1.4.1.13742.6.5.3.3.1.4
+      type: gauge
+      help: The sensor reading as an unsigned integer - 1.3.6.1.4.1.13742.6.5.3.3.1.4
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: overCurrentProtectorIndex
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+    - name: measurementsOutletSensorState
+      oid: 1.3.6.1.4.1.13742.6.5.4.3.1.3
+      type: gauge
+      help: The sensor state. - 1.3.6.1.4.1.13742.6.5.4.3.1.3
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock
+      enum_values:
+        -1: unavailable
+        0: open
+        1: closed
+        2: belowLowerCritical
+        3: belowLowerWarning
+        4: normal
+        5: aboveUpperWarning
+        6: aboveUpperCritical
+        7: "on"
+        8: "off"
+        9: detected
+        10: notDetected
+        11: alarmed
+        12: ok
+        14: fail
+        15: "yes"
+        16: "no"
+        17: standby
+        18: one
+        19: two
+        20: inSync
+        21: outOfSync
+        22: i1OpenFault
+        23: i1ShortFault
+        24: i2OpenFault
+        25: i2ShortFault
+        26: fault
+        27: warning
+        28: critical
+        29: selfTest
+        30: nonRedundant
+    - name: measurementsOutletSensorValue
+      oid: 1.3.6.1.4.1.13742.6.5.4.3.1.4
+      type: gauge
+      help: The sensor reading as an unsigned integer - 1.3.6.1.4.1.13742.6.5.4.3.1.4
+      indexes:
+      - labelname: pduId
+        type: gauge
+      - labelname: outletId
+        type: gauge
+      - labelname: sensorType
+        type: gauge
+        enum_values:
+          1: rmsCurrent
+          2: peakCurrent
+          3: unbalancedCurrent
+          4: rmsVoltage
+          5: activePower
+          6: apparentPower
+          7: powerFactor
+          8: activeEnergy
+          9: apparentEnergy
+          10: temperature
+          11: humidity
+          12: airFlow
+          13: airPressure
+          14: onOff
+          15: trip
+          16: vibration
+          17: waterDetection
+          18: smokeDetection
+          19: binary
+          20: contact
+          21: fanSpeed
+          22: surgeProtectorStatus
+          23: frequency
+          24: phaseAngle
+          25: rmsVoltageLN
+          26: residualCurrent
+          27: rcmState
+          28: absoluteHumidity
+          29: reactivePower
+          30: other
+          31: none
+          32: powerQuality
+          33: overloadStatus
+          34: overheatStatus
+          35: displacementPowerFactor
+          36: residualDcCurrent
+          37: fanStatus
+          38: inletPhaseSyncAngle
+          39: inletPhaseSync
+          40: operatingState
+          41: activeInlet
+          42: illuminance
+          43: doorContact
+          44: tamperDetection
+          45: motionDetection
+          46: i1smpsStatus
+          47: i2smpsStatus
+          48: switchStatus
+          49: doorLockState
+          50: doorHandleLock

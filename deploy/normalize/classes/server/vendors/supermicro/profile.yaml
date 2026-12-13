@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Supermicro BMC (ATEN-IPMI-MIB, plus SUPERMICRO-HEALTH-MIB where the agent has it).
+# EXPERIMENTAL: checked against LibreNMS recordings of X10SLE-HF, X11 and X11SPW BMCs,
+# not yet against a live device. The ATEN sensor table has no type or unit column, so
+# sensors are classified by name (see deploy/generators/server_supermicro.yml).
+#
+# X11 and later BMCs report sysObjectID 1.3.6.1.4.1.21317 (ATEN). Older X9/X10 BMCs
+# report the net-snmp Linux OID (1.3.6.1.4.1.8072.3.2.10), which no pack can claim, so
+# the pack is also a fallback. Enterprise 10876 (SUPERMICRO-SMI) is not claimed: it is
+# used by Supermicro switches as well. requires_oid is the ATEN sensorTable, which only
+# the BMC agent has; the switch (20) and UPS (10) fallbacks are tried first and
+# server_generic (30) after.
+vendor: supermicro
+display_name: Supermicro BMC
+auths:
+  - v2c
+sysObjectID:
+  - 1.3.6.1.4.1.21317
+requires_oid: 1.3.6.1.4.1.21317.1.3.1
+fallback: 25
+identity:
+  product_name_oid: 1.3.6.1.4.1.21317.1.16.3.4.0
+  serial_number_oid: 1.3.6.1.4.1.21317.1.16.3.6.0
+modules:
+  telemetry: server_supermicro_telemetry
+  inventory: server_supermicro_inventory

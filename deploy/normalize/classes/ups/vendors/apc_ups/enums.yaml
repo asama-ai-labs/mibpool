@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # upsBasicBatteryStatus.
+  ups_battery_status_apc:
+    "1": Unknown
+    "2": Normal
+    "3": Low
+    "4": Fault
+    "5": NotPresent
+  # upsBasicOutputStatus.
+  ups_output_status_apc:
+    "1": unknown
+    "2": normal
+    "3": battery
+    "4": boost
+    "5": sleeping
+    "6": bypass
+    "7": "off"
+    "8": other
+    "9": bypass
+    "10": bypass
+    "11": sleeping
+    "12": trim
+    "13": eco
+    "14": other
+    "15": test
+    "16": bypass
+    "17": bypass
+    "18": eco
+    "19": other
+    "20": eco
+    "21": other
+    "22": other
+    "23": other
+    "24": other
+    "25": other
+    "26": other
+    "27": other
+    "28": test
+  # upsAdvTestDiagnosticsResults.
+  ups_test_result_apc:
+    "1": passed
+    "2": failed
+    "3": aborted
+    "4": in_progress

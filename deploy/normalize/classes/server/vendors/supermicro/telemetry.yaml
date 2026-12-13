@@ -1,0 +1,406 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: supermicro
+module: telemetry
+# EXPERIMENTAL. Checked against LibreNMS recordings of X11 BMCs, not a live device.
+#
+# ATEN-IPMI-MIB sensorTable: readings and thresholds are decimal strings in the
+# sensor's own unit. The table has no type column; the generator derives
+# sensorIDStringKind from the sensor name (1 temperature, 2 fan, 3 voltage,
+# 4 discrete status, 5 chassis intrusion). The BMC reports absent temperature
+# sensors as 0, so zero temperatures are dropped; fans keep 0 RPM (a stopped fan).
+#
+# ATEN-IPMI-MIB has no health rollup and no per-sensor status: health comes only from
+# psuStatus, the RAID tables and, when the agent has it, SUPERMICRO-HEALTH-MIB.
+mappings:
+  snmp_server_chassis_health_info:
+    sources:
+      # SUPERMICRO-HEALTH-MIB only; ATEN-IPMI-MIB has no rollup.
+      - metric: smHealthAllinoneStatus
+        enum: supermicro_sm_status
+        labels: {}
+
+  snmp_server_thermal_sensor_temperature:
+    sources:
+      - metric: sensorReading
+        when:
+          metric: sensorIDStringKind
+          equals: "1"
+        transforms:
+          - parse_float_label: sensorReading
+        labels:
+          sensor_name: sensorIDString
+          id: sensorNumber
+        omit_zero: true
+      - metric: temperature1
+        omit_zero: true
+        labels:
+          sensor_name: "PSU{psuIndex} Temp1"
+          id: "psu{psuIndex}.1"
+      - metric: temperature2
+        omit_zero: true
+        labels:
+          sensor_name: "PSU{psuIndex} Temp2"
+          id: "psu{psuIndex}.2"
+      - metric: smHealthMonitorReading
+        when:
+          metric: smHealthMonitorType
+          equals: "2"
+        labels:
+          sensor_name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_thermal_sensor_upper_threshold_noncritical:
+    sources:
+      - metric: uncThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "1"
+        transforms:
+          - parse_float_label: uncThreshold
+        labels:
+          sensor_name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_thermal_sensor_upper_threshold_critical:
+    sources:
+      - metric: ucThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "1"
+        transforms:
+          - parse_float_label: ucThreshold
+        labels:
+          sensor_name: sensorIDString
+          id: sensorNumber
+      - metric: smHealthMonitorHighLimit
+        when:
+          metric: smHealthMonitorType
+          equals: "2"
+        labels:
+          sensor_name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_thermal_sensor_upper_threshold_fatal:
+    sources:
+      - metric: unrThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "1"
+        transforms:
+          - parse_float_label: unrThreshold
+        labels:
+          sensor_name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_thermal_sensor_lower_threshold_noncritical:
+    sources:
+      - metric: lncThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "1"
+        transforms:
+          - parse_float_label: lncThreshold
+        labels:
+          sensor_name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_thermal_sensor_lower_threshold_critical:
+    sources:
+      - metric: lcThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "1"
+        transforms:
+          - parse_float_label: lcThreshold
+        labels:
+          sensor_name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_thermal_sensor_lower_threshold_fatal:
+    sources:
+      - metric: lnrThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "1"
+        transforms:
+          - parse_float_label: lnrThreshold
+        labels:
+          sensor_name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_thermal_sensor_health_info:
+    sources:
+      - metric: smHealthMonitorStatus
+        when:
+          metric: smHealthMonitorType
+          equals: "2"
+        enum: supermicro_sm_status
+        labels:
+          sensor_name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_thermal_fan_speed_rpm:
+    sources:
+      - metric: sensorReading
+        when:
+          metric: sensorIDStringKind
+          equals: "2"
+        transforms:
+          - parse_float_label: sensorReading
+        labels:
+          fan_name: sensorIDString
+          id: sensorNumber
+      - metric: fanRPM1
+        omit_zero: true
+        labels:
+          fan_name: "PSU{psuIndex} Fan1"
+          id: "psu{psuIndex}.1"
+      - metric: fanRPM2
+        omit_zero: true
+        labels:
+          fan_name: "PSU{psuIndex} Fan2"
+          id: "psu{psuIndex}.2"
+      - metric: smHealthMonitorReading
+        when:
+          metric: smHealthMonitorType
+          equals: "0"
+        labels:
+          fan_name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_thermal_fan_lower_threshold_noncritical:
+    sources:
+      - metric: lncThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "2"
+        transforms:
+          - parse_float_label: lncThreshold
+        labels:
+          fan_name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_thermal_fan_lower_threshold_critical:
+    sources:
+      - metric: lcThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "2"
+        transforms:
+          - parse_float_label: lcThreshold
+        labels:
+          fan_name: sensorIDString
+          id: sensorNumber
+      - metric: smHealthMonitorLowLimit
+        when:
+          metric: smHealthMonitorType
+          equals: "0"
+        labels:
+          fan_name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_thermal_fan_health_info:
+    sources:
+      - metric: smHealthMonitorStatus
+        when:
+          metric: smHealthMonitorType
+          equals: "0"
+        enum: supermicro_sm_status
+        labels:
+          fan_name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  # SUPERMICRO-HEALTH-MIB voltages are in mV.
+  snmp_server_power_voltage_output:
+    sources:
+      - metric: sensorReading
+        when:
+          metric: sensorIDStringKind
+          equals: "3"
+        transforms:
+          - parse_float_label: sensorReading
+        labels:
+          name: sensorIDString
+          id: sensorNumber
+      - metric: smHealthMonitorReading
+        when:
+          metric: smHealthMonitorType
+          equals: "1"
+        transforms:
+          - scale: 0.001
+        labels:
+          name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_power_voltage_upper_threshold_noncritical:
+    sources:
+      - metric: uncThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "3"
+        transforms:
+          - parse_float_label: uncThreshold
+        labels:
+          name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_power_voltage_upper_threshold_critical:
+    sources:
+      - metric: ucThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "3"
+        transforms:
+          - parse_float_label: ucThreshold
+        labels:
+          name: sensorIDString
+          id: sensorNumber
+      - metric: smHealthMonitorHighLimit
+        when:
+          metric: smHealthMonitorType
+          equals: "1"
+        transforms:
+          - scale: 0.001
+        labels:
+          name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_power_voltage_upper_threshold_fatal:
+    sources:
+      - metric: unrThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "3"
+        transforms:
+          - parse_float_label: unrThreshold
+        labels:
+          name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_power_voltage_lower_threshold_noncritical:
+    sources:
+      - metric: lncThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "3"
+        transforms:
+          - parse_float_label: lncThreshold
+        labels:
+          name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_power_voltage_lower_threshold_critical:
+    sources:
+      - metric: lcThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "3"
+        transforms:
+          - parse_float_label: lcThreshold
+        labels:
+          name: sensorIDString
+          id: sensorNumber
+      - metric: smHealthMonitorLowLimit
+        when:
+          metric: smHealthMonitorType
+          equals: "1"
+        transforms:
+          - scale: 0.001
+        labels:
+          name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_power_voltage_lower_threshold_fatal:
+    sources:
+      - metric: lnrThreshold
+        when:
+          metric: sensorIDStringKind
+          equals: "3"
+        transforms:
+          - parse_float_label: lnrThreshold
+        labels:
+          name: sensorIDString
+          id: sensorNumber
+
+  snmp_server_power_voltage_health_info:
+    sources:
+      - metric: smHealthMonitorStatus
+        when:
+          metric: smHealthMonitorType
+          equals: "1"
+        enum: supermicro_sm_status
+        labels:
+          name: smHealthMonitorName
+          id: "sm{smHealthMonitorIndex}"
+
+  snmp_server_intrusion_info:
+    sources:
+      - metric: sensorReading
+        when:
+          metric: sensorIDStringKind
+          equals: "5"
+        labels:
+          id: sensorNumber
+          location: sensorIDString
+          status: sensorReading
+        label_enums:
+          status: supermicro_intrusion
+
+  # ATEN-IPMI-MIB psuTable. Names default to PSU<psuIndex>.
+  snmp_server_powersupply_health_info:
+    sources:
+      - metric: psuStatus
+        enum: supermicro_psu_status
+        labels:
+          id: psuIndex
+
+  snmp_server_powersupply_input_volts:
+    sources:
+      - metric: inputVoltage
+        transforms:
+          - parse_float_label: inputVoltage
+        labels:
+          id: psuIndex
+
+  snmp_server_powersupply_input_watts:
+    sources:
+      - metric: inputPower
+        labels:
+          id: psuIndex
+
+  snmp_server_powersupply_output_watts:
+    sources:
+      - metric: outputPower
+        labels:
+          id: psuIndex
+
+  snmp_server_power_sensor_amperes:
+    sources:
+      - metric: inputCurrent
+        transforms:
+          - parse_float_label: inputCurrent
+        labels:
+          name: "PSU{psuIndex} Input Current"
+          id: "psu{psuIndex}.input"
+
+  # ATEN-IPMI-MIB RAID tables (LSI/Avago controllers managed by the BMC).
+  snmp_server_drive_health_info:
+    join_info:
+      indexes: [hddNumber]
+      fields:
+        id: hddNumber
+        health: hddFwState
+      field_enums:
+        health: supermicro_hdd_state
+
+  snmp_server_storage_volume_health_info:
+    join_info:
+      indexes: [volNumber]
+      fields:
+        id: volNumber
+        name: volName
+        health: volState
+      field_enums:
+        health: supermicro_volume_state

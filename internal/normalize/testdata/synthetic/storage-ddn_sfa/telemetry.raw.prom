@@ -1,0 +1,29 @@
+# Synthetic ddn_sfa telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# storage_ddn_sfa_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE fanStatus gauge
+fanStatus{fanEncId="0",fanEncPos="1",fanIndex="1"} 1
+fanStatus{fanEncId="0",fanEncPos="2",fanIndex="2"} 2
+fanStatus{fanEncId="1",fanEncPos="1",fanIndex="3"} 1
+# TYPE physDiskState gauge
+physDiskState{physDiskId="100",physDiskIndex="1"} 1
+physDiskState{physDiskId="101",physDiskIndex="2"} 2
+physDiskState{physDiskId="102",physDiskIndex="3"} 3
+# TYPE powerStatus gauge
+powerStatus{powerEncId="0",powerEncPos="1",powerIndex="1"} 1
+powerStatus{powerEncId="0",powerEncPos="2",powerIndex="2"} 1
+powerStatus{powerEncId="1",powerEncPos="1",powerIndex="3"} 2
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="storage_ddn_sfa_telemetry"} 0.001668167
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="storage_ddn_sfa_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="storage_ddn_sfa_telemetry"} 11
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="storage_ddn_sfa_telemetry"} 33
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="storage_ddn_sfa_telemetry"} 0.00137525
+# TYPE tempStatus gauge
+tempStatus{tempEncId="0",tempEncPos="1",tempIndex="1"} 1
+tempStatus{tempEncId="0",tempEncPos="2",tempIndex="2"} 2
+tempStatus{tempEncId="1",tempEncPos="1",tempIndex="3"} 3

@@ -1,0 +1,4 @@
+inventory snmp_server_bios_info 1
+inventory snmp_server_bmc_info 1
+module inventory server_supermicro_inventory
+module telemetry server_supermicro_telemetry

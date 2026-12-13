@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Eaton / Powerware UPSes that speak XUPS-MIB (ConnectUPS, Network-MS, Network-M2).
+# Eaton ePDUs (534.6.6.7) belong to the pdu class and are not claimed.
+# sysObjectID 705.1 is the MGE-era card id; Network-M2 cards on MGE-heritage
+# UPSes report it and implement XUPS-MIB too. requires_oid is xupsBattery, not the
+# whole xupsMIB: MGE cards that only fill xupsEnvironment (534.1.6) and otherwise
+# speak UPS-MIB / MG-SNMP-UPS-MIB fall through to ups_generic.
+vendor: eaton_ups
+display_name: Eaton UPS (XUPS-MIB)
+auths:
+  - v2c
+  - public_v2
+sysObjectID:
+  - 1.3.6.1.4.1.534.1        # xupsMIB (ConnectUPS, Network-MS, Network-M2)
+  - 1.3.6.1.4.1.534.2.1      # powerwareEthernetSnmpAdapter
+  - 1.3.6.1.4.1.534.2.2      # powerwareNetworkSnmpAdapterEther
+  - 1.3.6.1.4.1.534.2.3      # powerwareNetworkSnmpAdapterToken
+  - 1.3.6.1.4.1.534.2.5      # connectUPSAdapterEthernet
+  - 1.3.6.1.4.1.534.2.7      # connectUPSAdapterTokenRing
+  - 1.3.6.1.4.1.534.2.8      # simpleSnmpAdapter
+  - 1.3.6.1.4.1.534.2.9      # powerwareEliSnmpAdapter
+  - 1.3.6.1.4.1.534.2.10     # powerwareBasicEmbeddedEthernet
+  - 1.3.6.1.4.1.705.1        # MGE UPS cards (Network-M2 on 9PX/5PX)
+requires_oid: 1.3.6.1.4.1.534.1.2
+identity:
+  product_name_oid: 1.3.6.1.4.1.534.1.1.2.0
+  serial_number_oid: 1.3.6.1.4.1.534.1.1.6.0
+modules:
+  telemetry: ups_eaton_telemetry
+  inventory: ups_eaton_inventory

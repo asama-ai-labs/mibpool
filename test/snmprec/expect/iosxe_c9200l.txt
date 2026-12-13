@@ -1,0 +1,10 @@
+inventory snmp_switch_card_info 6
+inventory snmp_switch_chassis_info 3
+inventory snmp_switch_fan_info 6
+inventory snmp_switch_psu_info 3
+inventory snmp_switch_system_info 1
+module inventory switch_cisco_inventory
+module telemetry switch_cisco_telemetry
+telemetry snmp_switch_fan_health_info 6
+telemetry snmp_switch_psu_health_info 3
+telemetry snmp_switch_temp_celsius 15

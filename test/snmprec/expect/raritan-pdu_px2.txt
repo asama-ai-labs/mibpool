@@ -1,0 +1,10 @@
+inventory snmp_pdu_inlet_info 1
+inventory snmp_pdu_outlet_info 12
+module inventory pdu_raritan_px_inventory
+module telemetry pdu_raritan_px_telemetry
+telemetry snmp_pdu_inlet_current_amperes 1
+telemetry snmp_pdu_inlet_frequency_hertz 1
+telemetry snmp_pdu_inlet_power_watts 1
+telemetry snmp_pdu_inlet_voltage_volts 1
+telemetry snmp_pdu_outlet_current_amperes 12
+telemetry snmp_pdu_outlet_power_watts 12

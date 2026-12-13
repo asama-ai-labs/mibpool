@@ -1,0 +1,175 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: server_generic
+module: telemetry
+# ENTITY-SENSOR-MIB readings by entPhySensorType: celsius(8), rpm(10), voltsAC(3),
+# voltsDC(4), watts(6), amperes(5). Each value is scaled by entPhySensorPrecision
+# decimal digits and by the entPhySensorScale SI prefix (entPhySensorScaleFactor,
+# built by the generator). Negative precision or a scale outside micro..mega drops
+# the reading. Names come from entPhysicalName, else entPhysicalDescr.
+# ENTITY-SENSOR-MIB has no thresholds; per-sensor health is entPhySensorOperStatus
+# (whether the sensor reads, not whether the value is in range).
+mappings:
+  snmp_server_thermal_sensor_temperature:
+    sources:
+      - metric: entPhySensorValue
+        when:
+          metric: entPhySensorType
+          equals: "8"
+        transforms:
+          - decimal_digits_metric: entPhySensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+          - multiply_metric: entPhySensorScaleFactor
+            join_on: [entPhysicalIndex]
+        labels:
+          sensor_name: entPhysicalName
+          id: entPhysicalIndex
+        label_fallbacks:
+          sensor_name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  snmp_server_thermal_sensor_health_info:
+    sources:
+      - metric: entPhySensorOperStatus
+        when:
+          metric: entPhySensorType
+          equals: "8"
+        enum: entity_sensor_health
+        labels:
+          sensor_name: entPhysicalName
+          id: entPhysicalIndex
+        label_fallbacks:
+          sensor_name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  snmp_server_thermal_fan_speed_rpm:
+    sources:
+      - metric: entPhySensorValue
+        when:
+          metric: entPhySensorType
+          equals: "10"
+        transforms:
+          - decimal_digits_metric: entPhySensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+          - multiply_metric: entPhySensorScaleFactor
+            join_on: [entPhysicalIndex]
+        labels:
+          fan_name: entPhysicalName
+          id: entPhysicalIndex
+        label_fallbacks:
+          fan_name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  snmp_server_thermal_fan_health_info:
+    sources:
+      - metric: entPhySensorOperStatus
+        when:
+          metric: entPhySensorType
+          equals: "10"
+        enum: entity_sensor_health
+        labels:
+          fan_name: entPhysicalName
+          id: entPhysicalIndex
+        label_fallbacks:
+          fan_name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  snmp_server_power_voltage_output:
+    sources:
+      - metric: entPhySensorValue
+        when:
+          metric: entPhySensorType
+          equals: "3"
+        transforms:
+          - decimal_digits_metric: entPhySensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+          - multiply_metric: entPhySensorScaleFactor
+            join_on: [entPhysicalIndex]
+        labels:
+          name: entPhysicalName
+          id: entPhysicalIndex
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+      - metric: entPhySensorValue
+        when:
+          metric: entPhySensorType
+          equals: "4"
+        transforms:
+          - decimal_digits_metric: entPhySensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+          - multiply_metric: entPhySensorScaleFactor
+            join_on: [entPhysicalIndex]
+        labels:
+          name: entPhysicalName
+          id: entPhysicalIndex
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  snmp_server_power_sensor_watts:
+    sources:
+      - metric: entPhySensorValue
+        when:
+          metric: entPhySensorType
+          equals: "6"
+        transforms:
+          - decimal_digits_metric: entPhySensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+          - multiply_metric: entPhySensorScaleFactor
+            join_on: [entPhysicalIndex]
+        labels:
+          name: entPhysicalName
+          id: entPhysicalIndex
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  snmp_server_power_sensor_amperes:
+    sources:
+      - metric: entPhySensorValue
+        when:
+          metric: entPhySensorType
+          equals: "5"
+        transforms:
+          - decimal_digits_metric: entPhySensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+          - multiply_metric: entPhySensorScaleFactor
+            join_on: [entPhysicalIndex]
+        labels:
+          name: entPhysicalName
+          id: entPhysicalIndex
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  # ENTITY-STATE-MIB entStateOper on powerSupply(6) entities.
+  snmp_server_powersupply_health_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "6"
+      fields:
+        id: entPhysicalIndex
+        name: entPhysicalName
+        health: entStateOper
+        class: entPhysicalClass
+      field_enums:
+        health: entity_oper_health
+      omit_if_zero: [health]
+      drop_labels: [class]

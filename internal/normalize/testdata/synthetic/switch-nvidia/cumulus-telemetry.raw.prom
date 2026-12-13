@@ -1,0 +1,192 @@
+# Synthetic NVIDIA Cumulus Linux telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# switch_nvidia_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE dot3StatsAlignmentErrors gauge
+dot3StatsAlignmentErrors{dot3StatsIndex="1"} 1
+dot3StatsAlignmentErrors{dot3StatsIndex="2"} 1
+dot3StatsAlignmentErrors{dot3StatsIndex="3"} 1
+# TYPE dot3StatsFCSErrors gauge
+dot3StatsFCSErrors{dot3StatsIndex="1"} 10
+dot3StatsFCSErrors{dot3StatsIndex="2"} 20
+dot3StatsFCSErrors{dot3StatsIndex="3"} 30
+# TYPE dot3StatsRateControlAbility gauge
+dot3StatsRateControlAbility{dot3StatsIndex="1"} 0
+dot3StatsRateControlAbility{dot3StatsIndex="2"} 0
+dot3StatsRateControlAbility{dot3StatsIndex="3"} 0
+# TYPE entPhySensorOperStatus gauge
+entPhySensorOperStatus{entPhysicalIndex="100000001",entPhysicalName="Temp1"} 1
+entPhySensorOperStatus{entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 1
+entPhySensorOperStatus{entPhysicalIndex="100011001",entPhysicalName="Fan1"} 1
+entPhySensorOperStatus{entPhysicalIndex="100011002",entPhysicalName="Fan2"} 3
+entPhySensorOperStatus{entPhysicalIndex="110000001",entPhysicalName="PSU1"} 1
+entPhySensorOperStatus{entPhysicalIndex="110000002",entPhysicalName="PSU2"} 3
+# TYPE entPhySensorPrecision gauge
+entPhySensorPrecision{entPhysicalIndex="100000001",entPhysicalName="Temp1"} 1
+entPhySensorPrecision{entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 1
+entPhySensorPrecision{entPhysicalIndex="100011001",entPhysicalName="Fan1"} 0
+entPhySensorPrecision{entPhysicalIndex="100011002",entPhysicalName="Fan2"} 0
+entPhySensorPrecision{entPhysicalIndex="110000001",entPhysicalName="PSU1"} 0
+entPhySensorPrecision{entPhysicalIndex="110000002",entPhysicalName="PSU2"} 0
+# TYPE entPhySensorScale gauge
+entPhySensorScale{entPhysicalIndex="100000001",entPhysicalName="Temp1"} 9
+entPhySensorScale{entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 9
+entPhySensorScale{entPhysicalIndex="100011001",entPhysicalName="Fan1"} 9
+entPhySensorScale{entPhysicalIndex="100011002",entPhysicalName="Fan2"} 9
+entPhySensorScale{entPhysicalIndex="110000001",entPhysicalName="PSU1"} 9
+entPhySensorScale{entPhysicalIndex="110000002",entPhysicalName="PSU2"} 9
+# TYPE entPhySensorType gauge
+entPhySensorType{entPhysicalIndex="100000001",entPhysicalName="Temp1"} 8
+entPhySensorType{entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 8
+entPhySensorType{entPhysicalIndex="100011001",entPhysicalName="Fan1"} 10
+entPhySensorType{entPhysicalIndex="100011002",entPhysicalName="Fan2"} 10
+entPhySensorType{entPhysicalIndex="110000001",entPhysicalName="PSU1"} 6
+entPhySensorType{entPhysicalIndex="110000002",entPhysicalName="PSU2"} 6
+# TYPE entPhySensorValue gauge
+entPhySensorValue{entPhysicalIndex="100000001",entPhysicalName="Temp1"} 415
+entPhySensorValue{entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 250
+entPhySensorValue{entPhysicalIndex="100011001",entPhysicalName="Fan1"} 6000
+entPhySensorValue{entPhysicalIndex="100011002",entPhysicalName="Fan2"} 0
+entPhySensorValue{entPhysicalIndex="110000001",entPhysicalName="PSU1"} 0
+entPhySensorValue{entPhysicalIndex="110000002",entPhysicalName="PSU2"} 0
+# TYPE entPhysicalClass gauge
+entPhysicalClass{entPhysicalIndex="1",entPhysicalName="leaf2-cumulus"} 3
+entPhysicalClass{entPhysicalIndex="100000001",entPhysicalName="Temp1"} 8
+entPhysicalClass{entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 8
+entPhysicalClass{entPhysicalIndex="100011001",entPhysicalName="Fan1"} 7
+entPhysicalClass{entPhysicalIndex="100011002",entPhysicalName="Fan2"} 7
+entPhysicalClass{entPhysicalIndex="110000001",entPhysicalName="PSU1"} 6
+entPhysicalClass{entPhysicalIndex="110000002",entPhysicalName="PSU2"} 6
+entPhysicalClass{entPhysicalIndex="111000001",entPhysicalName="swp1"} 10
+entPhysicalClass{entPhysicalIndex="111000002",entPhysicalName="swp2"} 10
+# TYPE entPhysicalContainedIn gauge
+entPhysicalContainedIn{entPhysicalIndex="1",entPhysicalName="leaf2-cumulus"} 0
+entPhysicalContainedIn{entPhysicalIndex="100000001",entPhysicalName="Temp1"} 1
+entPhysicalContainedIn{entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 1
+entPhysicalContainedIn{entPhysicalIndex="100011001",entPhysicalName="Fan1"} 1
+entPhysicalContainedIn{entPhysicalIndex="100011002",entPhysicalName="Fan2"} 1
+entPhysicalContainedIn{entPhysicalIndex="110000001",entPhysicalName="PSU1"} 1
+entPhysicalContainedIn{entPhysicalIndex="110000002",entPhysicalName="PSU2"} 1
+entPhysicalContainedIn{entPhysicalIndex="111000001",entPhysicalName="swp1"} 1
+entPhysicalContainedIn{entPhysicalIndex="111000002",entPhysicalName="swp2"} 1
+# TYPE entPhysicalDescr gauge
+entPhysicalDescr{entPhysicalDescr="Board Sensor near CPU",entPhysicalIndex="100000001",entPhysicalName="Temp1"} 1
+entPhysicalDescr{entPhysicalDescr="Cumulus Networks x86_64-mlnx_msn2010-r0 MSN2010-CB2F Chassis",entPhysicalIndex="1",entPhysicalName="leaf2-cumulus"} 1
+entPhysicalDescr{entPhysicalDescr="Fan Tray 1, Fan 1",entPhysicalIndex="100011001",entPhysicalName="Fan1"} 1
+entPhysicalDescr{entPhysicalDescr="Fan Tray 1, Fan 2",entPhysicalIndex="100011002",entPhysicalName="Fan2"} 1
+entPhysicalDescr{entPhysicalDescr="PSU1",entPhysicalIndex="110000001",entPhysicalName="PSU1"} 1
+entPhysicalDescr{entPhysicalDescr="PSU1 Temp Sensor",entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 1
+entPhysicalDescr{entPhysicalDescr="PSU2",entPhysicalIndex="110000002",entPhysicalName="PSU2"} 1
+entPhysicalDescr{entPhysicalDescr="swp1",entPhysicalIndex="111000001",entPhysicalName="swp1"} 1
+entPhysicalDescr{entPhysicalDescr="swp2",entPhysicalIndex="111000002",entPhysicalName="swp2"} 1
+# TYPE entPhysicalName gauge
+entPhysicalName{entPhysicalIndex="1",entPhysicalName="leaf2-cumulus"} 1
+entPhysicalName{entPhysicalIndex="100000001",entPhysicalName="Temp1"} 1
+entPhysicalName{entPhysicalIndex="100000002",entPhysicalName="PSU1Temp1"} 1
+entPhysicalName{entPhysicalIndex="100011001",entPhysicalName="Fan1"} 1
+entPhysicalName{entPhysicalIndex="100011002",entPhysicalName="Fan2"} 1
+entPhysicalName{entPhysicalIndex="110000001",entPhysicalName="PSU1"} 1
+entPhysicalName{entPhysicalIndex="110000002",entPhysicalName="PSU2"} 1
+entPhysicalName{entPhysicalIndex="111000001",entPhysicalName="swp1"} 1
+entPhysicalName{entPhysicalIndex="111000002",entPhysicalName="swp2"} 1
+# TYPE hrProcessorLoad gauge
+hrProcessorLoad{hrDeviceIndex="196608"} 9
+# TYPE hrStorageAllocationUnits gauge
+hrStorageAllocationUnits{hrStorageIndex="1"} 1024
+# TYPE hrStorageUsed gauge
+hrStorageUsed{hrStorageIndex="1"} 4e+06
+# TYPE ifAdminStatus_info gauge
+ifAdminStatus_info{ifAdminStatus="down",ifIndex="3",ifName="swp3"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="1",ifName="swp1"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="100",ifName="bond1"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="2",ifName="swp2"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="200",ifName="vlan10"} 1
+# TYPE ifAlias gauge
+ifAlias{ifAlias="",ifIndex="2",ifName="swp2"} 1
+ifAlias{ifAlias="servers",ifIndex="200",ifName="vlan10"} 1
+ifAlias{ifAlias="spare",ifIndex="3",ifName="swp3"} 1
+ifAlias{ifAlias="to-spine",ifIndex="100",ifName="bond1"} 1
+ifAlias{ifAlias="uplink-spine1",ifIndex="1",ifName="swp1"} 1
+# TYPE ifCounterDiscontinuityTime gauge
+ifCounterDiscontinuityTime{ifIndex="1",ifName="swp1"} 0
+ifCounterDiscontinuityTime{ifIndex="100",ifName="bond1"} 0
+ifCounterDiscontinuityTime{ifIndex="2",ifName="swp2"} 0
+ifCounterDiscontinuityTime{ifIndex="200",ifName="vlan10"} 0
+ifCounterDiscontinuityTime{ifIndex="3",ifName="swp3"} 0
+# TYPE ifHCInOctets gauge
+ifHCInOctets{ifIndex="1",ifName="swp1"} 1e+06
+ifHCInOctets{ifIndex="100",ifName="bond1"} 1e+08
+ifHCInOctets{ifIndex="2",ifName="swp2"} 2e+06
+ifHCInOctets{ifIndex="200",ifName="vlan10"} 2e+08
+ifHCInOctets{ifIndex="3",ifName="swp3"} 3e+06
+# TYPE ifHCInUcastPkts gauge
+ifHCInUcastPkts{ifIndex="1",ifName="swp1"} 5000
+ifHCInUcastPkts{ifIndex="100",ifName="bond1"} 500000
+ifHCInUcastPkts{ifIndex="2",ifName="swp2"} 10000
+ifHCInUcastPkts{ifIndex="200",ifName="vlan10"} 1e+06
+ifHCInUcastPkts{ifIndex="3",ifName="swp3"} 15000
+# TYPE ifHCOutOctets gauge
+ifHCOutOctets{ifIndex="1",ifName="swp1"} 2e+06
+ifHCOutOctets{ifIndex="100",ifName="bond1"} 2e+08
+ifHCOutOctets{ifIndex="2",ifName="swp2"} 4e+06
+ifHCOutOctets{ifIndex="200",ifName="vlan10"} 4e+08
+ifHCOutOctets{ifIndex="3",ifName="swp3"} 6e+06
+# TYPE ifHCOutUcastPkts gauge
+ifHCOutUcastPkts{ifIndex="1",ifName="swp1"} 7000
+ifHCOutUcastPkts{ifIndex="100",ifName="bond1"} 700000
+ifHCOutUcastPkts{ifIndex="2",ifName="swp2"} 14000
+ifHCOutUcastPkts{ifIndex="200",ifName="vlan10"} 1.4e+06
+ifHCOutUcastPkts{ifIndex="3",ifName="swp3"} 21000
+# TYPE ifInDiscards gauge
+ifInDiscards{ifIndex="1",ifName="swp1"} 3
+ifInDiscards{ifIndex="100",ifName="bond1"} 300
+ifInDiscards{ifIndex="2",ifName="swp2"} 6
+ifInDiscards{ifIndex="200",ifName="vlan10"} 600
+ifInDiscards{ifIndex="3",ifName="swp3"} 9
+# TYPE ifInErrors gauge
+ifInErrors{ifIndex="1",ifName="swp1"} 2
+ifInErrors{ifIndex="100",ifName="bond1"} 200
+ifInErrors{ifIndex="2",ifName="swp2"} 4
+ifInErrors{ifIndex="200",ifName="vlan10"} 400
+ifInErrors{ifIndex="3",ifName="swp3"} 6
+# TYPE ifIndex gauge
+ifIndex{ifIndex="1",ifName="swp1"} 1
+ifIndex{ifIndex="100",ifName="bond1"} 100
+ifIndex{ifIndex="2",ifName="swp2"} 2
+ifIndex{ifIndex="200",ifName="vlan10"} 200
+ifIndex{ifIndex="3",ifName="swp3"} 3
+# TYPE ifName gauge
+ifName{ifIndex="1",ifName="swp1"} 1
+ifName{ifIndex="100",ifName="bond1"} 1
+ifName{ifIndex="2",ifName="swp2"} 1
+ifName{ifIndex="200",ifName="vlan10"} 1
+ifName{ifIndex="3",ifName="swp3"} 1
+# TYPE ifOperStatus_info gauge
+ifOperStatus_info{ifIndex="1",ifName="swp1",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="100",ifName="bond1",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="2",ifName="swp2",ifOperStatus="down"} 1
+ifOperStatus_info{ifIndex="200",ifName="vlan10",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="3",ifName="swp3",ifOperStatus="down"} 1
+# TYPE ifOutDiscards gauge
+ifOutDiscards{ifIndex="1",ifName="swp1"} 1
+ifOutDiscards{ifIndex="100",ifName="bond1"} 100
+ifOutDiscards{ifIndex="2",ifName="swp2"} 2
+ifOutDiscards{ifIndex="200",ifName="vlan10"} 200
+ifOutDiscards{ifIndex="3",ifName="swp3"} 3
+# TYPE ifOutErrors gauge
+ifOutErrors{ifIndex="1",ifName="swp1"} 0
+ifOutErrors{ifIndex="100",ifName="bond1"} 0
+ifOutErrors{ifIndex="2",ifName="swp2"} 0
+ifOutErrors{ifIndex="200",ifName="vlan10"} 0
+ifOutErrors{ifIndex="3",ifName="swp3"} 0
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="switch_nvidia_telemetry",vendor="nvidia"} 0.004345375
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="switch_nvidia_telemetry"} 0.003251542
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="switch_nvidia_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="switch_nvidia_telemetry"} 31
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="switch_nvidia_telemetry"} 148
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="switch_nvidia_telemetry"} 0.002811125

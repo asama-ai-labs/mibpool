@@ -1,0 +1,183 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: dell_os10
+module: inventory
+# Port-channel, VLAN, LLDP, LAG, FDB and HOST-RESOURCES mappings come from the shared
+# file. The mappings below replace the shared ENTITY-based ones with OS10 tables.
+include:
+  - common/standard_inventory.yaml
+mappings:
+  snmp_switch_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Dell
+      fields:
+        hostname: sysName
+        # Parsed in postProcess into firmware_version (OS Version) + model (System Type).
+        sys_descr: sysDescr
+        serial_number: os10ChassisServiceTag
+        location: sysLocation
+        contact: sysContact
+      enrich_singleton:
+        - indexes: [os10ChassisIndex]
+          fields:
+            hw_rev: os10ChassisHwRev
+            part_number: os10ChassisPartNum
+  snmp_switch_chassis_info:
+    join_info:
+      # ENTITY class 3 (chassis) has model/serial/revs; OS10 fills mac/service_tag/part/ppid.
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "3"
+      fields:
+        name: entPhysicalName
+        descr: entPhysicalDescr
+        model: entPhysicalModelName
+        manufacturer: entPhysicalMfgName
+        serial_number: entPhysicalSerialNum
+        hw_rev: entPhysicalHardwareRev
+        firmware_version: entPhysicalSoftwareRev
+        class: entPhysicalClass
+      enrich_singleton:
+        - indexes: [os10ChassisIndex]
+          fields:
+            id: os10ChassisIndex
+            mac_address: os10ChassisMacAddr
+            service_tag: os10ChassisServiceTag
+            part_number: os10ChassisPartNum
+            ppid: os10ChassisPPID
+  snmp_switch_ethernet_info:
+    join_info:
+      indexes: [ifIndex]
+      fields:
+        if_index: ifIndex
+        name: ifName
+        descr: ifDescr
+        alias: ifAlias
+        type: ifType
+        mac_address: ifPhysAddress
+        speed_mbps: ifHighSpeed
+      field_enums:
+        type: if_type
+      keep_if_label_equals:
+        type: ethernetCsmacd
+      # ENTITY port (phy-eth*) → capacity + ContainedIn → module → os10CardIndex.
+      enrich_by_label:
+        - on: name
+          match_metric: entPhysicalName
+          match_label: entPhysicalName
+          local_replace:
+            old: ethernet
+            new: phy-eth
+          indexes: [entPhysicalIndex]
+          fields:
+            entity_descr: entPhysicalDescr
+            contained_in: entPhysicalContainedIn
+        - on: contained_in
+          match_metric: entPhysicalName
+          match_label: entPhysicalIndex
+          indexes: [entPhysicalIndex]
+          fields:
+            module_descr: entPhysicalDescr
+        - on: module_descr
+          match_metric: os10CardDescription
+          match_label: os10CardDescription
+          indexes: [os10CardIndex, os10ChassisIndex]
+          fields:
+            card_id: os10CardIndex
+  # ENTITY port rows with a pluggable vendor (e.g. Mellanox / FINISAR on QSFP ports).
+  snmp_switch_transceiver_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "10"
+      omit_if_zero: [manufacturer]
+      fields:
+        name: entPhysicalName
+        entity_descr: entPhysicalDescr
+        manufacturer: entPhysicalMfgName
+        model: entPhysicalModelName
+        serial_number: entPhysicalSerialNum
+        hw_rev: entPhysicalHardwareRev
+        class: entPhysicalClass
+      enrich_by_label:
+        - on: name
+          match_metric: ifName
+          match_label: ifName
+          local_replace:
+            old: phy-eth
+            new: ethernet
+          indexes: [ifIndex]
+          fields:
+            if_index: ifIndex
+            if_name: ifName
+  snmp_switch_psu_info:
+    join_info:
+      indexes: [os10PowerSupplyIndex]
+      fields:
+        id: os10PowerSupplyIndex
+        type: os10PowerSupplyType
+        service_tag: os10PowerSupplyServiceTag
+        ppid: os10PowerSupplyPPID
+        serial_number: os10PowerSupplyPPID
+      field_enums:
+        type: psu_type
+      # ENTITY FRU name/descr keyed by PPID == entPhysicalSerialNum.
+      enrich_by_label:
+        - on: ppid
+          match_metric: entPhysicalSerialNum
+          match_label: entPhysicalSerialNum
+          indexes: [entPhysicalIndex]
+          fields:
+            name: entPhysicalName
+            descr: entPhysicalDescr
+            hw_rev: entPhysicalHardwareRev
+  snmp_switch_fan_info:
+    join_info:
+      indexes: [os10FanIndex]
+      fields:
+        id: os10FanIndex
+        tray_id: os10FanEntitySlot
+  snmp_switch_fan_tray_info:
+    join_info:
+      indexes: [os10FanTrayIndex]
+      fields:
+        id: os10FanTrayIndex
+        ppid: os10FanTrayPPID
+        serial_number: os10FanTrayPPID
+        service_tag: os10FanTrayServiceTag
+      enrich_by_label:
+        - on: ppid
+          match_metric: entPhysicalSerialNum
+          match_label: entPhysicalSerialNum
+          indexes: [entPhysicalIndex]
+          fields:
+            name: entPhysicalName
+            descr: entPhysicalDescr
+            hw_rev: entPhysicalHardwareRev
+  snmp_switch_card_info:
+    join_info:
+      indexes: [os10CardIndex, os10ChassisIndex]
+      fields:
+        id: os10CardIndex
+        chassis_id: os10ChassisIndex
+        description: os10CardDescription
+        part_number: os10CardPartNum
+        service_tag: os10CardServiceTag
+        ppid: os10CardPPID
+        hw_rev: os10CardHwRev
+        type: os10CardType
+      field_enums:
+        type: card_type
+      # Same PPID as chassis ENTITY row; match module descr instead.
+      enrich_by_label:
+        - on: description
+          match_metric: entPhysicalDescr
+          match_label: entPhysicalDescr
+          indexes: [entPhysicalIndex]
+          fields:
+            name: entPhysicalName
+            manufacturer: entPhysicalMfgName
+            model: entPhysicalModelName

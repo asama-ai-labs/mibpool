@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: ups_generic
+module: telemetry
+mappings:
+  snmp_ups_battery_status_info:
+    sources:
+      - metric: upsBatteryStatus
+        enum: ups_battery_status
+  snmp_ups_battery_charge_percent:
+    sources:
+      - metric: upsEstimatedChargeRemaining
+  # UNITS "minutes".
+  snmp_ups_battery_runtime_seconds:
+    sources:
+      - metric: upsEstimatedMinutesRemaining
+        transforms: [{scale: 60}]
+  # UNITS "0.1 Volt DC".
+  snmp_ups_battery_voltage_volts:
+    sources:
+      - metric: upsBatteryVoltage
+        transforms: [{scale: 0.1}]
+  # UNITS "0.1 Amp DC".
+  snmp_ups_battery_current_amperes:
+    sources:
+      - metric: upsBatteryCurrent
+        transforms: [{scale: 0.1}]
+  snmp_ups_battery_temperature_celsius:
+    sources:
+      - metric: upsBatteryTemperature
+  snmp_ups_on_battery_seconds:
+    sources:
+      - metric: upsSecondsOnBattery
+
+  # UNITS "RMS Volts", "0.1 RMS Amp", "Watts", "0.1 Hertz".
+  snmp_ups_input_voltage_volts:
+    sources:
+      - metric: upsInputVoltage
+        labels: {id: upsInputLineIndex}
+  snmp_ups_input_current_amperes:
+    sources:
+      - metric: upsInputCurrent
+        labels: {id: upsInputLineIndex}
+        transforms: [{scale: 0.1}]
+  snmp_ups_input_power_watts:
+    sources:
+      - metric: upsInputTruePower
+        labels: {id: upsInputLineIndex}
+  snmp_ups_input_frequency_hertz:
+    sources:
+      - metric: upsInputFrequency
+        when: {label: upsInputLineIndex, equals: "1"}
+        transforms: [{scale: 0.1}]
+
+  snmp_ups_output_status_info:
+    sources:
+      - metric: upsOutputSource
+        enum: ups_output_source
+  snmp_ups_output_voltage_volts:
+    sources:
+      - metric: upsOutputVoltage
+        labels: {id: upsOutputLineIndex}
+  snmp_ups_output_current_amperes:
+    sources:
+      - metric: upsOutputCurrent
+        labels: {id: upsOutputLineIndex}
+        transforms: [{scale: 0.1}]
+  snmp_ups_output_power_watts:
+    sources:
+      - metric: upsOutputPower
+        labels: {id: upsOutputLineIndex}
+  snmp_ups_output_load_percent:
+    sources:
+      - metric: upsOutputPercentLoad
+        labels: {id: upsOutputLineIndex}
+  snmp_ups_output_frequency_hertz:
+    sources:
+      - metric: upsOutputFrequency
+        transforms: [{scale: 0.1}]
+
+  snmp_ups_bypass_voltage_volts:
+    sources:
+      - metric: upsBypassVoltage
+        labels: {id: upsBypassLineIndex}
+  snmp_ups_bypass_frequency_hertz:
+    sources:
+      - metric: upsBypassFrequency
+        transforms: [{scale: 0.1}]
+
+  snmp_ups_alarms_active:
+    sources:
+      - metric: upsAlarmsPresent
+  snmp_ups_self_test_status_info:
+    sources:
+      - metric: upsTestResultsSummary
+        enum: ups_test_result

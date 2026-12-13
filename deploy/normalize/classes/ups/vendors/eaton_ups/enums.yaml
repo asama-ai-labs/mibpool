@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # xupsBatteryAbmStatus. Charging, floating, resting and discharging are a
+  # healthy battery doing its job; checkBattery is the card's fault flag.
+  ups_battery_status_eaton:
+    "1": Normal
+    "2": Normal
+    "3": Normal
+    "4": Normal
+    "5": Unknown
+    "6": NotPresent
+    "7": Normal
+    "8": Fault
+  # xupsOutputSource. 1-7 match UPS-MIB; 8-12 are Eaton additions.
+  ups_output_source_eaton:
+    "1": other
+    "2": "off"
+    "3": normal
+    "4": bypass
+    "5": battery
+    "6": boost
+    "7": trim
+    "8": normal
+    "9": normal
+    "10": eco
+    "11": bypass
+    "12": eco
+  # xupsTestBatteryStatus.
+  ups_test_result_eaton:
+    "1": unknown
+    "2": passed
+    "3": failed
+    "4": in_progress
+    "5": not_run
+    "6": aborted
+    "7": not_run

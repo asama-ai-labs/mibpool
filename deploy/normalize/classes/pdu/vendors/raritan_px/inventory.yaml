@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: raritan_px
+module: inventory
+mappings:
+  snmp_pdu_system_info:
+    join_info:
+      indexes: [pduId, boardType, boardIndex]
+      fields:
+        pdu_id: pduId
+        firmware_version: boardFirmwareVersion
+        board_type: boardType
+        board_index: boardIndex
+      keep_if_label_equals:
+        board_type: "1"
+        board_index: "1"
+      enrich_singleton:
+        - indexes: [pduId]
+          fields:
+            manufacturer: pduManufacturer
+            model: pduModel
+            serial_number: pduSerialNumber
+            rated_voltage: pduRatedVoltage
+            rated_amps: pduRatedCurrent
+            rated_power: pduRatedVA
+            hostname: pduName
+
+  snmp_pdu_inlet_info:
+    join_info:
+      indexes: [pduId, inletId]
+      fields:
+        pdu_id: pduId
+        id: inletId
+        name: inletLabel
+        input_type: inletPoleCount
+      field_enums:
+        input_type: input_type_raritan
+
+  snmp_pdu_phase_info:
+    join_info:
+      indexes: [pduId, inletId, inletPoleIndex]
+      fields:
+        pdu_id: pduId
+        inlet_id: inletId
+        id: inletPoleIndex
+        name: inletPoleLine
+      field_enums:
+        name: line_raritan
+      keep_if_label_in:
+        name: [L1, L2, L3]
+
+  snmp_pdu_breaker_info:
+    join_info:
+      indexes: [pduId, overCurrentProtectorIndex]
+      fields:
+        pdu_id: pduId
+        id: overCurrentProtectorIndex
+        name: overCurrentProtectorLabel
+        rated_amps: overCurrentProtectorRatedCurrent
+        phase_id: overCurrentProtectorPoleLine
+        pole_type: overCurrentProtectorType
+      # "16A" becomes 16, the same plain number as outletRatedCurrent.
+      # overCurrentProtectorPoleLine 4 is neutral, not a breaker phase.
+      scales:
+        rated_amps: 1
+      ignore_values:
+        phase_id: ["4"]
+      field_enums:
+        pole_type: pole_type_raritan
+
+  snmp_pdu_outlet_info:
+    join_info:
+      indexes: [pduId, outletId]
+      fields:
+        pdu_id: pduId
+        id: outletId
+        name: outletLabel
+        rated_amps: outletRatedCurrent
+        receptacle: outletReceptacleDescriptor
+        phase_id: outletPoleLine
+        breaker_id: outletPowerSource
+        switchable: outletSwitchable
+      # "16A" / "10A" become 16 / 10, the same plain number Panduit already emits.
+      # outletPoleLine 4 is neutral, the second pole on every outlet of this PX3.
+      scales:
+        rated_amps: 1
+      ignore_values:
+        phase_id: ["4"]
+      field_enums:
+        receptacle: receptacle_raritan
+        switchable: switchable

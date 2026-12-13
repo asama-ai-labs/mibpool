@@ -1,0 +1,357 @@
+# WARNING: This file was auto-generated using snmp_exporter generator, manual changes will be lost.
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  pdu_geist_v5_inventory:
+    walk:
+    - 1.3.6.1.2.1.1
+    - 1.3.6.1.4.1.21239.5.2.3.1.1.3
+    - 1.3.6.1.4.1.21239.5.2.3.1.1.6
+    - 1.3.6.1.4.1.21239.5.2.3.1.1.7
+    - 1.3.6.1.4.1.21239.5.2.3.2.1.2
+    - 1.3.6.1.4.1.21239.5.2.3.3.1.2
+    - 1.3.6.1.4.1.21239.5.2.3.6.1.2
+    get:
+    - 1.3.6.1.4.1.21239.5.2.1.10.0
+    - 1.3.6.1.4.1.21239.5.2.1.15.0
+    - 1.3.6.1.4.1.21239.5.2.1.2.0
+    - 1.3.6.1.4.1.21239.5.2.1.8.0
+    - 1.3.6.1.4.1.21239.5.2.1.9.0
+    metrics:
+    - name: sysDescr
+      oid: 1.3.6.1.2.1.1.1
+      type: DisplayString
+      help: A textual description of the entity
+    - name: sysObjectID
+      oid: 1.3.6.1.2.1.1.2
+      type: OctetString
+      help: The vendor's authoritative identification of the network management subsystem
+        contained in the entity
+    - name: sysUpTime
+      oid: 1.3.6.1.2.1.1.3
+      type: gauge
+      help: The time (in hundredths of a second) since the network management portion
+        of the system was last re-initialized.
+    - name: sysContact
+      oid: 1.3.6.1.2.1.1.4
+      type: DisplayString
+      help: The textual identification of the contact person for this managed node,
+        together with information on how to contact this person
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., 'telephone closet, 3rd floor')
+    - name: sysServices
+      oid: 1.3.6.1.2.1.1.7
+      type: gauge
+      help: A value which indicates the set of services that this entity may potentially
+        offer
+    - name: sysORLastChange
+      oid: 1.3.6.1.2.1.1.8
+      type: gauge
+      help: The value of sysUpTime at the time of the most recent change in state
+        or value of any instance of sysORID.
+    - name: sysORIndex
+      oid: 1.3.6.1.2.1.1.9.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORID
+      oid: 1.3.6.1.2.1.1.9.1.2
+      type: OctetString
+      help: An authoritative identification of a capabilities statement with respect
+        to various MIB modules supported by the local SNMP application acting as a
+        command responder.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORDescr
+      oid: 1.3.6.1.2.1.1.9.1.3
+      type: DisplayString
+      help: A textual description of the capabilities identified by the corresponding
+        instance of sysORID.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORUpTime
+      oid: 1.3.6.1.2.1.1.9.1.4
+      type: gauge
+      help: The value of sysUpTime at the time this conceptual row was last instantiated.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: productSerialNumber
+      oid: 1.3.6.1.4.1.21239.5.2.1.10
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+    - name: productManufacturer
+      oid: 1.3.6.1.4.1.21239.5.2.1.15
+      type: DisplayString
+      help: Product manufacturer
+    - name: productVersion
+      oid: 1.3.6.1.4.1.21239.5.2.1.2
+      type: DisplayString
+      help: Product version
+    - name: productModelNumber
+      oid: 1.3.6.1.4.1.21239.5.2.1.8
+      type: DisplayString
+      help: Product model number (factory-assigned)
+    - name: productPartNumber
+      oid: 1.3.6.1.4.1.21239.5.2.1.9
+      type: DisplayString
+      help: Manufacturer or FRU part number.
+    - name: pduMainName
+      oid: 1.3.6.1.4.1.21239.5.2.3.1.1.3
+      type: DisplayString
+      help: PDU name (factory-assigned)
+      indexes:
+      - labelname: pduMainIndex
+        type: gauge
+    - name: pduMeterType
+      oid: 1.3.6.1.4.1.21239.5.2.3.1.1.6
+      type: gauge
+      help: 'Current meter type: 0 = Wye 1 = Delta'
+      indexes:
+      - labelname: pduMainIndex
+        type: gauge
+      enum_values:
+        0: wye
+        1: delta
+    - name: pduTotalName
+      oid: 1.3.6.1.4.1.21239.5.2.3.1.1.7
+      type: DisplayString
+      help: Total name (factory-assigned)
+      indexes:
+      - labelname: pduMainIndex
+        type: gauge
+    - name: pduPhaseName
+      oid: 1.3.6.1.4.1.21239.5.2.3.2.1.2
+      type: DisplayString
+      help: PDU phase name (factory-assigned)
+      indexes:
+      - labelname: pduPhaseIndex
+        type: gauge
+    - name: pduBreakerName
+      oid: 1.3.6.1.4.1.21239.5.2.3.3.1.2
+      type: DisplayString
+      help: PDU breaker name (factory-assigned)
+      indexes:
+      - labelname: pduBreakerIndex
+        type: gauge
+    - name: pduOutletMeterName
+      oid: 1.3.6.1.4.1.21239.5.2.3.6.1.2
+      type: DisplayString
+      help: PDU outlet name (factory-assigned)
+      indexes:
+      - labelname: pduOutletMeterIndex
+        type: gauge
+  pdu_geist_v5_telemetry:
+    walk:
+    - 1.3.6.1.4.1.21239.5.2.3.1.1.10
+    - 1.3.6.1.4.1.21239.5.2.3.1.1.11
+    - 1.3.6.1.4.1.21239.5.2.3.1.1.12
+    - 1.3.6.1.4.1.21239.5.2.3.1.1.9
+    - 1.3.6.1.4.1.21239.5.2.3.2.1.12
+    - 1.3.6.1.4.1.21239.5.2.3.2.1.13
+    - 1.3.6.1.4.1.21239.5.2.3.2.1.14
+    - 1.3.6.1.4.1.21239.5.2.3.2.1.15
+    - 1.3.6.1.4.1.21239.5.2.3.2.1.4
+    - 1.3.6.1.4.1.21239.5.2.3.2.1.8
+    - 1.3.6.1.4.1.21239.5.2.3.3.1.12
+    - 1.3.6.1.4.1.21239.5.2.3.3.1.13
+    - 1.3.6.1.4.1.21239.5.2.3.3.1.14
+    - 1.3.6.1.4.1.21239.5.2.3.3.1.15
+    - 1.3.6.1.4.1.21239.5.2.3.3.1.4
+    - 1.3.6.1.4.1.21239.5.2.3.3.1.8
+    - 1.3.6.1.4.1.21239.5.2.3.5.1.4
+    - 1.3.6.1.4.1.21239.5.2.3.6.1.12
+    - 1.3.6.1.4.1.21239.5.2.3.6.1.13
+    - 1.3.6.1.4.1.21239.5.2.3.6.1.14
+    - 1.3.6.1.4.1.21239.5.2.3.6.1.15
+    - 1.3.6.1.4.1.21239.5.2.3.6.1.4
+    - 1.3.6.1.4.1.21239.5.2.3.6.1.8
+    metrics:
+    - name: pduTotalApparentPower
+      oid: 1.3.6.1.4.1.21239.5.2.3.1.1.10
+      type: gauge
+      help: PDU total apparent power
+      indexes:
+      - labelname: pduMainIndex
+        type: gauge
+    - name: pduTotalPowerFactor
+      oid: 1.3.6.1.4.1.21239.5.2.3.1.1.11
+      type: gauge
+      help: PDU total power factor
+      indexes:
+      - labelname: pduMainIndex
+        type: gauge
+    - name: pduTotalEnergy
+      oid: 1.3.6.1.4.1.21239.5.2.3.1.1.12
+      type: gauge
+      help: PDU total accumulated energy in watt-hours
+      indexes:
+      - labelname: pduMainIndex
+        type: gauge
+    - name: pduTotalRealPower
+      oid: 1.3.6.1.4.1.21239.5.2.3.1.1.9
+      type: gauge
+      help: PDU total real power
+      indexes:
+      - labelname: pduMainIndex
+        type: gauge
+    - name: pduPhaseRealPower
+      oid: 1.3.6.1.4.1.21239.5.2.3.2.1.12
+      type: gauge
+      help: Real power for phase in watts
+      indexes:
+      - labelname: pduPhaseIndex
+        type: gauge
+    - name: pduPhaseApparentPower
+      oid: 1.3.6.1.4.1.21239.5.2.3.2.1.13
+      type: gauge
+      help: Apparent power for phase in volt-amps
+      indexes:
+      - labelname: pduPhaseIndex
+        type: gauge
+    - name: pduPhasePowerFactor
+      oid: 1.3.6.1.4.1.21239.5.2.3.2.1.14
+      type: gauge
+      help: Power factor for phase
+      indexes:
+      - labelname: pduPhaseIndex
+        type: gauge
+    - name: pduPhaseEnergy
+      oid: 1.3.6.1.4.1.21239.5.2.3.2.1.15
+      type: gauge
+      help: Accumulated energy for phase in watt-hours
+      indexes:
+      - labelname: pduPhaseIndex
+        type: gauge
+    - name: pduPhaseVoltage
+      oid: 1.3.6.1.4.1.21239.5.2.3.2.1.4
+      type: gauge
+      help: PDU phase voltage in tenths of a volt
+      indexes:
+      - labelname: pduPhaseIndex
+        type: gauge
+    - name: pduPhaseCurrent
+      oid: 1.3.6.1.4.1.21239.5.2.3.2.1.8
+      type: gauge
+      help: PDU phase current reading in hundredths of an amp
+      indexes:
+      - labelname: pduPhaseIndex
+        type: gauge
+    - name: pduBreakerRealPower
+      oid: 1.3.6.1.4.1.21239.5.2.3.3.1.12
+      type: gauge
+      help: Real power for breaker in watts
+      indexes:
+      - labelname: pduBreakerIndex
+        type: gauge
+    - name: pduBreakerApparentPower
+      oid: 1.3.6.1.4.1.21239.5.2.3.3.1.13
+      type: gauge
+      help: Apparent power for breaker in volt-amps
+      indexes:
+      - labelname: pduBreakerIndex
+        type: gauge
+    - name: pduBreakerPowerFactor
+      oid: 1.3.6.1.4.1.21239.5.2.3.3.1.14
+      type: gauge
+      help: Power factor for breaker
+      indexes:
+      - labelname: pduBreakerIndex
+        type: gauge
+    - name: pduBreakerEnergy
+      oid: 1.3.6.1.4.1.21239.5.2.3.3.1.15
+      type: gauge
+      help: Accumulated energy for breaker in watt-hours
+      indexes:
+      - labelname: pduBreakerIndex
+        type: gauge
+    - name: pduBreakerCurrent
+      oid: 1.3.6.1.4.1.21239.5.2.3.3.1.4
+      type: gauge
+      help: PDU breaker current reading in hundredths of an amp
+      indexes:
+      - labelname: pduBreakerIndex
+        type: gauge
+    - name: pduBreakerVoltage
+      oid: 1.3.6.1.4.1.21239.5.2.3.3.1.8
+      type: gauge
+      help: PDU breaker voltage in tenths of a volt
+      indexes:
+      - labelname: pduBreakerIndex
+        type: gauge
+    - name: pduOutletSwitchState
+      oid: 1.3.6.1.4.1.21239.5.2.3.5.1.4
+      type: gauge
+      help: 'Switch state of the outlet: 1 = Outlet is on 2 = Outlet is off 3 = Outlet
+        is on, but will turn off after a delay 4 = Outlet is off, but will turn on
+        after a delay 5 = Starting reboot cycle, outlet is on, but will go to the
+        rebootOff(6) state after a delay 6 = Rebooting, outlet is off, but it will
+        turn on after a delay 7 = Cannot get outlet state'
+      indexes:
+      - labelname: pduOutletSwitchIndex
+        type: gauge
+      enum_values:
+        1: 'on'
+        2: 'off'
+        3: on2off
+        4: off2on
+        5: rebootOn
+        6: rebootOff
+        7: unavailable
+    - name: pduOutletMeterRealPower
+      oid: 1.3.6.1.4.1.21239.5.2.3.6.1.12
+      type: gauge
+      help: Real power for outlet in watts
+      indexes:
+      - labelname: pduOutletMeterIndex
+        type: gauge
+    - name: pduOutletMeterApparentPower
+      oid: 1.3.6.1.4.1.21239.5.2.3.6.1.13
+      type: gauge
+      help: Apparent power for outlet in volt-amps
+      indexes:
+      - labelname: pduOutletMeterIndex
+        type: gauge
+    - name: pduOutletMeterPowerFactor
+      oid: 1.3.6.1.4.1.21239.5.2.3.6.1.14
+      type: gauge
+      help: Power factor for outlet
+      indexes:
+      - labelname: pduOutletMeterIndex
+        type: gauge
+    - name: pduOutletMeterEnergy
+      oid: 1.3.6.1.4.1.21239.5.2.3.6.1.15
+      type: gauge
+      help: Accumulated energy for outlet in watt-hours
+      indexes:
+      - labelname: pduOutletMeterIndex
+        type: gauge
+    - name: pduOutletMeterVoltage
+      oid: 1.3.6.1.4.1.21239.5.2.3.6.1.4
+      type: gauge
+      help: PDU outlet voltage in tenths of a volt
+      indexes:
+      - labelname: pduOutletMeterIndex
+        type: gauge
+    - name: pduOutletMeterCurrent
+      oid: 1.3.6.1.4.1.21239.5.2.3.6.1.8
+      type: gauge
+      help: PDU outlet current reading in hundredths of an amp
+      indexes:
+      - labelname: pduOutletMeterIndex
+        type: gauge

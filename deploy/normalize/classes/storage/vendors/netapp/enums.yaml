@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # miscGlobalStatus / cDOTMiscGlobalStatus
+  storage_netapp_global_status:
+    "1": Unknown   # other
+    "2": Unknown   # unknown
+    "3": OK        # ok
+    "4": Warning   # nonCritical
+    "5": Critical  # critical
+    "6": Critical  # nonRecoverable
+  # nodeNvramBatteryStatus
+  storage_netapp_battery_health:
+    "1": OK        # ok
+    "2": Warning   # partiallyDischarged
+    "3": Critical  # fullyDischarged
+    "4": Critical  # notPresent
+    "5": Warning   # nearEndOfLife
+    "6": Critical  # atEndOfLife
+    "7": Unknown   # unknown
+    "8": Warning   # overCharged
+    "9": OK        # fullyCharged
+  storage_netapp_battery_state:
+    "1": ok
+    "2": partially_discharged
+    "3": fully_discharged
+    "4": not_present
+    "5": near_end_of_life
+    "6": at_end_of_life
+    "7": unknown
+    "8": over_charged
+    "9": fully_charged
+  # dfType
+  storage_netapp_df_type:
+    "2": volume
+    "3": aggregate
+    "4": aggregate   # stripedAggregate
+    "5": volume      # stripedVolume
+    flexibleVolume: volume
+    aggregate: aggregate
+    stripedAggregate: aggregate
+    stripedVolume: volume
+  # enclContactState
+  storage_netapp_encl_health:
+    "1": Warning   # initializing
+    "2": Warning   # transitioning
+    "3": OK        # active
+    "4": Critical  # inactive
+    "5": Warning   # reconfiguring
+    "6": Unknown   # nonexistent
+  storage_netapp_encl_state:
+    "1": initializing
+    "2": transitioning
+    "3": active
+    "4": inactive
+    "5": reconfiguring
+    "6": nonexistent

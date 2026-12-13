@@ -1,0 +1,16 @@
+inventory snmp_switch_card_info 1
+inventory snmp_switch_chassis_info 1
+inventory snmp_switch_ethernet_info 63
+inventory snmp_switch_fan_info 3
+inventory snmp_switch_psu_info 2
+inventory snmp_switch_system_info 1
+module inventory switch_cisco_inventory
+module telemetry switch_cisco_telemetry
+telemetry snmp_switch_if_admin_status 76
+telemetry snmp_switch_if_in_discards 67
+telemetry snmp_switch_if_in_errors 67
+telemetry snmp_switch_if_in_octets 50
+telemetry snmp_switch_if_oper_status 76
+telemetry snmp_switch_if_out_discards 67
+telemetry snmp_switch_if_out_errors 67
+telemetry snmp_switch_if_out_octets 50

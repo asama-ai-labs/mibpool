@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: nvidia
+module: inventory
+# Interfaces, ENTITY (chassis, power supplies, fans, modules), LLDP, LAG, FDB and
+# HOST-RESOURCES mappings come from the shared file.
+include:
+  - common/standard_inventory.yaml
+mappings:
+  # Identity comes from the chassis entity (class 3) and SNMPv2-MIB system.
+  #   Cumulus 4.4 sysDescr: "Cumulus-Linux 4.4.2 (Linux Kernel 4.19.206-1+cl4.4.2u1)"
+  #   Cumulus 3.5 sysDescr: "Cumulus Linux 3.5.3 (Linux Kernel 4.1.33-1+cl3u12)"
+  #   Cumulus chassis entPhysicalDescr: "Cumulus Networks arm-accton_as4610_54-r0 4610-54P-O-AC-F Chassis"
+  #     (vendor, platform, ONIE product name); entPhysicalModelName holds the ONIE part
+  #     number, or the OS version on Cumulus VX.
+  #   Onyx: entPhysicalModelName / entPhysicalSoftwareRev on the chassis (from the MIBs).
+  snmp_switch_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: NVIDIA
+      fields:
+        hostname: sysName
+        sys_descr: sysDescr
+        location: sysLocation
+        contact: sysContact
+      enrich_singleton:
+        - indexes: [entPhysicalIndex]
+          keep_if_field_equals:
+            class: "3"
+          fields:
+            chassis_descr: entPhysicalDescr
+            model_name: entPhysicalModelName
+            serial_number: entPhysicalSerialNum
+            hw_rev: entPhysicalHardwareRev
+            manufacturer: entPhysicalMfgName
+            sw_rev: entPhysicalSoftwareRev
+            class: entPhysicalClass
+      extract:
+        # Cumulus: product name from the chassis description.
+        - label: model
+          from: chassis_descr
+          regex: '^Cumulus Networks\s+\S+\s+(\S+)\s+Chassis$'
+        # Onyx (and anything else): entPhysicalModelName, unless it is only a version
+        # number (Cumulus VX puts the OS version there).
+        - label: model
+          from: model_name
+          regex: '^(\S*[A-Za-z]\S*)$'
+        - label: firmware_version
+          from: sys_descr
+          regex: 'Cumulus[- ]Linux (\d[\w.\-]*)'
+        # Onyx: chassis software revision ("3.9.0300 ..."); Cumulus: "Cumulus Linux 3.5.3 (...)".
+        - label: firmware_version
+          from: sw_rev
+          regex: '(?:Linux |^)(\d[\w.\-]*)'
+      drop_labels: [class, chassis_descr, model_name, sw_rev]
+
+  # Pluggable optics: port entities (class 10) with a vendor name, matched to the
+  # interface by name (Cumulus names port entities after the interface, e.g. swp49).
+  snmp_switch_transceiver_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "10"
+      omit_if_zero: [manufacturer]
+      fields:
+        name: entPhysicalName
+        entity_descr: entPhysicalDescr
+        manufacturer: entPhysicalMfgName
+        model: entPhysicalModelName
+        serial_number: entPhysicalSerialNum
+        hw_rev: entPhysicalHardwareRev
+        class: entPhysicalClass
+      enrich_by_label:
+        - on: name
+          match_metric: ifName
+          match_label: ifName
+          indexes: [ifIndex]
+          fields:
+            if_index: ifIndex
+            if_name: ifName

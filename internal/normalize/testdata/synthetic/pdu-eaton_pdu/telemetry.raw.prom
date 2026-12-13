@@ -1,0 +1,232 @@
+# Synthetic eaton_pdu telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# pdu_eaton_pdu_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE groupBreakerStatus gauge
+groupBreakerStatus{groupIndex="1",groupType="1",strappingIndex="0"} 1
+groupBreakerStatus{groupIndex="1",groupType="4",strappingIndex="1"} 0
+groupBreakerStatus{groupIndex="2",groupType="1",strappingIndex="0"} 1
+groupBreakerStatus{groupIndex="3",groupType="1",strappingIndex="0"} 2
+groupBreakerStatus{groupIndex="4",groupType="5",strappingIndex="0"} 0
+# TYPE groupCurrent gauge
+groupCurrent{groupIndex="1",groupType="1",strappingIndex="0"} 4100
+groupCurrent{groupIndex="1",groupType="4",strappingIndex="1"} 8000
+groupCurrent{groupIndex="2",groupType="1",strappingIndex="0"} 3500
+groupCurrent{groupIndex="3",groupType="1",strappingIndex="0"} 0
+groupCurrent{groupIndex="4",groupType="5",strappingIndex="0"} 1200
+# TYPE groupCurrentPercentLoad gauge
+groupCurrentPercentLoad{groupIndex="1",groupType="1",strappingIndex="0"} 25
+groupCurrentPercentLoad{groupIndex="1",groupType="4",strappingIndex="1"} 50
+groupCurrentPercentLoad{groupIndex="2",groupType="1",strappingIndex="0"} 21
+groupCurrentPercentLoad{groupIndex="3",groupType="1",strappingIndex="0"} 0
+groupCurrentPercentLoad{groupIndex="4",groupType="5",strappingIndex="0"} -1
+# TYPE groupCurrentThStatus gauge
+groupCurrentThStatus{groupIndex="1",groupType="1",strappingIndex="0"} 0
+groupCurrentThStatus{groupIndex="1",groupType="4",strappingIndex="1"} 0
+groupCurrentThStatus{groupIndex="2",groupType="1",strappingIndex="0"} 0
+groupCurrentThStatus{groupIndex="3",groupType="1",strappingIndex="0"} 0
+groupCurrentThStatus{groupIndex="4",groupType="5",strappingIndex="0"} 0
+# TYPE groupPowerFactor gauge
+groupPowerFactor{groupIndex="1",groupType="1",strappingIndex="0"} 940
+groupPowerFactor{groupIndex="1",groupType="4",strappingIndex="1"} 940
+groupPowerFactor{groupIndex="2",groupType="1",strappingIndex="0"} 940
+groupPowerFactor{groupIndex="3",groupType="1",strappingIndex="0"} 940
+groupPowerFactor{groupIndex="4",groupType="5",strappingIndex="0"} 940
+# TYPE groupVA gauge
+groupVA{groupIndex="1",groupType="1",strappingIndex="0"} 1025
+groupVA{groupIndex="1",groupType="4",strappingIndex="1"} 2000
+groupVA{groupIndex="2",groupType="1",strappingIndex="0"} 875
+groupVA{groupIndex="3",groupType="1",strappingIndex="0"} 0
+groupVA{groupIndex="4",groupType="5",strappingIndex="0"} 300
+# TYPE groupVAR gauge
+groupVAR{groupIndex="1",groupType="1",strappingIndex="0"} 20
+groupVAR{groupIndex="1",groupType="4",strappingIndex="1"} 20
+groupVAR{groupIndex="2",groupType="1",strappingIndex="0"} 20
+groupVAR{groupIndex="3",groupType="1",strappingIndex="0"} 20
+groupVAR{groupIndex="4",groupType="5",strappingIndex="0"} 20
+# TYPE groupVoltage gauge
+groupVoltage{groupIndex="1",groupType="1",strappingIndex="0"} 230000
+groupVoltage{groupIndex="1",groupType="4",strappingIndex="1"} 120000
+groupVoltage{groupIndex="2",groupType="1",strappingIndex="0"} 230000
+groupVoltage{groupIndex="3",groupType="1",strappingIndex="0"} 230000
+groupVoltage{groupIndex="4",groupType="5",strappingIndex="0"} 230000
+# TYPE groupWatts gauge
+groupWatts{groupIndex="1",groupType="1",strappingIndex="0"} 820
+groupWatts{groupIndex="1",groupType="4",strappingIndex="1"} 1600
+groupWatts{groupIndex="2",groupType="1",strappingIndex="0"} 700
+groupWatts{groupIndex="3",groupType="1",strappingIndex="0"} 0
+groupWatts{groupIndex="4",groupType="5",strappingIndex="0"} 240
+# TYPE groupWh gauge
+groupWh{groupIndex="1",groupType="1",strappingIndex="0"} 5000
+groupWh{groupIndex="1",groupType="4",strappingIndex="1"} 5000
+groupWh{groupIndex="2",groupType="1",strappingIndex="0"} 10000
+groupWh{groupIndex="3",groupType="1",strappingIndex="0"} 15000
+groupWh{groupIndex="4",groupType="5",strappingIndex="0"} 20000
+# TYPE humidityProbeStatus gauge
+humidityProbeStatus{humidityIndex="1",strappingIndex="0"} 1
+# TYPE humidityThStatus gauge
+humidityThStatus{humidityIndex="1",strappingIndex="0"} 0
+# TYPE humidityValue gauge
+humidityValue{humidityIndex="1",strappingIndex="0"} 452
+# TYPE inputCurrent gauge
+inputCurrent{inputCurrentIndex="1",inputCurrentMeasType="1",inputIndex="1",strappingIndex="1"} 8000
+inputCurrent{inputCurrentIndex="1",inputCurrentMeasType="3",inputIndex="1",strappingIndex="0"} 4120
+inputCurrent{inputCurrentIndex="2",inputCurrentMeasType="4",inputIndex="1",strappingIndex="0"} 3500
+inputCurrent{inputCurrentIndex="3",inputCurrentMeasType="5",inputIndex="1",strappingIndex="0"} 2000
+inputCurrent{inputCurrentIndex="4",inputCurrentMeasType="2",inputIndex="1",strappingIndex="0"} 500
+# TYPE inputCurrentPercentLoad gauge
+inputCurrentPercentLoad{inputCurrentIndex="1",inputCurrentMeasType="1",inputIndex="1",strappingIndex="1"} 50
+inputCurrentPercentLoad{inputCurrentIndex="1",inputCurrentMeasType="3",inputIndex="1",strappingIndex="0"} 26
+inputCurrentPercentLoad{inputCurrentIndex="2",inputCurrentMeasType="4",inputIndex="1",strappingIndex="0"} 22
+inputCurrentPercentLoad{inputCurrentIndex="3",inputCurrentMeasType="5",inputIndex="1",strappingIndex="0"} 13
+inputCurrentPercentLoad{inputCurrentIndex="4",inputCurrentMeasType="2",inputIndex="1",strappingIndex="0"} -1
+# TYPE inputCurrentThStatus gauge
+inputCurrentThStatus{inputCurrentIndex="1",inputCurrentMeasType="1",inputIndex="1",strappingIndex="1"} 0
+inputCurrentThStatus{inputCurrentIndex="1",inputCurrentMeasType="3",inputIndex="1",strappingIndex="0"} 0
+inputCurrentThStatus{inputCurrentIndex="2",inputCurrentMeasType="4",inputIndex="1",strappingIndex="0"} 0
+inputCurrentThStatus{inputCurrentIndex="3",inputCurrentMeasType="5",inputIndex="1",strappingIndex="0"} 3
+inputCurrentThStatus{inputCurrentIndex="4",inputCurrentMeasType="2",inputIndex="1",strappingIndex="0"} 0
+# TYPE inputFrequency gauge
+inputFrequency{inputIndex="1",strappingIndex="0"} 500
+inputFrequency{inputIndex="1",strappingIndex="1"} 600
+# TYPE inputPowerFactor gauge
+inputPowerFactor{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="0"} 947
+inputPowerFactor{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="1"} 950
+inputPowerFactor{inputIndex="1",inputPowerIndex="2",inputPowerMeasType="2",strappingIndex="0"} 950
+inputPowerFactor{inputIndex="1",inputPowerIndex="3",inputPowerMeasType="3",strappingIndex="0"} 954
+inputPowerFactor{inputIndex="1",inputPowerIndex="4",inputPowerMeasType="4",strappingIndex="0"} 950
+# TYPE inputTotalPowerFactor gauge
+inputTotalPowerFactor{inputIndex="1",strappingIndex="0"} 950
+inputTotalPowerFactor{inputIndex="1",strappingIndex="1"} 950
+# TYPE inputTotalVA gauge
+inputTotalVA{inputIndex="1",strappingIndex="0"} 2400
+inputTotalVA{inputIndex="1",strappingIndex="1"} 960
+# TYPE inputTotalVAR gauge
+inputTotalVAR{inputIndex="1",strappingIndex="0"} 300
+inputTotalVAR{inputIndex="1",strappingIndex="1"} -1
+# TYPE inputTotalWatts gauge
+inputTotalWatts{inputIndex="1",strappingIndex="0"} 2280
+inputTotalWatts{inputIndex="1",strappingIndex="1"} 912
+# TYPE inputTotalWh gauge
+inputTotalWh{inputIndex="1",strappingIndex="0"} 1.234567e+06
+inputTotalWh{inputIndex="1",strappingIndex="1"} 76543
+# TYPE inputVA gauge
+inputVA{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="0"} 950
+inputVA{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="1"} 960
+inputVA{inputIndex="1",inputPowerIndex="2",inputPowerMeasType="2",strappingIndex="0"} 800
+inputVA{inputIndex="1",inputPowerIndex="3",inputPowerMeasType="3",strappingIndex="0"} 650
+inputVA{inputIndex="1",inputPowerIndex="4",inputPowerMeasType="4",strappingIndex="0"} 2400
+# TYPE inputVAR gauge
+inputVAR{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="0"} 100
+inputVAR{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="1"} -1
+inputVAR{inputIndex="1",inputPowerIndex="2",inputPowerMeasType="2",strappingIndex="0"} 90
+inputVAR{inputIndex="1",inputPowerIndex="3",inputPowerMeasType="3",strappingIndex="0"} 80
+inputVAR{inputIndex="1",inputPowerIndex="4",inputPowerMeasType="4",strappingIndex="0"} 300
+# TYPE inputVoltage gauge
+inputVoltage{inputIndex="1",inputVoltageIndex="1",inputVoltageMeasType="1",strappingIndex="1"} 120500
+inputVoltage{inputIndex="1",inputVoltageIndex="1",inputVoltageMeasType="2",strappingIndex="0"} 230100
+inputVoltage{inputIndex="1",inputVoltageIndex="2",inputVoltageMeasType="3",strappingIndex="0"} 231200
+inputVoltage{inputIndex="1",inputVoltageIndex="3",inputVoltageMeasType="4",strappingIndex="0"} 229800
+inputVoltage{inputIndex="1",inputVoltageIndex="4",inputVoltageMeasType="5",strappingIndex="0"} 398500
+inputVoltage{inputIndex="1",inputVoltageIndex="5",inputVoltageMeasType="6",strappingIndex="0"} 399100
+inputVoltage{inputIndex="1",inputVoltageIndex="6",inputVoltageMeasType="7",strappingIndex="0"} 398000
+# TYPE inputVoltageThStatus gauge
+inputVoltageThStatus{inputIndex="1",inputVoltageIndex="1",inputVoltageMeasType="1",strappingIndex="1"} 0
+inputVoltageThStatus{inputIndex="1",inputVoltageIndex="1",inputVoltageMeasType="2",strappingIndex="0"} 0
+inputVoltageThStatus{inputIndex="1",inputVoltageIndex="2",inputVoltageMeasType="3",strappingIndex="0"} 3
+inputVoltageThStatus{inputIndex="1",inputVoltageIndex="3",inputVoltageMeasType="4",strappingIndex="0"} 0
+inputVoltageThStatus{inputIndex="1",inputVoltageIndex="4",inputVoltageMeasType="5",strappingIndex="0"} 0
+inputVoltageThStatus{inputIndex="1",inputVoltageIndex="5",inputVoltageMeasType="6",strappingIndex="0"} 0
+inputVoltageThStatus{inputIndex="1",inputVoltageIndex="6",inputVoltageMeasType="7",strappingIndex="0"} 0
+# TYPE inputWatts gauge
+inputWatts{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="0"} 900
+inputWatts{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="1"} 912
+inputWatts{inputIndex="1",inputPowerIndex="2",inputPowerMeasType="2",strappingIndex="0"} 760
+inputWatts{inputIndex="1",inputPowerIndex="3",inputPowerMeasType="3",strappingIndex="0"} 620
+inputWatts{inputIndex="1",inputPowerIndex="4",inputPowerMeasType="4",strappingIndex="0"} 2280
+# TYPE inputWh gauge
+inputWh{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="0"} 400000
+inputWh{inputIndex="1",inputPowerIndex="1",inputPowerMeasType="1",strappingIndex="1"} 76543
+inputWh{inputIndex="1",inputPowerIndex="2",inputPowerMeasType="2",strappingIndex="0"} 300000
+inputWh{inputIndex="1",inputPowerIndex="3",inputPowerMeasType="3",strappingIndex="0"} 200000
+inputWh{inputIndex="1",inputPowerIndex="4",inputPowerMeasType="4",strappingIndex="0"} 1.234567e+06
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="pdu_eaton_pdu_telemetry",vendor="eaton_pdu"} 0.010050958
+# TYPE outletControlStatus gauge
+outletControlStatus{outletIndex="1",strappingIndex="0"} 1
+outletControlStatus{outletIndex="1",strappingIndex="1"} 1
+outletControlStatus{outletIndex="2",strappingIndex="0"} 1
+outletControlStatus{outletIndex="2",strappingIndex="1"} 1
+outletControlStatus{outletIndex="3",strappingIndex="0"} 0
+# TYPE outletCurrent gauge
+outletCurrent{outletIndex="1",strappingIndex="0"} 1250
+outletCurrent{outletIndex="1",strappingIndex="1"} 400
+outletCurrent{outletIndex="2",strappingIndex="0"} 800
+outletCurrent{outletIndex="2",strappingIndex="1"} 100
+outletCurrent{outletIndex="3",strappingIndex="0"} 0
+# TYPE outletCurrentThStatus gauge
+outletCurrentThStatus{outletIndex="1",strappingIndex="0"} 0
+outletCurrentThStatus{outletIndex="1",strappingIndex="1"} 0
+outletCurrentThStatus{outletIndex="2",strappingIndex="0"} 3
+outletCurrentThStatus{outletIndex="2",strappingIndex="1"} 0
+outletCurrentThStatus{outletIndex="3",strappingIndex="0"} 0
+# TYPE outletPowerFactor gauge
+outletPowerFactor{outletIndex="1",strappingIndex="0"} 930
+outletPowerFactor{outletIndex="1",strappingIndex="1"} 930
+outletPowerFactor{outletIndex="2",strappingIndex="0"} 930
+outletPowerFactor{outletIndex="2",strappingIndex="1"} 930
+outletPowerFactor{outletIndex="3",strappingIndex="0"} 930
+# TYPE outletVA gauge
+outletVA{outletIndex="1",strappingIndex="0"} 312
+outletVA{outletIndex="1",strappingIndex="1"} 100
+outletVA{outletIndex="2",strappingIndex="0"} 200
+outletVA{outletIndex="2",strappingIndex="1"} 25
+outletVA{outletIndex="3",strappingIndex="0"} 0
+# TYPE outletVAR gauge
+outletVAR{outletIndex="1",strappingIndex="0"} 10
+outletVAR{outletIndex="1",strappingIndex="1"} 10
+outletVAR{outletIndex="2",strappingIndex="0"} 10
+outletVAR{outletIndex="2",strappingIndex="1"} 10
+outletVAR{outletIndex="3",strappingIndex="0"} 10
+# TYPE outletVoltage gauge
+outletVoltage{outletIndex="1",strappingIndex="0"} 230000
+outletVoltage{outletIndex="1",strappingIndex="1"} 120000
+outletVoltage{outletIndex="2",strappingIndex="0"} 230000
+outletVoltage{outletIndex="2",strappingIndex="1"} 120000
+outletVoltage{outletIndex="3",strappingIndex="0"} 230000
+# TYPE outletWatts gauge
+outletWatts{outletIndex="1",strappingIndex="0"} 250
+outletWatts{outletIndex="1",strappingIndex="1"} 80
+outletWatts{outletIndex="2",strappingIndex="0"} 160
+outletWatts{outletIndex="2",strappingIndex="1"} 20
+outletWatts{outletIndex="3",strappingIndex="0"} 0
+# TYPE outletWh gauge
+outletWh{outletIndex="1",strappingIndex="0"} 1000
+outletWh{outletIndex="1",strappingIndex="1"} 1000
+outletWh{outletIndex="2",strappingIndex="0"} 2000
+outletWh{outletIndex="2",strappingIndex="1"} 2000
+outletWh{outletIndex="3",strappingIndex="0"} 3000
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="pdu_eaton_pdu_telemetry"} 0.009182667
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="pdu_eaton_pdu_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="pdu_eaton_pdu_telemetry"} 46
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="pdu_eaton_pdu_telemetry"} 197
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="pdu_eaton_pdu_telemetry"} 0.008672583
+# TYPE temperatureProbeStatus gauge
+temperatureProbeStatus{strappingIndex="0",temperatureIndex="1"} 1
+temperatureProbeStatus{strappingIndex="0",temperatureIndex="2"} 0
+temperatureProbeStatus{strappingIndex="1",temperatureIndex="1"} 1
+# TYPE temperatureScale gauge
+temperatureScale{strappingIndex="0"} 0
+temperatureScale{strappingIndex="1"} 1
+# TYPE temperatureThStatus gauge
+temperatureThStatus{strappingIndex="0",temperatureIndex="1"} 0
+temperatureThStatus{strappingIndex="0",temperatureIndex="2"} 0
+temperatureThStatus{strappingIndex="1",temperatureIndex="1"} 3
+# TYPE temperatureValue gauge
+temperatureValue{strappingIndex="0",temperatureIndex="1"} 245
+temperatureValue{strappingIndex="0",temperatureIndex="2"} 0
+temperatureValue{strappingIndex="1",temperatureIndex="1"} 770

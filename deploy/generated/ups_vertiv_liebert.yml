@@ -1,0 +1,352 @@
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  ups_vertiv_liebert_inventory:
+    walk:
+    - 1.3.6.1.4.1.476.1.42.2.4.2.1.15
+    - 1.3.6.1.4.1.476.1.42.2.4.2.1.3
+    - 1.3.6.1.4.1.476.1.42.2.4.2.1.4
+    - 1.3.6.1.4.1.476.1.42.2.4.2.1.5
+    - 1.3.6.1.4.1.476.1.42.2.4.2.1.7
+    - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.16
+    - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.17
+    - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+    get:
+    - 1.3.6.1.2.1.1.5.0
+    - 1.3.6.1.2.1.1.6.0
+    - 1.3.6.1.4.1.476.1.42.2.1.3.0
+    metrics:
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., `telephone closet, 3rd floor').
+    - name: lgpAgentIdentFirmwareVersion
+      oid: 1.3.6.1.4.1.476.1.42.2.1.3
+      type: DisplayString
+      help: The firmware revision level of the agent.
+    - name: lgpAgentDeviceUnitName
+      oid: 1.3.6.1.4.1.476.1.42.2.4.2.1.15
+      type: DisplayString
+      help: Unit name for the managed device assigned by the customer.
+      indexes:
+      - labelname: lgpAgentDeviceIndex
+        type: gauge
+    - name: lgpAgentDeviceManufacturer
+      oid: 1.3.6.1.4.1.476.1.42.2.4.2.1.3
+      type: DisplayString
+      help: The managed device manufacturer.
+      indexes:
+      - labelname: lgpAgentDeviceIndex
+        type: gauge
+    - name: lgpAgentDeviceModel
+      oid: 1.3.6.1.4.1.476.1.42.2.4.2.1.4
+      type: DisplayString
+      help: The managed device model designation.
+      indexes:
+      - labelname: lgpAgentDeviceIndex
+        type: gauge
+    - name: lgpAgentDeviceFirmwareVersion
+      oid: 1.3.6.1.4.1.476.1.42.2.4.2.1.5
+      type: DisplayString
+      help: The firmware revision level of the managed device.
+      indexes:
+      - labelname: lgpAgentDeviceIndex
+        type: gauge
+    - name: lgpAgentDeviceSerialNumber
+      oid: 1.3.6.1.4.1.476.1.42.2.4.2.1.7
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+      indexes:
+      - labelname: lgpAgentDeviceIndex
+        type: gauge
+    - name: lgpPwrMeasurementPointNomVA
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.16
+      type: gauge
+      help: The nominal or configured/expected apparent AC power for the power source
+        indicated by 'lgpPwrMeasurementPointId' in the corresponding row in the lgpPwrMeasurementPointTable.
+      indexes:
+      - labelname: lgpPwrMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPointIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrMeasurementPointNomW
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.17
+      type: gauge
+      help: The nominal or configured/expected true AC power for the power source
+        indicated by 'lgpPwrMeasurementPointId' in the corresponding row in the lgpPwrMeasurementPointTable.
+      indexes:
+      - labelname: lgpPwrMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPointIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrMeasurementPointId
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+      type: OctetString
+      help: An OID representing a well known measurement point
+      indexes:
+      - labelname: lgpPwrMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPointIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+  ups_vertiv_liebert_telemetry:
+    walk:
+    - 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.2
+    - 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.3
+    - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.11
+    - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+    - 1.3.6.1.4.1.476.1.42.3.5.2.2.1.6
+    - 1.3.6.1.4.1.476.1.42.3.5.2.3.1.19
+    - 1.3.6.1.4.1.476.1.42.3.5.2.3.1.20
+    - 1.3.6.1.4.1.476.1.42.3.5.2.3.1.6
+    - 1.3.6.1.4.1.476.1.42.3.5.2.3.1.9
+    - 1.3.6.1.4.1.476.1.42.3.5.2.4.1.2
+    - 1.3.6.1.4.1.476.1.42.3.5.2.4.1.4
+    - 1.3.6.1.4.1.476.1.42.3.5.2.4.1.5
+    get:
+    - 1.3.6.1.4.1.476.1.42.3.2.2.0
+    - 1.3.6.1.4.1.476.1.42.3.5.1.18.0
+    - 1.3.6.1.4.1.476.1.42.3.5.1.19.0
+    - 1.3.6.1.4.1.476.1.42.3.5.1.25.0
+    - 1.3.6.1.4.1.476.1.42.3.5.1.26.0
+    - 1.3.6.1.4.1.476.1.42.3.5.1.8.0
+    - 1.3.6.1.4.1.476.1.42.3.5.3.55.0
+    metrics:
+    - name: lgpConditionsPresent
+      oid: 1.3.6.1.4.1.476.1.42.3.2.2
+      type: gauge
+      help: The present number of conditions (rows) in the lgpConditionsTable.
+    - name: lgpEnvTemperatureDescrDegC
+      oid: 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.2
+      type: OctetString
+      help: A reference to a temperature description object
+      indexes:
+      - labelname: lgpEnvTemperatureIdDegC
+        type: gauge
+      lookups:
+      - labels:
+        - lgpEnvTemperatureIdDegC
+        labelname: lgpEnvTemperatureDescrDegC
+        oid: 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.2
+        type: OctetString
+    - name: lgpEnvTemperatureMeasurementDegC
+      oid: 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.3
+      type: gauge
+      help: The measured temperature value.
+      indexes:
+      - labelname: lgpEnvTemperatureIdDegC
+        type: gauge
+      lookups:
+      - labels:
+        - lgpEnvTemperatureIdDegC
+        labelname: lgpEnvTemperatureDescrDegC
+        oid: 1.3.6.1.4.1.476.1.42.3.4.1.3.3.1.2
+        type: OctetString
+    - name: lgpPwrBatteryTimeRemaining
+      oid: 1.3.6.1.4.1.476.1.42.3.5.1.18
+      type: gauge
+      help: An estimate of the time to battery charge depletion under the present
+        load conditions if the utility power is off and remains off, or if it were
+        to be lost and remain off
+    - name: lgpPwrBatteryCapacity
+      oid: 1.3.6.1.4.1.476.1.42.3.5.1.19
+      type: gauge
+      help: The present percentage of battery capacity.
+    - name: lgpPwrBatteryPresentDischargeTime
+      oid: 1.3.6.1.4.1.476.1.42.3.5.1.25
+      type: gauge
+      help: The total time spent on battery during the current or last discharge
+    - name: lgpPwrBatteryCapacityStatus
+      oid: 1.3.6.1.4.1.476.1.42.3.5.1.26
+      type: gauge
+      help: The indication of the capacity remaining in the UPS system's batteries
+      enum_values:
+        1: unknown
+        2: batteryNormal
+        3: batteryLow
+        4: batteryDepleted
+    - name: lgpPwrBatteryTestResult
+      oid: 1.3.6.1.4.1.476.1.42.3.5.1.8
+      type: gauge
+      help: The outcome of the previous battery test.
+      enum_values:
+        1: unknown
+        2: passed
+        3: failed
+        4: inProgress
+        5: systemFailure
+        6: inhibited
+    - name: lgpPwrMeasurementPointVAPercent
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.11
+      type: gauge
+      help: The percentage of the rated apparent AC power of the power source indicated
+        by 'lgpPwrMeasurementPointId' in the corresponding row in the lgpPwrMeasurementPointTable.
+      indexes:
+      - labelname: lgpPwrMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPointIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrMeasurementPointId
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+      type: OctetString
+      help: An OID representing a well known measurement point
+      indexes:
+      - labelname: lgpPwrMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPointIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrMeasurementPointFrequency
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.6
+      type: gauge
+      help: The present (actual) frequency for the power source indicated by 'lgpPwrMeasurementPointId'
+        in the corresponding row in the lgpPwrMeasurementPointTable.
+      indexes:
+      - labelname: lgpPwrMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPointIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrLineMeasurementPercentLoad
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.3.1.19
+      type: gauge
+      help: The present percent load of the AC line power.
+      indexes:
+      - labelname: lgpPwrMeasurementPtIndex
+        type: gauge
+      - labelname: lgpPwrLineMeasurementIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPtIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrLineMeasurementVolts
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.3.1.20
+      type: gauge
+      help: The present voltage measurement for the indicated source.
+      indexes:
+      - labelname: lgpPwrMeasurementPtIndex
+        type: gauge
+      - labelname: lgpPwrLineMeasurementIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPtIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrLineMeasurementCurrent
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.3.1.6
+      type: gauge
+      help: The present current measurement for the indicated source
+      indexes:
+      - labelname: lgpPwrMeasurementPtIndex
+        type: gauge
+      - labelname: lgpPwrLineMeasurementIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPtIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrLineMeasurementTruePower
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.3.1.9
+      type: gauge
+      help: The present AC line power measured in watts.
+      indexes:
+      - labelname: lgpPwrMeasurementPtIndex
+        type: gauge
+      - labelname: lgpPwrLineMeasurementIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrMeasurementPtIndex
+        labelname: lgpPwrMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.2.1.2
+        type: OctetString
+    - name: lgpPwrDcMeasurementPointId
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.4.1.2
+      type: OctetString
+      help: An OID representing a well known measurement point
+      indexes:
+      - labelname: lgpPwrDcMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrDcMeasurementPointIndex
+        labelname: lgpPwrDcMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.4.1.2
+        type: OctetString
+    - name: lgpPwrDcMeasurementPointVolts
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.4.1.4
+      type: gauge
+      help: The present DC voltage for the power source indicated by 'lgpPwrDcMeasurementPointId'
+        in the corresponding row in the lgpPwrDcMeasurementPointTable.
+      indexes:
+      - labelname: lgpPwrDcMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrDcMeasurementPointIndex
+        labelname: lgpPwrDcMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.4.1.2
+        type: OctetString
+    - name: lgpPwrDcMeasurementPointCurrent
+      oid: 1.3.6.1.4.1.476.1.42.3.5.2.4.1.5
+      type: gauge
+      help: The present DC current for the power source indicated by 'lgpPwrDcMeasurementPointId'
+        in the corresponding row in the lgpPwrDcMeasurementPointTable.
+      indexes:
+      - labelname: lgpPwrDcMeasurementPointIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPwrDcMeasurementPointIndex
+        labelname: lgpPwrDcMeasurementPointId
+        oid: 1.3.6.1.4.1.476.1.42.3.5.2.4.1.2
+        type: OctetString
+    - name: lgpPwrStateUpsOutputSource
+      oid: 1.3.6.1.4.1.476.1.42.3.5.3.55
+      type: gauge
+      help: The present source of output power
+      enum_values:
+        1: other
+        2: none
+        3: normal
+        4: bypass
+        5: battery
+        6: booster
+        7: reducer

@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# DDN SFA (SFAOS) walks for mibpool. Written from the SFA-INFO MIB; not yet checked
+# against a live device (see docs/MIBS.md). Module names match the ddn_sfa profile.yaml.
+#
+# SFA-INFO (enterprise 6894 "datadirect", subtree 6894.2) reports status only:
+# temperature, fan and power supply health per enclosure position, disk pools and
+# physical disks. It has no readings, capacities, controllers or product identity.
+# The enclosure IDs are OCTET STRINGs and are rendered as text.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  storage_ddn_sfa_telemetry:
+    walk:
+      - 1.3.6.1.4.1.6894.2.2.1.4          # tempStatus
+      - 1.3.6.1.4.1.6894.2.4.1.4          # fanStatus
+      - 1.3.6.1.4.1.6894.2.6.1.4          # powerStatus
+      - 1.3.6.1.4.1.6894.2.9.1.7          # physDiskState
+    lookups:
+      - source_indexes: [tempIndex]
+        lookup: 1.3.6.1.4.1.6894.2.2.1.2   # tempEncId
+        drop_source_indexes: false
+      - source_indexes: [tempIndex]
+        lookup: 1.3.6.1.4.1.6894.2.2.1.3   # tempEncPos
+        drop_source_indexes: false
+      - source_indexes: [fanIndex]
+        lookup: 1.3.6.1.4.1.6894.2.4.1.2   # fanEncId
+        drop_source_indexes: false
+      - source_indexes: [fanIndex]
+        lookup: 1.3.6.1.4.1.6894.2.4.1.3   # fanEncPos
+        drop_source_indexes: false
+      - source_indexes: [powerIndex]
+        lookup: 1.3.6.1.4.1.6894.2.6.1.2   # powerEncId
+        drop_source_indexes: false
+      - source_indexes: [powerIndex]
+        lookup: 1.3.6.1.4.1.6894.2.6.1.3   # powerEncPos
+        drop_source_indexes: false
+      - source_indexes: [physDiskIndex]
+        lookup: 1.3.6.1.4.1.6894.2.9.1.3   # physDiskId
+        drop_source_indexes: false
+    overrides:
+      tempEncId:
+        type: DisplayString
+      fanEncId:
+        type: DisplayString
+      powerEncId:
+        type: DisplayString
+
+  storage_ddn_sfa_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                     # SNMPv2-MIB system
+      - 1.3.6.1.4.1.6894.2.30             # systemName
+      # poolTable
+      - 1.3.6.1.4.1.6894.2.8.1.2          # poolId
+      - 1.3.6.1.4.1.6894.2.8.1.3          # poolType
+      - 1.3.6.1.4.1.6894.2.8.1.4          # poolNumDisks
+      # physicalDiskTable
+      - 1.3.6.1.4.1.6894.2.9.1.2          # physDiskPoolId
+      - 1.3.6.1.4.1.6894.2.9.1.3          # physDiskId
+      - 1.3.6.1.4.1.6894.2.9.1.4          # physDiskWWN
+      - 1.3.6.1.4.1.6894.2.9.1.5          # physDiskEnc
+      - 1.3.6.1.4.1.6894.2.9.1.6          # physDiskSlot
+    overrides:
+      sysDescr:
+        type: DisplayString
+      sysName:
+        type: DisplayString
+      sysLocation:
+        type: DisplayString
+      sysContact:
+        type: DisplayString
+      systemName:
+        type: DisplayString
+      physDiskWWN:
+        type: DisplayString
+      physDiskEnc:
+        type: DisplayString

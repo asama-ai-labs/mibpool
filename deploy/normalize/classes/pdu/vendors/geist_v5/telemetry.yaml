@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: geist_v5
+module: telemetry
+mappings:
+  snmp_pdu_inlet_power_watts:
+    sources:
+      - metric: pduTotalRealPower
+        labels: {pdu_id: pduMainIndex, id: pduMainIndex}
+  snmp_pdu_inlet_power_apparent_va:
+    sources:
+      - metric: pduTotalApparentPower
+        labels: {pdu_id: pduMainIndex, id: pduMainIndex}
+  snmp_pdu_inlet_power_factor:
+    sources:
+      - metric: pduTotalPowerFactor
+        labels: {pdu_id: pduMainIndex, id: pduMainIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_inlet_energy_kwh:
+    sources:
+      - metric: pduTotalEnergy
+        labels: {pdu_id: pduMainIndex, id: pduMainIndex}
+        transforms: [{scale: 0.001}]
+
+  snmp_pdu_phase_current_amperes:
+    sources:
+      - metric: pduPhaseCurrent
+        labels: {id: pduPhaseIndex}
+        transforms:
+          - scale: 0.01
+          - constant_label: {pdu_id: "1", inlet_id: "1"}
+  snmp_pdu_phase_voltage_volts:
+    sources:
+      - metric: pduPhaseVoltage
+        labels: {id: pduPhaseIndex}
+        transforms:
+          - scale: 0.1
+          - constant_label: {pdu_id: "1", inlet_id: "1"}
+  snmp_pdu_phase_power_watts:
+    sources:
+      - metric: pduPhaseRealPower
+        labels: {id: pduPhaseIndex}
+        transforms:
+          - constant_label: {pdu_id: "1", inlet_id: "1"}
+  snmp_pdu_phase_power_apparent_va:
+    sources:
+      - metric: pduPhaseApparentPower
+        labels: {id: pduPhaseIndex}
+        transforms:
+          - constant_label: {pdu_id: "1", inlet_id: "1"}
+  snmp_pdu_phase_power_factor:
+    sources:
+      - metric: pduPhasePowerFactor
+        labels: {id: pduPhaseIndex}
+        transforms:
+          - scale: 0.01
+          - constant_label: {pdu_id: "1", inlet_id: "1"}
+  snmp_pdu_phase_energy_kwh:
+    sources:
+      - metric: pduPhaseEnergy
+        labels: {id: pduPhaseIndex}
+        transforms:
+          - scale: 0.001
+          - constant_label: {pdu_id: "1", inlet_id: "1"}
+
+  snmp_pdu_breaker_current_amperes:
+    sources:
+      - metric: pduBreakerCurrent
+        labels: {id: pduBreakerIndex}
+        transforms:
+          - scale: 0.01
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_breaker_voltage_volts:
+    sources:
+      - metric: pduBreakerVoltage
+        labels: {id: pduBreakerIndex}
+        transforms:
+          - scale: 0.1
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_breaker_power_watts:
+    sources:
+      - metric: pduBreakerRealPower
+        labels: {id: pduBreakerIndex}
+        transforms:
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_breaker_power_apparent_va:
+    sources:
+      - metric: pduBreakerApparentPower
+        labels: {id: pduBreakerIndex}
+        transforms:
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_breaker_power_factor:
+    sources:
+      - metric: pduBreakerPowerFactor
+        labels: {id: pduBreakerIndex}
+        transforms:
+          - scale: 0.01
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_breaker_energy_kwh:
+    sources:
+      - metric: pduBreakerEnergy
+        labels: {id: pduBreakerIndex}
+        transforms:
+          - scale: 0.001
+          - constant_label: {pdu_id: "1"}
+
+  snmp_pdu_outlet_current_amperes:
+    sources:
+      - metric: pduOutletMeterCurrent
+        labels: {id: pduOutletMeterIndex}
+        transforms:
+          - scale: 0.01
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_outlet_voltage_volts:
+    sources:
+      - metric: pduOutletMeterVoltage
+        labels: {id: pduOutletMeterIndex}
+        transforms:
+          - scale: 0.1
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_outlet_power_watts:
+    sources:
+      - metric: pduOutletMeterRealPower
+        labels: {id: pduOutletMeterIndex}
+        transforms:
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_outlet_power_apparent_va:
+    sources:
+      - metric: pduOutletMeterApparentPower
+        labels: {id: pduOutletMeterIndex}
+        transforms:
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_outlet_power_factor:
+    sources:
+      - metric: pduOutletMeterPowerFactor
+        labels: {id: pduOutletMeterIndex}
+        transforms:
+          - scale: 0.01
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_outlet_energy_kwh:
+    sources:
+      - metric: pduOutletMeterEnergy
+        labels: {id: pduOutletMeterIndex}
+        transforms:
+          - scale: 0.001
+          - constant_label: {pdu_id: "1"}
+  snmp_pdu_outlet_power_info:
+    join_info:
+      indexes: [pduOutletSwitchIndex]
+      constant_labels:
+        pdu_id: "1"
+      fields:
+        id: pduOutletSwitchIndex
+        status: pduOutletSwitchState
+      field_enums:
+        status: outlet_power_geist_v5

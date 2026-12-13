@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# APC Smart-UPS / Symmetra walks (PowerNet-MIB upsBasic / upsAdv / upsHighPrec)
+# for the apc_ups pack. Module names match the apc_ups profile.yaml.
+# upsHighPrec* values are tenths (volts, amps, hertz, percent, degrees C) and are
+# preferred; the normalizer falls back to the whole-unit upsAdv* value when an
+# agent has no high-precision object. TimeTicks are hundredths of a second.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  ups_apc_telemetry:
+    walk:
+      - 1.3.6.1.4.1.318.1.1.1.2.1.1   # upsBasicBatteryStatus
+      - 1.3.6.1.4.1.318.1.1.1.2.1.2   # upsBasicBatteryTimeOnBattery
+      - 1.3.6.1.4.1.318.1.1.1.2.2.1   # upsAdvBatteryCapacity
+      - 1.3.6.1.4.1.318.1.1.1.2.2.2   # upsAdvBatteryTemperature
+      - 1.3.6.1.4.1.318.1.1.1.2.2.3   # upsAdvBatteryRunTimeRemaining
+      - 1.3.6.1.4.1.318.1.1.1.2.2.4   # upsAdvBatteryReplaceIndicator
+      - 1.3.6.1.4.1.318.1.1.1.2.2.8   # upsAdvBatteryActualVoltage
+      - 1.3.6.1.4.1.318.1.1.1.2.2.9   # upsAdvBatteryCurrent
+      - 1.3.6.1.4.1.318.1.1.1.2.3.1   # upsHighPrecBatteryCapacity
+      - 1.3.6.1.4.1.318.1.1.1.2.3.2   # upsHighPrecBatteryTemperature
+      - 1.3.6.1.4.1.318.1.1.1.2.3.4   # upsHighPrecBatteryActualVoltage
+      - 1.3.6.1.4.1.318.1.1.1.2.3.5   # upsHighPrecBatteryCurrent
+      - 1.3.6.1.4.1.318.1.1.1.3.2.1   # upsAdvInputLineVoltage
+      - 1.3.6.1.4.1.318.1.1.1.3.2.4   # upsAdvInputFrequency
+      - 1.3.6.1.4.1.318.1.1.1.3.3.1   # upsHighPrecInputLineVoltage
+      - 1.3.6.1.4.1.318.1.1.1.3.3.4   # upsHighPrecInputFrequency
+      - 1.3.6.1.4.1.318.1.1.1.3.3.6   # upsHighPrecInputBypassVoltage
+      - 1.3.6.1.4.1.318.1.1.1.3.3.7   # upsHighPrecInputBypassFrequency
+      - 1.3.6.1.4.1.318.1.1.1.4.1.1   # upsBasicOutputStatus
+      - 1.3.6.1.4.1.318.1.1.1.4.2.1   # upsAdvOutputVoltage
+      - 1.3.6.1.4.1.318.1.1.1.4.2.2   # upsAdvOutputFrequency
+      - 1.3.6.1.4.1.318.1.1.1.4.2.3   # upsAdvOutputLoad
+      - 1.3.6.1.4.1.318.1.1.1.4.2.4   # upsAdvOutputCurrent
+      - 1.3.6.1.4.1.318.1.1.1.4.2.8   # upsAdvOutputActivePower
+      - 1.3.6.1.4.1.318.1.1.1.4.3.1   # upsHighPrecOutputVoltage
+      - 1.3.6.1.4.1.318.1.1.1.4.3.2   # upsHighPrecOutputFrequency
+      - 1.3.6.1.4.1.318.1.1.1.4.3.3   # upsHighPrecOutputLoad
+      - 1.3.6.1.4.1.318.1.1.1.4.3.4   # upsHighPrecOutputCurrent
+      - 1.3.6.1.4.1.318.1.1.1.7.2.3   # upsAdvTestDiagnosticsResults
+
+  ups_apc_inventory:
+    walk:
+      - 1.3.6.1.2.1.1.5               # sysName
+      - 1.3.6.1.2.1.1.6               # sysLocation
+      - 1.3.6.1.4.1.318.1.1.1.1.1.1   # upsBasicIdentModel
+      - 1.3.6.1.4.1.318.1.1.1.1.1.2   # upsBasicIdentName
+      - 1.3.6.1.4.1.318.1.1.1.1.2.1   # upsAdvIdentFirmwareRevision
+      - 1.3.6.1.4.1.318.1.1.1.1.2.3   # upsAdvIdentSerialNumber
+      - 1.3.6.1.4.1.318.1.1.1.1.2.5   # upsAdvIdentSkuNumber
+      - 1.3.6.1.4.1.318.1.1.1.1.2.6   # upsAdvIdentHardwareRevision
+      - 1.3.6.1.4.1.318.1.1.1.4.2.6   # upsAdvOutputKVACapacity
+    overrides:
+      sysName:
+        type: DisplayString
+      sysLocation:
+        type: DisplayString
+      upsBasicIdentModel:
+        type: DisplayString
+      upsBasicIdentName:
+        type: DisplayString
+      upsAdvIdentFirmwareRevision:
+        type: DisplayString
+      upsAdvIdentSerialNumber:
+        type: DisplayString
+      upsAdvIdentSkuNumber:
+        type: DisplayString
+      upsAdvIdentHardwareRevision:
+        type: DisplayString

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # ENTITY-STATE-MIB entStateOper → health (power supplies and fans)
+  health:
+    "1": Unknown   # unknown
+    "2": Critical  # disabled
+    "3": OK        # enabled
+    "4": Warning   # testing

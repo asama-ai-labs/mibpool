@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: dell
+display_name: Dell iDRAC
+auths:
+  - v2c
+sysObjectID:
+  - 1.3.6.1.4.1.674.10892
+identity:
+  product_name_oid: 1.3.6.1.4.1.674.10892.5.1.3.12
+  serial_number_oid: 1.3.6.1.4.1.674.10892.5.1.3.2
+modules:
+  telemetry: server_dell_telemetry
+  inventory: server_dell_inventory
+  pcie: server_dell_inventory

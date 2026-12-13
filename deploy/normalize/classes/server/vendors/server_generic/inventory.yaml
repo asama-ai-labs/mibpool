@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: server_generic
+module: inventory
+# ENTITY-MIB identity. The chassis entity (entPhysicalClass 3) gives the system
+# identity; agents that leave entPhysicalModelName empty fall back to entPhysicalDescr.
+mappings:
+  snmp_server_system_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "3"
+      fields:
+        manufacturer: entPhysicalMfgName
+        model: entPhysicalModelName
+        serial_number: entPhysicalSerialNum
+        descr: entPhysicalDescr
+        class: entPhysicalClass
+      extract:
+        - label: model
+          from: descr
+          regex: '^(.+)$'
+      drop_labels: [class, descr]
+
+  snmp_server_chassis_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "3"
+      fields:
+        name: entPhysicalName
+        manufacturer: entPhysicalMfgName
+        model: entPhysicalModelName
+        service_tag: entPhysicalSerialNum
+        asset_tag: entPhysicalAssetID
+        class: entPhysicalClass
+      drop_labels: [class]
+
+  snmp_server_powersupply_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "6"
+      fields:
+        id: entPhysicalIndex
+        name: entPhysicalName
+        serial_number: entPhysicalSerialNum
+        part_number: entPhysicalModelName
+        class: entPhysicalClass
+      drop_labels: [class]
+
+  # Every field-replaceable entity (entPhysicalIsFRU true(1)).
+  snmp_server_component_fru_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        is_fru: "1"
+      fields:
+        id: entPhysicalIndex
+        name: entPhysicalName
+        fru_number: entPhysicalModelName
+        serial_number: entPhysicalSerialNum
+        manufacturer: entPhysicalMfgName
+        is_fru: entPhysicalIsFRU
+      drop_labels: [is_fru]
+
+  # Firmware revision of each entity that reports one.
+  snmp_server_firmware_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      omit_if_zero: [firmware_version]
+      fields:
+        component: entPhysicalName
+        firmware_version: entPhysicalFirmwareRev

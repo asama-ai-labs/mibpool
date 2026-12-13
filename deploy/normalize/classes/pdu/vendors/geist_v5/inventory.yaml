@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: geist_v5
+module: inventory
+mappings:
+  snmp_pdu_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        pdu_id: "1"
+      fields:
+        manufacturer: productManufacturer
+        model: productModelNumber
+        serial_number: productSerialNumber
+        firmware_version: productVersion
+        hostname: sysName
+        part_number: productPartNumber
+
+  snmp_pdu_inlet_info:
+    join_info:
+      indexes: [pduMainIndex]
+      fields:
+        pdu_id: pduMainIndex
+        id: pduMainIndex
+        name: pduTotalName
+        input_type: pduMeterType
+      field_enums:
+        input_type: input_type_geist_v5
+
+  snmp_pdu_phase_info:
+    join_info:
+      indexes: [pduPhaseIndex]
+      constant_labels:
+        pdu_id: "1"
+        inlet_id: "1"
+      fields:
+        id: pduPhaseIndex
+        name: pduPhaseName
+
+  snmp_pdu_breaker_info:
+    join_info:
+      indexes: [pduBreakerIndex]
+      constant_labels:
+        pdu_id: "1"
+      fields:
+        id: pduBreakerIndex
+        name: pduBreakerName
+
+  snmp_pdu_outlet_info:
+    join_info:
+      indexes: [pduOutletMeterIndex]
+      constant_labels:
+        pdu_id: "1"
+      fields:
+        id: pduOutletMeterIndex
+        name: pduOutletMeterName

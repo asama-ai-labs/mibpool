@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Standard-MIB telemetry mappings shared by switch packs (include from a vendor
+# telemetry.yaml). Sources: IF-MIB, EtherLike-MIB, HOST-RESOURCES-MIB, UCD-SNMP-MIB.
+# A series the device does not implement is simply absent. A vendor mapping of the
+# same metric replaces the one here.
+module: telemetry
+mappings:
+  snmp_switch_if_oper_status:
+    sources:
+      - metric: ifOperStatus
+        enum: if_oper_status
+        enum_from_label: ifOperStatus
+        labels:
+          if_index: ifIndex
+      # snmp_exporter EnumAsInfo (the shipped config): ifOperStatus_info{ifOperStatus="up"}.
+      # The plain gauge above is kept for captures made with older configs.
+      - metric: ifOperStatus_info
+        enum: if_oper_status
+        enum_from_label: ifOperStatus
+        labels:
+          if_index: ifIndex
+
+  snmp_switch_if_admin_status:
+    sources:
+      - metric: ifAdminStatus
+        enum: if_admin_status
+        enum_from_label: ifAdminStatus
+        labels:
+          if_index: ifIndex
+      # snmp_exporter EnumAsInfo (the shipped config): ifAdminStatus_info{ifAdminStatus="up"}.
+      # The plain gauge above is kept for captures made with older configs.
+      - metric: ifAdminStatus_info
+        enum: if_admin_status
+        enum_from_label: ifAdminStatus
+        labels:
+          if_index: ifIndex
+
+  snmp_switch_if_in_octets:
+    sources:
+      - metric: ifHCInOctets
+        labels:
+          if_index: ifIndex
+
+  snmp_switch_if_out_octets:
+    sources:
+      - metric: ifHCOutOctets
+        labels:
+          if_index: ifIndex
+
+  snmp_switch_if_in_errors:
+    sources:
+      - metric: ifInErrors
+        labels:
+          if_index: ifIndex
+
+  snmp_switch_if_out_errors:
+    sources:
+      - metric: ifOutErrors
+        labels:
+          if_index: ifIndex
+
+  snmp_switch_if_in_discards:
+    sources:
+      - metric: ifInDiscards
+        labels:
+          if_index: ifIndex
+
+  snmp_switch_if_out_discards:
+    sources:
+      - metric: ifOutDiscards
+        labels:
+          if_index: ifIndex
+
+  snmp_switch_if_fcs_errors:
+    sources:
+      - metric: dot3StatsFCSErrors
+        labels:
+          if_index: ifIndex
+        # snmp_exporter labels EtherLike rows dot3StatsIndex (same value as ifIndex).
+        label_fallbacks:
+          if_index:
+            metric: dot3StatsFCSErrors
+            label: dot3StatsIndex
+
+  snmp_switch_if_alignment_errors:
+    sources:
+      - metric: dot3StatsAlignmentErrors
+        labels:
+          if_index: ifIndex
+        # snmp_exporter labels EtherLike rows dot3StatsIndex (same value as ifIndex).
+        label_fallbacks:
+          if_index:
+            metric: dot3StatsAlignmentErrors
+            label: dot3StatsIndex
+
+  snmp_switch_cpu_load:
+    sources:
+      - metric: hrProcessorLoad
+        labels:
+          id: hrDeviceIndex
+
+  snmp_switch_loadavg:
+    sources:
+      - metric: laLoadFloat
+        labels:
+          id: laIndex
+          period: laIndex
+        label_enums:
+          period: loadavg_period
+
+  snmp_switch_storage_used_bytes:
+    sources:
+      - metric: hrStorageUsed
+        transforms:
+          - multiply_metric: hrStorageAllocationUnits
+            join_on: [hrStorageIndex]
+        labels:
+          id: hrStorageIndex

@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Host → SNMP auth profile mapping for mibpool.
+# This file is mounted into the container. The image does not contain these credentials.
+#
+# Resolution order for GET /snmp?target=<host>&module=...:
+#   1. auth= query parameter (explicit override)
+#   2. targets.<host>.auth below (only non-default profiles need listing)
+#   3. default_auth
+#
+default_auth: v2
+
+auths:
+  v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+  v3:
+    community: public
+    security_level: noAuthNoPriv
+    username: username
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 3
+
+targets:
+  10.10.10.10:
+    auth: v3
+
+# Secrets from HashiCorp Vault instead of this file (see docs/credentials/hashicorp-vault.md).
+# With this block the profiles above may leave out community, username, password and
+# priv_password; Vault supplies them per device. The address and token are read from the
+# environment only: VAULT_ADDR and VAULT_TOKEN.
+#
+# credentials:
+#   provider: hashicorp
+#   hashicorp:
+#     mount: snmp                  # KV mount, or VAULT_MOUNT_PATH
+#     kv_version: 2                # 2 | 1 | auto
+#     path_template: "{{ip}}"      # e.g. "tenant@example.com/{{ip}}" for a tenant folder

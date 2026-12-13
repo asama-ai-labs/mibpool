@@ -1,0 +1,998 @@
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  pdu_apc_pdu_inventory:
+    walk:
+    - 1.3.6.1.2.1.1
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.3
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.5
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.6
+    - 1.3.6.1.4.1.318.1.1.26.2.1.2
+    - 1.3.6.1.4.1.318.1.1.26.2.1.3
+    - 1.3.6.1.4.1.318.1.1.26.2.1.5
+    - 1.3.6.1.4.1.318.1.1.26.2.1.6
+    - 1.3.6.1.4.1.318.1.1.26.2.1.8
+    - 1.3.6.1.4.1.318.1.1.26.2.1.9
+    - 1.3.6.1.4.1.318.1.1.26.4.2.1.2
+    - 1.3.6.1.4.1.318.1.1.26.4.2.1.7
+    - 1.3.6.1.4.1.318.1.1.26.4.2.1.9
+    - 1.3.6.1.4.1.318.1.1.26.6.2.1.2
+    - 1.3.6.1.4.1.318.1.1.26.6.2.1.3
+    - 1.3.6.1.4.1.318.1.1.26.8.2.1.2
+    - 1.3.6.1.4.1.318.1.1.26.8.2.1.3
+    - 1.3.6.1.4.1.318.1.1.26.8.2.1.4
+    - 1.3.6.1.4.1.318.1.1.26.8.2.1.5
+    - 1.3.6.1.4.1.318.1.1.26.9.2.2.1.2
+    - 1.3.6.1.4.1.318.1.1.26.9.2.2.1.3
+    - 1.3.6.1.4.1.318.1.1.26.9.2.2.1.4
+    - 1.3.6.1.4.1.318.1.1.26.9.2.2.1.5
+    - 1.3.6.1.4.1.318.1.1.26.9.2.2.1.6
+    - 1.3.6.1.4.1.318.1.1.26.9.4.2.1.2
+    - 1.3.6.1.4.1.318.1.1.26.9.4.2.1.3
+    - 1.3.6.1.4.1.318.1.1.26.9.4.2.1.4
+    - 1.3.6.1.4.1.318.1.1.26.9.4.2.1.5
+    - 1.3.6.1.4.1.318.1.1.26.9.4.2.1.7
+    metrics:
+    - name: sysDescr
+      oid: 1.3.6.1.2.1.1.1
+      type: DisplayString
+      help: A textual description of the entity
+    - name: sysObjectID
+      oid: 1.3.6.1.2.1.1.2
+      type: OctetString
+      help: The vendor's authoritative identification of the network management subsystem
+        contained in the entity
+    - name: sysUpTime
+      oid: 1.3.6.1.2.1.1.3
+      type: gauge
+      help: The time (in hundredths of a second) since the network management portion
+        of the system was last re-initialized.
+    - name: sysContact
+      oid: 1.3.6.1.2.1.1.4
+      type: DisplayString
+      help: The textual identification of the contact person for this managed node,
+        together with information on how to contact this person.
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., `telephone closet, 3rd floor').
+    - name: sysServices
+      oid: 1.3.6.1.2.1.1.7
+      type: gauge
+      help: A value which indicates the set of services that this entity primarily
+        offers
+    - name: sysORLastChange
+      oid: 1.3.6.1.2.1.1.8
+      type: gauge
+      help: The value of sysUpTime at the time of the most recent change in state
+        or value of any instance of sysORID.
+    - name: sysORIndex
+      oid: 1.3.6.1.2.1.1.9.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORID
+      oid: 1.3.6.1.2.1.1.9.1.2
+      type: OctetString
+      help: An authoritative identification of a capabilities statement with respect
+        to various MIB modules supported by the local SNMP application acting as a
+        command responder.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORDescr
+      oid: 1.3.6.1.2.1.1.9.1.3
+      type: DisplayString
+      help: A textual description of the capabilities identified by the corresponding
+        instance of sysORID.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORUpTime
+      oid: 1.3.6.1.2.1.1.9.1.4
+      type: gauge
+      help: The value of sysUpTime at the time this conceptual row was last instantiated.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: rPDU2SensorTempHumidityStatusName
+      oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.3
+      type: DisplayString
+      help: The user-defined temperature-humidity sensor ID string
+      indexes:
+      - labelname: rPDU2SensorTempHumidityStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusCommStatus
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.6
+        type: gauge
+    - name: rPDU2SensorTempHumidityStatusType
+      oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.5
+      type: gauge
+      help: The type of the sensor
+      indexes:
+      - labelname: rPDU2SensorTempHumidityStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusCommStatus
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.6
+        type: gauge
+      enum_values:
+        1: temperatureOnly
+        2: temperatureHumidity
+        3: commsLost
+        4: notInstalled
+    - name: rPDU2IdentName
+      oid: 1.3.6.1.4.1.318.1.1.26.2.1.3
+      type: DisplayString
+      help: A user-defined string identifying the Rack PDU
+      indexes:
+      - labelname: rPDU2IdentIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2IdentIndex
+        labelname: rPDU2IdentModule
+        oid: 1.3.6.1.4.1.318.1.1.26.2.1.2
+        type: gauge
+    - name: rPDU2IdentHardwareRev
+      oid: 1.3.6.1.4.1.318.1.1.26.2.1.5
+      type: DisplayString
+      help: The Rack PDU hardware version
+      indexes:
+      - labelname: rPDU2IdentIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2IdentIndex
+        labelname: rPDU2IdentModule
+        oid: 1.3.6.1.4.1.318.1.1.26.2.1.2
+        type: gauge
+    - name: rPDU2IdentFirmwareRev
+      oid: 1.3.6.1.4.1.318.1.1.26.2.1.6
+      type: DisplayString
+      help: The Rack PDU firmware version
+      indexes:
+      - labelname: rPDU2IdentIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2IdentIndex
+        labelname: rPDU2IdentModule
+        oid: 1.3.6.1.4.1.318.1.1.26.2.1.2
+        type: gauge
+    - name: rPDU2IdentModelNumber
+      oid: 1.3.6.1.4.1.318.1.1.26.2.1.8
+      type: DisplayString
+      help: The Rack PDU model number
+      indexes:
+      - labelname: rPDU2IdentIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2IdentIndex
+        labelname: rPDU2IdentModule
+        oid: 1.3.6.1.4.1.318.1.1.26.2.1.2
+        type: gauge
+    - name: rPDU2IdentSerialNumber
+      oid: 1.3.6.1.4.1.318.1.1.26.2.1.9
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+      indexes:
+      - labelname: rPDU2IdentIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2IdentIndex
+        labelname: rPDU2IdentModule
+        oid: 1.3.6.1.4.1.318.1.1.26.2.1.2
+        type: gauge
+    - name: rPDU2DevicePropertiesNumPhases
+      oid: 1.3.6.1.4.1.318.1.1.26.4.2.1.7
+      type: gauge
+      help: The number of phases present in the Rack PDU
+      indexes:
+      - labelname: rPDU2DevicePropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2DevicePropertiesIndex
+        labelname: rPDU2IdentModule
+        oid: 1.3.6.1.4.1.318.1.1.26.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2DevicePropertiesIndex
+        labelname: rPDU2DevicePropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.4.2.1.2
+        type: gauge
+    - name: rPDU2DevicePropertiesMaxCurrentRating
+      oid: 1.3.6.1.4.1.318.1.1.26.4.2.1.9
+      type: gauge
+      help: The maximum current rating, measured in Amps, for the Rack PDU
+      indexes:
+      - labelname: rPDU2DevicePropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2DevicePropertiesIndex
+        labelname: rPDU2IdentModule
+        oid: 1.3.6.1.4.1.318.1.1.26.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2DevicePropertiesIndex
+        labelname: rPDU2DevicePropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.4.2.1.2
+        type: gauge
+    - name: rPDU2PhasePropertiesNumber
+      oid: 1.3.6.1.4.1.318.1.1.26.6.2.1.3
+      type: gauge
+      help: The numeric phase ID
+      indexes:
+      - labelname: rPDU2PhasePropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2PhasePropertiesIndex
+        labelname: rPDU2PhasePropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.6.2.1.2
+        type: gauge
+    - name: rPDU2BankPropertiesPhaseLayout
+      oid: 1.3.6.1.4.1.318.1.1.26.8.2.1.4
+      type: gauge
+      help: 'This OID describes the outlet phase connections on the referenced bank
+        as follows: seqPhase1ToNeutral(1) indicates that bank outlets are wired from
+        Phase 1 to Neutral'
+      indexes:
+      - labelname: rPDU2BankPropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2BankPropertiesIndex
+        labelname: rPDU2BankPropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.8.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2BankPropertiesIndex
+        labelname: rPDU2BankPropertiesNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.8.2.1.3
+        type: gauge
+      enum_values:
+        1: seqPhase1ToNeutral
+        2: seqPhase2ToNeutral
+        3: seqPhase3ToNeutral
+        4: seqPhase1ToPhase2
+        5: seqPhase2ToPhase3
+        6: seqPhase3ToPhase1
+    - name: rPDU2BankPropertiesBreakerRating
+      oid: 1.3.6.1.4.1.318.1.1.26.8.2.1.5
+      type: gauge
+      help: If bank circuit breakers are present on the device, this OID will return
+        the rating of the breaker in Amps.
+      indexes:
+      - labelname: rPDU2BankPropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2BankPropertiesIndex
+        labelname: rPDU2BankPropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.8.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2BankPropertiesIndex
+        labelname: rPDU2BankPropertiesNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.8.2.1.3
+        type: gauge
+    - name: rPDU2OutletSwitchedPropertiesName
+      oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.3
+      type: DisplayString
+      help: The user-defined switched outlet ID string
+      indexes:
+      - labelname: rPDU2OutletSwitchedPropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletSwitchedPropertiesIndex
+        labelname: rPDU2OutletSwitchedPropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletSwitchedPropertiesIndex
+        labelname: rPDU2OutletSwitchedPropertiesNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.4
+        type: gauge
+    - name: rPDU2OutletSwitchedPropertiesPhaseLayout
+      oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.5
+      type: gauge
+      help: 'This OID describes the phase connections of the referenced outlet as
+        follows: seqPhase1ToNeutral(1) indicates that the outlet is wired from Phase
+        1 to Neutral'
+      indexes:
+      - labelname: rPDU2OutletSwitchedPropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletSwitchedPropertiesIndex
+        labelname: rPDU2OutletSwitchedPropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletSwitchedPropertiesIndex
+        labelname: rPDU2OutletSwitchedPropertiesNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.4
+        type: gauge
+      enum_values:
+        1: seqPhase1ToNeutral
+        2: seqPhase2ToNeutral
+        3: seqPhase3ToNeutral
+        4: seqPhase1ToPhase2
+        5: seqPhase2ToPhase3
+        6: seqPhase3ToPhase1
+    - name: rPDU2OutletSwitchedPropertiesBank
+      oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.6
+      type: gauge
+      help: The numeric bank ID
+      indexes:
+      - labelname: rPDU2OutletSwitchedPropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletSwitchedPropertiesIndex
+        labelname: rPDU2OutletSwitchedPropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletSwitchedPropertiesIndex
+        labelname: rPDU2OutletSwitchedPropertiesNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.2.2.1.4
+        type: gauge
+    - name: rPDU2OutletMeteredPropertiesName
+      oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.3
+      type: DisplayString
+      help: The user-defined metered outlet ID string
+      indexes:
+      - labelname: rPDU2OutletMeteredPropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletMeteredPropertiesIndex
+        labelname: rPDU2OutletMeteredPropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletMeteredPropertiesIndex
+        labelname: rPDU2OutletMeteredPropertiesNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.4
+        type: gauge
+    - name: rPDU2OutletMeteredPropertiesLayout
+      oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.5
+      type: gauge
+      help: 'This OID describes the phase connections of the referenced outlet as
+        follows: seqPhase1ToNeutral(1) indicates that the outlet is wired from Phase
+        1 to Neutral'
+      indexes:
+      - labelname: rPDU2OutletMeteredPropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletMeteredPropertiesIndex
+        labelname: rPDU2OutletMeteredPropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletMeteredPropertiesIndex
+        labelname: rPDU2OutletMeteredPropertiesNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.4
+        type: gauge
+      enum_values:
+        1: seqPhase1ToNeutral
+        2: seqPhase2ToNeutral
+        3: seqPhase3ToNeutral
+        4: seqPhase1ToPhase2
+        5: seqPhase2ToPhase3
+        6: seqPhase3ToPhase1
+    - name: rPDU2OutletMeteredPropertiesBank
+      oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.7
+      type: gauge
+      help: This outlet's numeric bank ID
+      indexes:
+      - labelname: rPDU2OutletMeteredPropertiesIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletMeteredPropertiesIndex
+        labelname: rPDU2OutletMeteredPropertiesModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletMeteredPropertiesIndex
+        labelname: rPDU2OutletMeteredPropertiesNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.2.1.4
+        type: gauge
+  pdu_apc_pdu_telemetry:
+    walk:
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.10
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.11
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.5
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.6
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.8
+    - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.9
+    - 1.3.6.1.4.1.318.1.1.26.4.3.1.16
+    - 1.3.6.1.4.1.318.1.1.26.4.3.1.17
+    - 1.3.6.1.4.1.318.1.1.26.4.3.1.2
+    - 1.3.6.1.4.1.318.1.1.26.4.3.1.4
+    - 1.3.6.1.4.1.318.1.1.26.4.3.1.5
+    - 1.3.6.1.4.1.318.1.1.26.4.3.1.9
+    - 1.3.6.1.4.1.318.1.1.26.6.3.1.2
+    - 1.3.6.1.4.1.318.1.1.26.6.3.1.3
+    - 1.3.6.1.4.1.318.1.1.26.6.3.1.4
+    - 1.3.6.1.4.1.318.1.1.26.6.3.1.5
+    - 1.3.6.1.4.1.318.1.1.26.6.3.1.6
+    - 1.3.6.1.4.1.318.1.1.26.6.3.1.7
+    - 1.3.6.1.4.1.318.1.1.26.6.3.1.8
+    - 1.3.6.1.4.1.318.1.1.26.6.3.1.9
+    - 1.3.6.1.4.1.318.1.1.26.8.3.1.2
+    - 1.3.6.1.4.1.318.1.1.26.8.3.1.3
+    - 1.3.6.1.4.1.318.1.1.26.8.3.1.4
+    - 1.3.6.1.4.1.318.1.1.26.8.3.1.5
+    - 1.3.6.1.4.1.318.1.1.26.9.2.3.1.2
+    - 1.3.6.1.4.1.318.1.1.26.9.2.3.1.4
+    - 1.3.6.1.4.1.318.1.1.26.9.2.3.1.5
+    - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.11
+    - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.2
+    - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.4
+    - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.5
+    - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.6
+    - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.7
+    metrics:
+    - name: rPDU2SensorTempHumidityStatusRelativeHumidity
+      oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.10
+      type: gauge
+      help: Sensor humidity reading in percent relative humidity
+      indexes:
+      - labelname: rPDU2SensorTempHumidityStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2SensorTempHumidityStatusIndex
+    - name: rPDU2SensorTempHumidityStatusHumidityStatus
+      oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.11
+      type: gauge
+      help: This OID reports the current state of the humidity probe
+      indexes:
+      - labelname: rPDU2SensorTempHumidityStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2SensorTempHumidityStatusIndex
+      enum_values:
+        1: notPresent
+        2: belowMin
+        3: belowLow
+        4: normal
+        5: aboveHigh
+        6: aboveMax
+    - name: rPDU2SensorTempHumidityStatusType
+      oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.5
+      type: gauge
+      help: The type of the sensor
+      indexes:
+      - labelname: rPDU2SensorTempHumidityStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2SensorTempHumidityStatusIndex
+      enum_values:
+        1: temperatureOnly
+        2: temperatureHumidity
+        3: commsLost
+        4: notInstalled
+    - name: rPDU2SensorTempHumidityStatusCommStatus
+      oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.6
+      type: gauge
+      help: The communications status of the sensor
+      indexes:
+      - labelname: rPDU2SensorTempHumidityStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2SensorTempHumidityStatusIndex
+      enum_values:
+        1: notInstalled
+        2: commsOK
+        3: commsLost
+    - name: rPDU2SensorTempHumidityStatusTempC
+      oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.8
+      type: gauge
+      help: Sensor temperature reading in tenths of degrees Celsius
+      indexes:
+      - labelname: rPDU2SensorTempHumidityStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2SensorTempHumidityStatusIndex
+    - name: rPDU2SensorTempHumidityStatusTempStatus
+      oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.9
+      type: gauge
+      help: This OID reports the current state of the temperature probe
+      indexes:
+      - labelname: rPDU2SensorTempHumidityStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.2
+        type: gauge
+      - labels:
+        - rPDU2SensorTempHumidityStatusIndex
+        labelname: rPDU2SensorTempHumidityStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.10.2.2.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2SensorTempHumidityStatusIndex
+      enum_values:
+        1: notPresent
+        2: belowMin
+        3: belowLow
+        4: normal
+        5: aboveHigh
+        6: aboveMax
+    - name: rPDU2DeviceStatusApparentPower
+      oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.16
+      type: gauge
+      help: The apparent power consumption of the Rack PDU load in hundredths of kiloVoltAmps
+        (kVA)
+      indexes:
+      - labelname: rPDU2DeviceStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2DeviceStatusIndex
+        labelname: rPDU2DeviceStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.2
+        type: gauge
+      - labels: []
+        labelname: rPDU2DeviceStatusIndex
+    - name: rPDU2DeviceStatusPowerFactor
+      oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.17
+      type: gauge
+      help: The power factor of the Rack PDU load in hundredths
+      indexes:
+      - labelname: rPDU2DeviceStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2DeviceStatusIndex
+        labelname: rPDU2DeviceStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.2
+        type: gauge
+      - labels: []
+        labelname: rPDU2DeviceStatusIndex
+    - name: rPDU2DeviceStatusLoadState
+      oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.4
+      type: gauge
+      help: Indicates the present load status of the Rack PDU
+      indexes:
+      - labelname: rPDU2DeviceStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2DeviceStatusIndex
+        labelname: rPDU2DeviceStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.2
+        type: gauge
+      - labels: []
+        labelname: rPDU2DeviceStatusIndex
+      enum_values:
+        1: lowLoad
+        2: normal
+        3: nearOverload
+        4: overload
+        5: notsupported
+    - name: rPDU2DeviceStatusPower
+      oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.5
+      type: gauge
+      help: The power consumption of the Rack PDU load in hundredths of kilowatts
+      indexes:
+      - labelname: rPDU2DeviceStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2DeviceStatusIndex
+        labelname: rPDU2DeviceStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.2
+        type: gauge
+      - labels: []
+        labelname: rPDU2DeviceStatusIndex
+    - name: rPDU2DeviceStatusEnergy
+      oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.9
+      type: gauge
+      help: A user resettable energy meter measuring Rack PDU load energy consumption
+        in tenths of kilowatt-hours
+      indexes:
+      - labelname: rPDU2DeviceStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2DeviceStatusIndex
+        labelname: rPDU2DeviceStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.4.3.1.2
+        type: gauge
+      - labels: []
+        labelname: rPDU2DeviceStatusIndex
+    - name: rPDU2PhaseStatusLoadState
+      oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.4
+      type: gauge
+      help: Indicates the present load status of the Rack PDU phase being queried
+      indexes:
+      - labelname: rPDU2PhaseStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.3
+        type: gauge
+      - labels: []
+        labelname: rPDU2PhaseStatusIndex
+      enum_values:
+        1: lowLoad
+        2: normal
+        3: nearOverload
+        4: overload
+    - name: rPDU2PhaseStatusCurrent
+      oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.5
+      type: gauge
+      help: Indicates the current draw, in tenths of Amps, of the load on the Rack
+        PDU phase being queried
+      indexes:
+      - labelname: rPDU2PhaseStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.3
+        type: gauge
+      - labels: []
+        labelname: rPDU2PhaseStatusIndex
+    - name: rPDU2PhaseStatusVoltage
+      oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.6
+      type: gauge
+      help: Indicates the Voltage, in Volts, of the Rack PDU phase being queried
+      indexes:
+      - labelname: rPDU2PhaseStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.3
+        type: gauge
+      - labels: []
+        labelname: rPDU2PhaseStatusIndex
+    - name: rPDU2PhaseStatusPower
+      oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.7
+      type: gauge
+      help: Indicates the load power, in hundredths of kilowatts (kW), consumed on
+        the Rack PDU phase being queried
+      indexes:
+      - labelname: rPDU2PhaseStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.3
+        type: gauge
+      - labels: []
+        labelname: rPDU2PhaseStatusIndex
+    - name: rPDU2PhaseStatusApparentPower
+      oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.8
+      type: gauge
+      help: Indicates the load apparent power, in hundredths of kiloVoltAmps (kVA),
+        consumed on the Rack PDU phase being queried
+      indexes:
+      - labelname: rPDU2PhaseStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.3
+        type: gauge
+      - labels: []
+        labelname: rPDU2PhaseStatusIndex
+    - name: rPDU2PhaseStatusPowerFactor
+      oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.9
+      type: gauge
+      help: Indicates the load power factor, in hundredths, of the Rack PDU phase
+        being queried
+      indexes:
+      - labelname: rPDU2PhaseStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2PhaseStatusIndex
+        labelname: rPDU2PhaseStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.6.3.1.3
+        type: gauge
+      - labels: []
+        labelname: rPDU2PhaseStatusIndex
+    - name: rPDU2BankStatusLoadState
+      oid: 1.3.6.1.4.1.318.1.1.26.8.3.1.4
+      type: gauge
+      help: Indicates the present load status of the Rack PDU bank being queried
+      indexes:
+      - labelname: rPDU2BankStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2BankStatusIndex
+        labelname: rPDU2BankStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.8.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2BankStatusIndex
+        labelname: rPDU2BankStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.8.3.1.3
+        type: gauge
+      - labels: []
+        labelname: rPDU2BankStatusIndex
+      enum_values:
+        1: lowLoad
+        2: normal
+        3: nearOverload
+        4: overload
+    - name: rPDU2BankStatusCurrent
+      oid: 1.3.6.1.4.1.318.1.1.26.8.3.1.5
+      type: gauge
+      help: Indicates the current draw, in tenths of Amps, of the load on the Rack
+        PDU bank being queried
+      indexes:
+      - labelname: rPDU2BankStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2BankStatusIndex
+        labelname: rPDU2BankStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.8.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2BankStatusIndex
+        labelname: rPDU2BankStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.8.3.1.3
+        type: gauge
+      - labels: []
+        labelname: rPDU2BankStatusIndex
+    - name: rPDU2OutletSwitchedStatusState
+      oid: 1.3.6.1.4.1.318.1.1.26.9.2.3.1.5
+      type: gauge
+      help: Indicates the present switch state of the Rack PDU switched outlet being
+        queried
+      indexes:
+      - labelname: rPDU2OutletSwitchedStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletSwitchedStatusIndex
+        labelname: rPDU2OutletSwitchedStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.2.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletSwitchedStatusIndex
+        labelname: rPDU2OutletSwitchedStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.2.3.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2OutletSwitchedStatusIndex
+      enum_values:
+        1: 'off'
+        2: 'on'
+    - name: rPDU2OutletMeteredStatusEnergy
+      oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.11
+      type: gauge
+      help: A user resettable energy meter measuring Rack PDU load energy consumption
+        in tenths of kilowatt-hours
+      indexes:
+      - labelname: rPDU2OutletMeteredStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletMeteredStatusIndex
+        labelname: rPDU2OutletMeteredStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletMeteredStatusIndex
+        labelname: rPDU2OutletMeteredStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2OutletMeteredStatusIndex
+    - name: rPDU2OutletMeteredStatusState
+      oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.5
+      type: gauge
+      help: Indicates the present load status of the Rack PDU metered outlet being
+        queried
+      indexes:
+      - labelname: rPDU2OutletMeteredStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletMeteredStatusIndex
+        labelname: rPDU2OutletMeteredStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletMeteredStatusIndex
+        labelname: rPDU2OutletMeteredStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2OutletMeteredStatusIndex
+      enum_values:
+        1: lowLoad
+        2: normal
+        3: nearOverload
+        4: overload
+    - name: rPDU2OutletMeteredStatusCurrent
+      oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.6
+      type: gauge
+      help: Indicates the current draw, in tenths of Amps, of the load on the Rack
+        PDU outlet being queried
+      indexes:
+      - labelname: rPDU2OutletMeteredStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletMeteredStatusIndex
+        labelname: rPDU2OutletMeteredStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletMeteredStatusIndex
+        labelname: rPDU2OutletMeteredStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2OutletMeteredStatusIndex
+    - name: rPDU2OutletMeteredStatusPower
+      oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.7
+      type: gauge
+      help: Indicates the power draw of the load on the Rack PDU outlet being queried
+      indexes:
+      - labelname: rPDU2OutletMeteredStatusIndex
+        type: gauge
+      lookups:
+      - labels:
+        - rPDU2OutletMeteredStatusIndex
+        labelname: rPDU2OutletMeteredStatusModule
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.2
+        type: gauge
+      - labels:
+        - rPDU2OutletMeteredStatusIndex
+        labelname: rPDU2OutletMeteredStatusNumber
+        oid: 1.3.6.1.4.1.318.1.1.26.9.4.3.1.4
+        type: gauge
+      - labels: []
+        labelname: rPDU2OutletMeteredStatusIndex

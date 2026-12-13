@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: panduit_g5
+module: inventory
+mappings:
+  snmp_pdu_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        pdu_id: "1"
+      fields:
+        manufacturer: pdug5Manufacturer
+        model: pdug5PartNumber
+        serial_number: pdug5SerialNumber
+        firmware_version: pdug5FirmwareVersion
+        hw_rev: pdug5HWVersion
+        part_number: pdug5PartNumber
+        rating: pdug5Model
+        hostname: sysName
+      field_enums:
+        manufacturer: manufacturer
+
+  snmp_pdu_inlet_info:
+    join_info:
+      indexes: [pdug5IdentIndex]
+      fields:
+        pdu_id: pdug5IdentIndex
+        id: pdug5IdentIndex
+        input_type: pdug5InputType
+      field_enums:
+        input_type: input_type_panduit_g5
+
+  snmp_pdu_phase_info:
+    join_info:
+      indexes: [pdug5IdentIndex, pdug5InputPhaseIndex]
+      fields:
+        pdu_id: pdug5IdentIndex
+        inlet_id: pdug5IdentIndex
+        id: pdug5InputPhaseIndex
+        name: pdug5InputPhaseVoltageMeasType
+        rated_amps: pdug5InputPhaseCurrentRating
+      scales:
+        rated_amps: 0.01
+      field_enums:
+        name: phase_name_panduit_g5
+
+  snmp_pdu_breaker_info:
+    join_info:
+      indexes: [pdug5IdentIndex, pdug5GroupIndex]
+      fields:
+        pdu_id: pdug5IdentIndex
+        id: pdug5GroupIndex
+        name: pdug5GroupName
+        pole_type: pdug5GroupType
+        rated_amps: pdug5groupCurrentRating
+        outlet_count: pdug5GroupOutletCount
+        phase_id: pdug5GroupVoltageMeasType
+      scales:
+        rated_amps: 0.01
+      field_enums:
+        pole_type: pole_type_panduit_g5
+        phase_id: phase_id_panduit_g5
+      # 0 is an empty slot. 5-7 are line-to-line and are not one phase_id.
+      # Type 0 drops the series: groups 7-12 are not breakers.
+      ignore_values:
+        pole_type: ["0"]
+        phase_id: ["0", "5", "6", "7"]
+      omit_if_zero: [pole_type]
+
+  snmp_pdu_outlet_info:
+    join_info:
+      indexes: [pdug5IdentIndex, pdug5OutletIndex]
+      fields:
+        pdu_id: pdug5IdentIndex
+        id: pdug5OutletIndex
+        name: pdug5OutletName
+        receptacle: pdug5OutletType
+        rated_amps: pdug5OutletCurrentRating
+        breaker_id: pdug5OutletBranch
+        switchable: pdug5OutletControlSwitchable
+      # Rating is centiamps, the same 0.01 scale as pdug5groupCurrentRating.
+      # Slots 37-48 are type 0. Type 0 drops the series: they are not outlets.
+      # 0 is not a receptacle, breaker, or switchable flag.
+      scales:
+        rated_amps: 0.01
+      ignore_values:
+        receptacle: ["0"]
+        breaker_id: ["0"]
+        switchable: ["0"]
+      omit_if_zero: [receptacle]
+      field_enums:
+        receptacle: receptacle_panduit_g5
+        switchable: switchable

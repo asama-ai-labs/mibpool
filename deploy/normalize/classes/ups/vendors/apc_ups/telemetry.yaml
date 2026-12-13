@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: apc_ups
+module: telemetry
+# High-precision values (tenths) are preferred. Each coalesced metric joins the
+# upsHighPrec* scalar (scaled to whole units) with its upsAdv* twin; when the
+# agent has no high-precision object the extract copies the whole-unit value in.
+mappings:
+  snmp_ups_battery_status_info:
+    sources:
+      - metric: upsBasicBatteryStatus
+        enum: ups_battery_status_apc
+  # noBatteryNeedsReplacing(1) -> 0, batteryNeedsReplacing(2) -> 1.
+  snmp_ups_battery_replace_needed:
+    sources:
+      - metric: upsAdvBatteryReplaceIndicator
+        transforms: [{offset: -1}]
+  # TimeTicks (hundredths of a second). 4294967295 means not present.
+  snmp_ups_battery_runtime_seconds:
+    sources:
+      - metric: upsAdvBatteryRunTimeRemaining
+        transforms: [{scale: 0.01}]
+        omit_gt: 42949672
+  snmp_ups_on_battery_seconds:
+    sources:
+      - metric: upsBasicBatteryTimeOnBattery
+        transforms: [{scale: 0.01}]
+  snmp_ups_output_status_info:
+    sources:
+      - metric: upsBasicOutputStatus
+        enum: ups_output_status_apc
+  snmp_ups_output_power_watts:
+    sources:
+      - metric: upsAdvOutputActivePower
+        transforms: [{constant_label: {id: "1"}}]
+  # Tenths of VAC / Hz.
+  snmp_ups_bypass_voltage_volts:
+    sources:
+      - metric: upsHighPrecInputBypassVoltage
+        transforms: [{scale: 0.1, constant_label: {id: "1"}}]
+  snmp_ups_bypass_frequency_hertz:
+    sources:
+      - metric: upsHighPrecInputBypassFrequency
+        transforms: [{scale: 0.1}]
+  snmp_ups_self_test_status_info:
+    sources:
+      - metric: upsAdvTestDiagnosticsResults
+        enum: ups_test_result_apc
+  snmp_ups_battery_charge_percent:
+    join_info:
+      singleton: true
+      fields: {value: upsHighPrecBatteryCapacity, fallback: upsAdvBatteryCapacity}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_battery_temperature_celsius:
+    join_info:
+      singleton: true
+      fields: {value: upsHighPrecBatteryTemperature, fallback: upsAdvBatteryTemperature}
+      scales: {value: 0.1}
+      ignore_values: {fallback: ["255"]}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_battery_voltage_volts:
+    join_info:
+      singleton: true
+      fields: {value: upsHighPrecBatteryActualVoltage, fallback: upsAdvBatteryActualVoltage}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_battery_current_amperes:
+    join_info:
+      singleton: true
+      fields: {value: upsHighPrecBatteryCurrent, fallback: upsAdvBatteryCurrent}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_input_voltage_volts:
+    join_info:
+      singleton: true
+      constant_labels: {id: "1"}
+      fields: {value: upsHighPrecInputLineVoltage, fallback: upsAdvInputLineVoltage}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_input_frequency_hertz:
+    join_info:
+      singleton: true
+      fields: {value: upsHighPrecInputFrequency, fallback: upsAdvInputFrequency}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_output_voltage_volts:
+    join_info:
+      singleton: true
+      constant_labels: {id: "1"}
+      fields: {value: upsHighPrecOutputVoltage, fallback: upsAdvOutputVoltage}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_output_current_amperes:
+    join_info:
+      singleton: true
+      constant_labels: {id: "1"}
+      fields: {value: upsHighPrecOutputCurrent, fallback: upsAdvOutputCurrent}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_output_frequency_hertz:
+    join_info:
+      singleton: true
+      fields: {value: upsHighPrecOutputFrequency, fallback: upsAdvOutputFrequency}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_output_load_percent:
+    join_info:
+      singleton: true
+      constant_labels: {id: "1"}
+      fields: {value: upsHighPrecOutputLoad, fallback: upsAdvOutputLoad}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value
+  snmp_ups_load_percent:
+    join_info:
+      singleton: true
+      fields: {value: upsHighPrecOutputLoad, fallback: upsAdvOutputLoad}
+      scales: {value: 0.1}
+      extract: [{label: value, from: fallback, regex: "^(.+)$"}]
+      drop_labels: [fallback]
+      value_field: value

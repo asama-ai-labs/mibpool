@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: cisco
+module: telemetry
+# Written from the MIBs; not yet validated against a live device.
+# IF-MIB, EtherLike, HOST-RESOURCES and UCD mappings come from the shared file.
+include:
+  - common/standard_telemetry.yaml
+mappings:
+  # CISCO-PROCESS-MIB cpmCPUTotalTable. The vendor table replaces hrProcessorLoad,
+  # which IOS-XE does not implement.
+  snmp_switch_cpu_load:
+    sources:
+      - metric: cpmCPUTotal5minRev
+        labels:
+          id: cpmCPUTotalIndex
+
+  # cpmCPUMemoryUsed / Free are kilobytes.
+  snmp_switch_memory_used_bytes:
+    sources:
+      - metric: cpmCPUMemoryUsed
+        transforms:
+          - scale: 1024
+        labels:
+          id: cpmCPUTotalIndex
+
+  snmp_switch_memory_free_bytes:
+    sources:
+      - metric: cpmCPUMemoryFree
+        transforms:
+          - scale: 1024
+        labels:
+          id: cpmCPUTotalIndex
+
+  # CISCO-ENTITY-SENSOR-MIB: entSensorType 8 is celsius, value scaled by
+  # entSensorPrecision decimal digits (entSensorScale is units(9) for temperatures).
+  snmp_switch_temp_celsius:
+    sources:
+      - metric: entSensorValue
+        when:
+          metric: entSensorType
+          equals: "8"
+        transforms:
+          - decimal_digits_metric: entSensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+
+  # CISCO-ENTITY-FRU-CONTROL-MIB, indexed by entPhysicalIndex like the ENTITY inventory.
+  # The power table covers every powered FRU; keep powerSupply(6) entities.
+  snmp_switch_psu_health_info:
+    sources:
+      - metric: cefcFRUPowerOperStatus
+        when:
+          metric: entPhysicalClass
+          equals: "6"
+        enum: cefc_power
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+
+  snmp_switch_fan_health_info:
+    sources:
+      - metric: cefcFanTrayOperStatus
+        enum: cefc_fan
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+      # IOS-XE Catalyst reports fans in CISCO-ENVMON-MIB instead. Its index is not an
+      # entPhysicalIndex, so these ids do not join to snmp_switch_fan_info.
+      - metric: ciscoEnvMonFanState
+        enum: cisco_envmon
+        labels:
+          id: ciscoEnvMonFanStatusIndex
+          name: ciscoEnvMonFanStatusDescr

@@ -1,0 +1,151 @@
+# Synthetic supermicro telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# server_supermicro_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE fanRPM1 gauge
+fanRPM1{psuIndex="1"} 6368
+fanRPM1{psuIndex="2"} 0
+# TYPE fanRPM2 gauge
+fanRPM2{psuIndex="1"} 0
+fanRPM2{psuIndex="2"} 0
+# TYPE hddFwState gauge
+hddFwState{hddNumber="1"} 24
+hddFwState{hddNumber="2"} 20
+# TYPE inputCurrent gauge
+inputCurrent{inputCurrent="0.000000",psuIndex="2"} 1
+inputCurrent{inputCurrent="0.375000",psuIndex="1"} 1
+# TYPE inputPower gauge
+inputPower{psuIndex="1"} 86
+inputPower{psuIndex="2"} 0
+# TYPE inputVoltage gauge
+inputVoltage{inputVoltage="0",psuIndex="2"} 1
+inputVoltage{inputVoltage="230",psuIndex="1"} 1
+# TYPE lcThreshold gauge
+lcThreshold{lcThreshold="-7.000",sensorIDString="System Temp",sensorNumber="2"} 1
+lcThreshold{lcThreshold="0.000",sensorIDString="Chassis Intru",sensorNumber="30"} 1
+lcThreshold{lcThreshold="0.000",sensorIDString="PS1 Status",sensorNumber="31"} 1
+lcThreshold{lcThreshold="10.643",sensorIDString="12V",sensorNumber="20"} 1
+lcThreshold{lcThreshold="2.544",sensorIDString="VBAT",sensorNumber="22"} 1
+lcThreshold{lcThreshold="2.919",sensorIDString="3.3VCC",sensorNumber="21"} 1
+lcThreshold{lcThreshold="5.000",sensorIDString="CPU1 Temp",sensorNumber="1"} 1
+lcThreshold{lcThreshold="5.000",sensorIDString="M2NVMeSSD Temp",sensorNumber="3"} 1
+lcThreshold{lcThreshold="500.000",sensorIDString="FAN1",sensorNumber="10"} 1
+lcThreshold{lcThreshold="500.000",sensorIDString="FAN2",sensorNumber="11"} 1
+# TYPE lncThreshold gauge
+lncThreshold{lncThreshold="-5.000",sensorIDString="System Temp",sensorNumber="2"} 1
+lncThreshold{lncThreshold="0.000",sensorIDString="Chassis Intru",sensorNumber="30"} 1
+lncThreshold{lncThreshold="0.000",sensorIDString="PS1 Status",sensorNumber="31"} 1
+lncThreshold{lncThreshold="10.773",sensorIDString="12V",sensorNumber="20"} 1
+lncThreshold{lncThreshold="2.596",sensorIDString="VBAT",sensorNumber="22"} 1
+lncThreshold{lncThreshold="2.958",sensorIDString="3.3VCC",sensorNumber="21"} 1
+lncThreshold{lncThreshold="5.000",sensorIDString="CPU1 Temp",sensorNumber="1"} 1
+lncThreshold{lncThreshold="5.000",sensorIDString="M2NVMeSSD Temp",sensorNumber="3"} 1
+lncThreshold{lncThreshold="700.000",sensorIDString="FAN1",sensorNumber="10"} 1
+lncThreshold{lncThreshold="700.000",sensorIDString="FAN2",sensorNumber="11"} 1
+# TYPE lnrThreshold gauge
+lnrThreshold{lnrThreshold="-9.000",sensorIDString="System Temp",sensorNumber="2"} 1
+lnrThreshold{lnrThreshold="0.000",sensorIDString="Chassis Intru",sensorNumber="30"} 1
+lnrThreshold{lnrThreshold="0.000",sensorIDString="PS1 Status",sensorNumber="31"} 1
+lnrThreshold{lnrThreshold="10.497",sensorIDString="12V",sensorNumber="20"} 1
+lnrThreshold{lnrThreshold="2.492",sensorIDString="VBAT",sensorNumber="22"} 1
+lnrThreshold{lnrThreshold="2.880",sensorIDString="3.3VCC",sensorNumber="21"} 1
+lnrThreshold{lnrThreshold="300.000",sensorIDString="FAN1",sensorNumber="10"} 1
+lnrThreshold{lnrThreshold="300.000",sensorIDString="FAN2",sensorNumber="11"} 1
+lnrThreshold{lnrThreshold="5.000",sensorIDString="CPU1 Temp",sensorNumber="1"} 1
+lnrThreshold{lnrThreshold="5.000",sensorIDString="M2NVMeSSD Temp",sensorNumber="3"} 1
+# TYPE outputPower gauge
+outputPower{psuIndex="1"} 74
+outputPower{psuIndex="2"} 0
+# TYPE psuStatus gauge
+psuStatus{psuIndex="1"} 1
+psuStatus{psuIndex="2"} 0
+# TYPE sensorIDStringKind gauge
+sensorIDStringKind{sensorIDString="12V",sensorNumber="20"} 3
+sensorIDStringKind{sensorIDString="3.3VCC",sensorNumber="21"} 3
+sensorIDStringKind{sensorIDString="CPU1 Temp",sensorNumber="1"} 1
+sensorIDStringKind{sensorIDString="Chassis Intru",sensorNumber="30"} 5
+sensorIDStringKind{sensorIDString="FAN1",sensorNumber="10"} 2
+sensorIDStringKind{sensorIDString="FAN2",sensorNumber="11"} 2
+sensorIDStringKind{sensorIDString="M2NVMeSSD Temp",sensorNumber="3"} 1
+sensorIDStringKind{sensorIDString="PS1 Status",sensorNumber="31"} 4
+sensorIDStringKind{sensorIDString="System Temp",sensorNumber="2"} 1
+sensorIDStringKind{sensorIDString="VBAT",sensorNumber="22"} 3
+# TYPE sensorReading gauge
+sensorReading{sensorIDString="12V",sensorNumber="20",sensorReading="12.192"} 1
+sensorReading{sensorIDString="3.3VCC",sensorNumber="21",sensorReading="3.350"} 1
+sensorReading{sensorIDString="CPU1 Temp",sensorNumber="1",sensorReading="48.000"} 1
+sensorReading{sensorIDString="Chassis Intru",sensorNumber="30",sensorReading="1.000"} 1
+sensorReading{sensorIDString="FAN1",sensorNumber="10",sensorReading="8400.000"} 1
+sensorReading{sensorIDString="FAN2",sensorNumber="11",sensorReading="0.000"} 1
+sensorReading{sensorIDString="M2NVMeSSD Temp",sensorNumber="3",sensorReading="0.000"} 1
+sensorReading{sensorIDString="PS1 Status",sensorNumber="31",sensorReading="1.000"} 1
+sensorReading{sensorIDString="System Temp",sensorNumber="2",sensorReading="31.000"} 1
+sensorReading{sensorIDString="VBAT",sensorNumber="22",sensorReading="3.112"} 1
+# TYPE smHealthAllinoneStatus gauge
+smHealthAllinoneStatus 2
+# TYPE smHealthMonitorHighLimit gauge
+smHealthMonitorHighLimit{smHealthMonitorIndex="1",smHealthMonitorName="CPU Temperature"} 90
+smHealthMonitorHighLimit{smHealthMonitorIndex="2",smHealthMonitorName="Vcore"} 1950
+smHealthMonitorHighLimit{smHealthMonitorIndex="3",smHealthMonitorName="Fan5"} 0
+# TYPE smHealthMonitorLowLimit gauge
+smHealthMonitorLowLimit{smHealthMonitorIndex="1",smHealthMonitorName="CPU Temperature"} 0
+smHealthMonitorLowLimit{smHealthMonitorIndex="2",smHealthMonitorName="Vcore"} 1600
+smHealthMonitorLowLimit{smHealthMonitorIndex="3",smHealthMonitorName="Fan5"} 450
+# TYPE smHealthMonitorName gauge
+smHealthMonitorName{smHealthMonitorIndex="1",smHealthMonitorName="CPU Temperature"} 1
+smHealthMonitorName{smHealthMonitorIndex="2",smHealthMonitorName="Vcore"} 1
+smHealthMonitorName{smHealthMonitorIndex="3",smHealthMonitorName="Fan5"} 1
+# TYPE smHealthMonitorReading gauge
+smHealthMonitorReading{smHealthMonitorIndex="1",smHealthMonitorName="CPU Temperature"} 52
+smHealthMonitorReading{smHealthMonitorIndex="2",smHealthMonitorName="Vcore"} 1820
+smHealthMonitorReading{smHealthMonitorIndex="3",smHealthMonitorName="Fan5"} 0
+# TYPE smHealthMonitorStatus gauge
+smHealthMonitorStatus{smHealthMonitorIndex="1",smHealthMonitorName="CPU Temperature"} 0
+smHealthMonitorStatus{smHealthMonitorIndex="2",smHealthMonitorName="Vcore"} 0
+smHealthMonitorStatus{smHealthMonitorIndex="3",smHealthMonitorName="Fan5"} 2
+# TYPE smHealthMonitorType gauge
+smHealthMonitorType{smHealthMonitorIndex="1",smHealthMonitorName="CPU Temperature"} 2
+smHealthMonitorType{smHealthMonitorIndex="2",smHealthMonitorName="Vcore"} 1
+smHealthMonitorType{smHealthMonitorIndex="3",smHealthMonitorName="Fan5"} 0
+# TYPE temperature1 gauge
+temperature1{psuIndex="1"} 34
+temperature1{psuIndex="2"} 0
+# TYPE temperature2 gauge
+temperature2{psuIndex="1"} 41
+temperature2{psuIndex="2"} 0
+# TYPE ucThreshold gauge
+ucThreshold{sensorIDString="12V",sensorNumber="20",ucThreshold="13.123"} 1
+ucThreshold{sensorIDString="3.3VCC",sensorNumber="21",ucThreshold="3.603"} 1
+ucThreshold{sensorIDString="CPU1 Temp",sensorNumber="1",ucThreshold="100.000"} 1
+ucThreshold{sensorIDString="Chassis Intru",sensorNumber="30",ucThreshold="0.000"} 1
+ucThreshold{sensorIDString="FAN1",sensorNumber="10",ucThreshold="25400.000"} 1
+ucThreshold{sensorIDString="FAN2",sensorNumber="11",ucThreshold="25400.000"} 1
+ucThreshold{sensorIDString="M2NVMeSSD Temp",sensorNumber="3",ucThreshold="75.000"} 1
+ucThreshold{sensorIDString="PS1 Status",sensorNumber="31",ucThreshold="0.000"} 1
+ucThreshold{sensorIDString="System Temp",sensorNumber="2",ucThreshold="85.000"} 1
+ucThreshold{sensorIDString="VBAT",sensorNumber="22",ucThreshold="3.532"} 1
+# TYPE uncThreshold gauge
+uncThreshold{sensorIDString="12V",sensorNumber="20",uncThreshold="12.993"} 1
+uncThreshold{sensorIDString="3.3VCC",sensorNumber="21",uncThreshold="3.564"} 1
+uncThreshold{sensorIDString="CPU1 Temp",sensorNumber="1",uncThreshold="95.000"} 1
+uncThreshold{sensorIDString="Chassis Intru",sensorNumber="30",uncThreshold="0.000"} 1
+uncThreshold{sensorIDString="FAN1",sensorNumber="10",uncThreshold="25300.000"} 1
+uncThreshold{sensorIDString="FAN2",sensorNumber="11",uncThreshold="25300.000"} 1
+uncThreshold{sensorIDString="M2NVMeSSD Temp",sensorNumber="3",uncThreshold="70.000"} 1
+uncThreshold{sensorIDString="PS1 Status",sensorNumber="31",uncThreshold="0.000"} 1
+uncThreshold{sensorIDString="System Temp",sensorNumber="2",uncThreshold="80.000"} 1
+uncThreshold{sensorIDString="VBAT",sensorNumber="22",uncThreshold="3.480"} 1
+# TYPE unrThreshold gauge
+unrThreshold{sensorIDString="12V",sensorNumber="20",unrThreshold="13.269"} 1
+unrThreshold{sensorIDString="3.3VCC",sensorNumber="21",unrThreshold="3.642"} 1
+unrThreshold{sensorIDString="CPU1 Temp",sensorNumber="1",unrThreshold="100.000"} 1
+unrThreshold{sensorIDString="Chassis Intru",sensorNumber="30",unrThreshold="0.000"} 1
+unrThreshold{sensorIDString="FAN1",sensorNumber="10",unrThreshold="25500.000"} 1
+unrThreshold{sensorIDString="FAN2",sensorNumber="11",unrThreshold="25500.000"} 1
+unrThreshold{sensorIDString="M2NVMeSSD Temp",sensorNumber="3",unrThreshold="80.000"} 1
+unrThreshold{sensorIDString="PS1 Status",sensorNumber="31",unrThreshold="0.000"} 1
+unrThreshold{sensorIDString="System Temp",sensorNumber="2",unrThreshold="90.000"} 1
+unrThreshold{sensorIDString="VBAT",sensorNumber="22",unrThreshold="3.584"} 1
+# TYPE volName gauge
+volName{volName="os_mirror",volNumber="1"} 1
+# TYPE volState gauge
+volState{volName="os_mirror",volNumber="1"} 2

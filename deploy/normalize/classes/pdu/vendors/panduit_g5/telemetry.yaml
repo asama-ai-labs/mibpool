@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: panduit_g5
+module: telemetry
+mappings:
+  snmp_pdu_inlet_current_amperes:
+    sources:
+      - metric: pdug5InputTotalCurrent
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5IdentIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_inlet_power_watts:
+    sources:
+      - metric: pdug5InputPowerWatts
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5IdentIndex}
+  snmp_pdu_inlet_power_apparent_va:
+    sources:
+      - metric: pdug5InputPowerVA
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5IdentIndex}
+  snmp_pdu_inlet_power_reactive_var:
+    sources:
+      - metric: pdug5InputPowerVAR
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5IdentIndex}
+  snmp_pdu_inlet_power_factor:
+    sources:
+      - metric: pdug5InputPowerFactor
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5IdentIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_inlet_frequency_hertz:
+    sources:
+      - metric: pdug5InputFrequency
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5IdentIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_inlet_energy_kwh:
+    sources:
+      - metric: pdug5InputResettableEnergy
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5IdentIndex}
+        transforms: [{scale: 0.001}]
+  snmp_pdu_inlet_lifetime_energy_kwh:
+    sources:
+      - metric: pdug5InputTotalEnergy
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5IdentIndex}
+
+  snmp_pdu_phase_current_amperes:
+    sources:
+      - metric: pdug5InputPhaseCurrent
+        labels: {pdu_id: pdug5IdentIndex, inlet_id: pdug5IdentIndex, id: pdug5InputPhaseIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_phase_voltage_volts:
+    sources:
+      - metric: pdug5InputPhaseVoltage
+        labels: {pdu_id: pdug5IdentIndex, inlet_id: pdug5IdentIndex, id: pdug5InputPhaseIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_power_watts:
+    sources:
+      - metric: pdug5InputPhasePowerWatts
+        labels: {pdu_id: pdug5IdentIndex, inlet_id: pdug5IdentIndex, id: pdug5InputPhaseIndex}
+  snmp_pdu_phase_power_apparent_va:
+    sources:
+      - metric: pdug5InputPhasePowerVA
+        labels: {pdu_id: pdug5IdentIndex, inlet_id: pdug5IdentIndex, id: pdug5InputPhaseIndex}
+  snmp_pdu_phase_power_reactive_var:
+    sources:
+      - metric: pdug5InputPhasePowerVAR
+        labels: {pdu_id: pdug5IdentIndex, inlet_id: pdug5IdentIndex, id: pdug5InputPhaseIndex}
+  snmp_pdu_phase_power_factor:
+    sources:
+      - metric: pdug5InputPhasePowerFactor
+        labels: {pdu_id: pdug5IdentIndex, inlet_id: pdug5IdentIndex, id: pdug5InputPhaseIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_phase_energy_kwh:
+    sources:
+      - metric: pdug5InputPhasePowerWattHour
+        labels: {pdu_id: pdug5IdentIndex, inlet_id: pdug5IdentIndex, id: pdug5InputPhaseIndex}
+        transforms: [{scale: 0.001}]
+
+  snmp_pdu_breaker_current_amperes:
+    sources:
+      - metric: pdug5GroupCurrent
+        when: {metric: pdug5GroupType, not_equals: "0"}
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5GroupIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_breaker_voltage_volts:
+    sources:
+      - metric: pdug5GroupVoltage
+        when: {metric: pdug5GroupType, not_equals: "0"}
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5GroupIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_power_watts:
+    sources:
+      - metric: pdug5GroupPowerWatts
+        when: {metric: pdug5GroupType, not_equals: "0"}
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5GroupIndex}
+  snmp_pdu_breaker_power_apparent_va:
+    sources:
+      - metric: pdug5GroupPowerVA
+        when: {metric: pdug5GroupType, not_equals: "0"}
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5GroupIndex}
+  snmp_pdu_breaker_power_reactive_var:
+    sources:
+      - metric: pdug5GroupPowerVAR
+        when: {metric: pdug5GroupType, not_equals: "0"}
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5GroupIndex}
+  snmp_pdu_breaker_power_factor:
+    sources:
+      - metric: pdug5GroupPowerFactor
+        when: {metric: pdug5GroupType, not_equals: "0"}
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5GroupIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_breaker_energy_kwh:
+    sources:
+      - metric: pdug5GroupPowerWattHour
+        when: {metric: pdug5GroupType, not_equals: "0"}
+        labels: {pdu_id: pdug5IdentIndex, id: pdug5GroupIndex}
+        transforms: [{scale: 0.001}]
+
+  snmp_pdu_breaker_state_info:
+    join_info:
+      indexes: [pdug5IdentIndex, pdug5GroupIndex]
+      fields:
+        pdu_id: pdug5IdentIndex
+        id: pdug5GroupIndex
+        status: pdug5GroupBreakerStatus
+      # 0 is not in the MIB enum. Those rows are the empty slots (group type 0).
+      omit_if_zero: [status]
+      field_enums:
+        status: breaker_state_panduit_g5
+
+  snmp_pdu_outlet_power_info:
+    join_info:
+      indexes: [pdug5IdentIndex, pdug5OutletIndex]
+      fields:
+        pdu_id: pdug5IdentIndex
+        id: pdug5OutletIndex
+        status: pdug5OutletControlStatus
+      # 0 is not in the MIB enum. Those rows are the empty outlet slots.
+      omit_if_zero: [status]
+      field_enums:
+        status: outlet_power_panduit_g5

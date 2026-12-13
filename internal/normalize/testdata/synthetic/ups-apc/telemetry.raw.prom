@@ -1,0 +1,67 @@
+# Synthetic APC telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# ups_apc_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="ups_apc_telemetry",vendor="apc_ups"} 0.000867042
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="ups_apc_telemetry"} 0.000485584
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="ups_apc_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="ups_apc_telemetry"} 2
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="ups_apc_telemetry"} 26
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="ups_apc_telemetry"} 0.000418834
+# TYPE upsAdvBatteryActualVoltage gauge
+upsAdvBatteryActualVoltage 54
+# TYPE upsAdvBatteryCapacity gauge
+upsAdvBatteryCapacity 87
+# TYPE upsAdvBatteryCurrent gauge
+upsAdvBatteryCurrent 0
+# TYPE upsAdvBatteryReplaceIndicator gauge
+upsAdvBatteryReplaceIndicator 2
+# TYPE upsAdvBatteryRunTimeRemaining gauge
+upsAdvBatteryRunTimeRemaining 162000
+# TYPE upsAdvBatteryTemperature gauge
+upsAdvBatteryTemperature 26
+# TYPE upsAdvInputFrequency gauge
+upsAdvInputFrequency 50
+# TYPE upsAdvInputLineVoltage gauge
+upsAdvInputLineVoltage 238
+# TYPE upsAdvOutputActivePower gauge
+upsAdvOutputActivePower 1380
+# TYPE upsAdvOutputCurrent gauge
+upsAdvOutputCurrent 6
+# TYPE upsAdvOutputFrequency gauge
+upsAdvOutputFrequency 50
+# TYPE upsAdvOutputLoad gauge
+upsAdvOutputLoad 52
+# TYPE upsAdvOutputVoltage gauge
+upsAdvOutputVoltage 230
+# TYPE upsAdvTestDiagnosticsResults gauge
+upsAdvTestDiagnosticsResults 2
+# TYPE upsBasicBatteryStatus gauge
+upsBasicBatteryStatus 3
+# TYPE upsBasicBatteryTimeOnBattery gauge
+upsBasicBatteryTimeOnBattery 0
+# TYPE upsBasicOutputStatus gauge
+upsBasicOutputStatus 12
+# TYPE upsHighPrecBatteryActualVoltage gauge
+upsHighPrecBatteryActualVoltage 545
+# TYPE upsHighPrecBatteryCapacity gauge
+upsHighPrecBatteryCapacity 873
+# TYPE upsHighPrecBatteryCurrent gauge
+upsHighPrecBatteryCurrent 0
+# TYPE upsHighPrecBatteryTemperature gauge
+upsHighPrecBatteryTemperature 263
+# TYPE upsHighPrecInputFrequency gauge
+upsHighPrecInputFrequency 499
+# TYPE upsHighPrecInputLineVoltage gauge
+upsHighPrecInputLineVoltage 2381
+# TYPE upsHighPrecOutputCurrent gauge
+upsHighPrecOutputCurrent 64
+# TYPE upsHighPrecOutputFrequency gauge
+upsHighPrecOutputFrequency 500
+# TYPE upsHighPrecOutputLoad gauge
+upsHighPrecOutputLoad 523

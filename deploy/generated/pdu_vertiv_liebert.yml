@@ -1,0 +1,718 @@
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  pdu_vertiv_liebert_pdu_inventory:
+    walk:
+    - 1.3.6.1.2.1.1
+    - 1.3.6.1.4.1.476.1.42.3.8.20.1.10
+    - 1.3.6.1.4.1.476.1.42.3.8.20.1.45
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.15
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.20
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.25
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.30
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.35
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.55
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.60
+    - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.15
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.20
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.55
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.60
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.75
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.8
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.10
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.25
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.40
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.45
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.50
+    - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.10
+    - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.15
+    - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.20
+    metrics:
+    - name: sysDescr
+      oid: 1.3.6.1.2.1.1.1
+      type: DisplayString
+      help: A textual description of the entity
+    - name: sysObjectID
+      oid: 1.3.6.1.2.1.1.2
+      type: OctetString
+      help: The vendor's authoritative identification of the network management subsystem
+        contained in the entity
+    - name: sysUpTime
+      oid: 1.3.6.1.2.1.1.3
+      type: gauge
+      help: The time (in hundredths of a second) since the network management portion
+        of the system was last re-initialized.
+    - name: sysContact
+      oid: 1.3.6.1.2.1.1.4
+      type: DisplayString
+      help: The textual identification of the contact person for this managed node,
+        together with information on how to contact this person.
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., `telephone closet, 3rd floor').
+    - name: sysServices
+      oid: 1.3.6.1.2.1.1.7
+      type: gauge
+      help: A value which indicates the set of services that this entity primarily
+        offers
+    - name: sysORLastChange
+      oid: 1.3.6.1.2.1.1.8
+      type: gauge
+      help: The value of sysUpTime at the time of the most recent change in state
+        or value of any instance of sysORID.
+    - name: sysORIndex
+      oid: 1.3.6.1.2.1.1.9.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORID
+      oid: 1.3.6.1.2.1.1.9.1.2
+      type: OctetString
+      help: An authoritative identification of a capabilities statement with respect
+        to various MIB modules supported by the local SNMP application acting as a
+        command responder.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORDescr
+      oid: 1.3.6.1.2.1.1.9.1.3
+      type: DisplayString
+      help: A textual description of the capabilities identified by the corresponding
+        instance of sysORID.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORUpTime
+      oid: 1.3.6.1.2.1.1.9.1.4
+      type: gauge
+      help: The value of sysUpTime at the time this conceptual row was last instantiated.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: lgpPduEntryUsrLabel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.20.1.10
+      type: DisplayString
+      help: This is a user assigned label representing the PDU.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+    - name: lgpPduEntrySerialNumber
+      oid: 1.3.6.1.4.1.476.1.42.3.8.20.1.45
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+    - name: lgpPduPsEntrySysAssignLabel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.15
+      type: DisplayString
+      help: System assigned identifier for this power source
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsEntryModel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.20
+      type: DisplayString
+      help: This is the model name (identifier) of the power supply.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsEntryWiringType
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.25
+      type: gauge
+      help: The PDU's power supply physical wiring type
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+      enum_values:
+        0: not-specified
+        1: single-phase-3-wire-L1-N-PE
+        2: two-phase-3-wire-L1-L2-PE
+        3: three-phase-4-wire-L1-L2-L3-PE
+        4: three-phase-5-wire-L1-L2-L3-N-PE
+        5: two-phase-4-wire-L1-L2-N-PE
+    - name: lgpPduPsEntryEpInputRated
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.30
+      type: gauge
+      help: Rated Input Line Voltage for the power source (i.e
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsEntryEcInputRated
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.35
+      type: gauge
+      help: This is the rated input line current for the module (it is NOT the measured
+        current).
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsEntrySerialNum
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.55
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsEntryFirmwareVersion
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.60
+      type: DisplayString
+      help: This is the version of the firmware installed on the PDU's power supply.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsLineEntryLine
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.40.1.15
+      type: gauge
+      help: The line number (phase) that the measurement represents for all measurements
+        in a given row of the table
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+      - labelname: lgpPduPsLineEntryIndex
+        type: gauge
+      enum_values:
+        1: phase1
+        2: phase2
+        3: phase3
+    - name: lgpPduRbEntrySysAssignLabel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.20
+      type: DisplayString
+      help: System assigned identifier for this receptacle branch
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryLineSource
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.55
+      type: gauge
+      help: This represents the line source that is supplying power to this receptacle
+        branch
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      enum_values:
+        0: not-specified
+        1: line-1-neutral
+        2: line-2-neutral
+        3: line-3-neutral
+        4: line-1-line-2
+        5: line-2-line-3
+        6: line-3-line-1
+        7: line-1-line-2-and-line-1-neutral
+        8: line-2-line-3-and-line-2-neutral
+        9: line-3-line-1-and-line-3-neutral
+        10: unknown-line-neutral
+        11: unknown-line-line
+    - name: lgpPduRbEntryRcpCount
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.60
+      type: gauge
+      help: The number of receptacles on this receptacle branch.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryEcRated
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.75
+      type: gauge
+      help: This is the rated input line current for the module (it is NOT the measured
+        current).
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryUsrLabel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.8
+      type: DisplayString
+      help: A user assigned label representing the receptacle branch.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryUsrLabel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.10
+      type: DisplayString
+      help: User assigned label for this receptacle.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntrySysAssignLabel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.25
+      type: DisplayString
+      help: System assigned identifier representing the receptacle
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryType
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.40
+      type: gauge
+      help: The type or form of receptacle
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+      enum_values:
+        0: not-specified
+        1: nema-5-20R-20-Amp
+        2: iec-C13-sheet-F-10-Amp
+        3: iec-C19-sheet-J-16-Amp
+        7: cee-7-type-E-schuko
+        8: nema-L6-30R-30-Amp
+    - name: lgpPduRcpEntryLineSource
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.45
+      type: gauge
+      help: This represents the line source that is supplying power to this receptacle
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+      enum_values:
+        0: not-specified
+        1: line-1-N
+        2: line-2-N
+        3: line-3-N
+        4: line-1-line-2
+        5: line-2-line-3
+        6: line-3-line-1
+        7: unknown-line-neutral
+        8: unknown-line-line
+    - name: lgpPduRcpEntryCapabilities
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.50
+      type: gauge
+      help: Receptacle capabilities describes what an individual receptacle is capable
+        of
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+      enum_values:
+        0: not-specified
+        1: no-optional-capabilities
+        2: measurement-only
+        3: measurement-and-control
+        4: control-only
+        5: current-measurement-only
+        6: current-measurement-and-control
+    - name: lgpPduAuxMeasType
+      oid: 1.3.6.1.4.1.476.1.42.3.8.60.15.1.10
+      type: gauge
+      help: not-specified The type of measurement is unknown
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorMeasurementIndex
+        type: gauge
+      enum_values:
+        0: not-specified
+        1: temperature
+        2: humidity
+        3: door-closure
+        4: contact-closure
+        5: differential-pressure
+        6: leak-detection
+    - name: lgpPduAuxMeasSensorSysAssignLabel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.60.15.1.15
+      type: DisplayString
+      help: Label assigned to the auxiliary sensor at runtime by the system
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorMeasurementIndex
+        type: gauge
+    - name: lgpPduAuxMeasUsrLabel
+      oid: 1.3.6.1.4.1.476.1.42.3.8.60.15.1.20
+      type: DisplayString
+      help: User assigned auxiliary sensor measurement label.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorMeasurementIndex
+        type: gauge
+  pdu_vertiv_liebert_pdu_telemetry:
+    walk:
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.50
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.65
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.90
+    - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.95
+    - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.19
+    - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.22
+    - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.63
+    - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.65
+    - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.67
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.100
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.115
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.120
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.125
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.130
+    - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.85
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.210
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.56
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.61
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.65
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.70
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.75
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.80
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.85
+    - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.95
+    - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.10
+    - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.70
+    - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.95
+    metrics:
+    - name: lgpPduPsEntryEnergyAccum
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.50
+      type: gauge
+      help: Total accumulated energy, measured at the power source input, since the
+        last energy reset
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsEntryPwrTotal
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.65
+      type: gauge
+      help: Total input power for this power supply
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsEntryApTotal
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.90
+      type: gauge
+      help: Total Apparent power for this power supply
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsEntryPfTotal
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.20.1.95
+      type: gauge
+      help: Total power factor, which is real power/apparent power for all phases
+        combined
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+    - name: lgpPduPsLineEntryEpLNTenths
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.40.1.19
+      type: gauge
+      help: Alternating Current RMS Line to Neutral Electrical Potential measurement
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+      - labelname: lgpPduPsLineEntryIndex
+        type: gauge
+    - name: lgpPduPsLineEntryEcHundredths
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.40.1.22
+      type: gauge
+      help: Total input line-to-neutral electrical current
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+      - labelname: lgpPduPsLineEntryIndex
+        type: gauge
+    - name: lgpPduPsLineEntryPwrLN
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.40.1.63
+      type: gauge
+      help: The line-to-neutral measurement of the Real Power (Watts)
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+      - labelname: lgpPduPsLineEntryIndex
+        type: gauge
+    - name: lgpPduPsLineEntryApLN
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.40.1.65
+      type: gauge
+      help: The line-to-neutral measurement of the Apparent Power (VA)
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+      - labelname: lgpPduPsLineEntryIndex
+        type: gauge
+    - name: lgpPduPsLineEntryPfLN
+      oid: 1.3.6.1.4.1.476.1.42.3.8.30.40.1.67
+      type: gauge
+      help: The line-to-neutral measurement of the Power Factor of the power source
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduPsEntryIndex
+        type: gauge
+      - labelname: lgpPduPsLineEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryEpLNTenths
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.100
+      type: gauge
+      help: The line-to-neutral measurement of the Electrical Potential measured in
+        Volts RMS (Root Mean Squared).
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryPwr
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.115
+      type: gauge
+      help: The line-to-neutral measurement of the Real Power (Wattage)
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryAp
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.120
+      type: gauge
+      help: The line-to-neutral measurement of the Apparent Power (VA)
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryPf
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.125
+      type: gauge
+      help: The line-to-neutral measurement of the Power Factor of the receptacle
+        branches' input.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryEcHundredths
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.130
+      type: gauge
+      help: The line-to-neutral measurement of the Electrical Current measured in
+        Amperes RMS (Root Mean Squared).
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRbEntryEnergyAccum
+      oid: 1.3.6.1.4.1.476.1.42.3.8.40.20.1.85
+      type: gauge
+      help: Total accumulated energy, measured at the receptacle branch input, since
+        the last energy reset
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryOperationCondition
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.210
+      type: gauge
+      help: Receptacle Operating Condition - indicates the condition of the receptacle
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+      enum_values:
+        1: normalOperation
+        2: normalWithWarning
+        3: normalWithAlarm
+        4: abnormal
+    - name: lgpPduRcpEntryEpTenths
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.56
+      type: gauge
+      help: Voltage being delivered to the load attached to the receptacle
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryEcHundredths
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.61
+      type: gauge
+      help: Current (amperage) being delivered to the load attached to the receptacle
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryPwrOut
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.65
+      type: gauge
+      help: Real Power (watts) being delivered to the load attached to the receptacle.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryApOut
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.70
+      type: gauge
+      help: Apparent Power (volt-amps) being delivered to the load attached to the
+        receptacle.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryPf
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.75
+      type: gauge
+      help: Receptacle Power Factor, which is the ratio of real power to apparent
+        power (i.e
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryFreq
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.80
+      type: gauge
+      help: The measured line frequency being delivered to the load attached to the
+        receptacle.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryEnergyAccum
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.85
+      type: gauge
+      help: Total accumulated energy, measured at the module input, since the last
+        energy reset
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+    - name: lgpPduRcpEntryPwrState
+      oid: 1.3.6.1.4.1.476.1.42.3.8.50.20.1.95
+      type: gauge
+      help: unknown The current power state is unknown
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduRbEntryIndex
+        type: gauge
+      - labelname: lgpPduRcpEntryIndex
+        type: gauge
+      enum_values:
+        0: unknown
+        1: 'off'
+        2: 'on'
+        3: off-pending-on-delay
+    - name: lgpPduAuxMeasTempDegC
+      oid: 1.3.6.1.4.1.476.1.42.3.8.60.15.1.70
+      type: gauge
+      help: Temperature measured at the temperature sensor reported in degrees Celsius.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorMeasurementIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPduEntryIndex
+        - lgpPduAuxMeasSensorIndex
+        - lgpPduAuxMeasSensorMeasurementIndex
+        labelname: lgpPduAuxMeasType
+        oid: 1.3.6.1.4.1.476.1.42.3.8.60.15.1.10
+        type: gauge
+    - name: lgpPduAuxMeasHum
+      oid: 1.3.6.1.4.1.476.1.42.3.8.60.15.1.95
+      type: gauge
+      help: Relative Humidity measured at the humidity sensor.
+      indexes:
+      - labelname: lgpPduEntryIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorIndex
+        type: gauge
+      - labelname: lgpPduAuxMeasSensorMeasurementIndex
+        type: gauge
+      lookups:
+      - labels:
+        - lgpPduEntryIndex
+        - lgpPduAuxMeasSensorIndex
+        - lgpPduAuxMeasSensorMeasurementIndex
+        labelname: lgpPduAuxMeasType
+        oid: 1.3.6.1.4.1.476.1.42.3.8.60.15.1.10
+        type: gauge

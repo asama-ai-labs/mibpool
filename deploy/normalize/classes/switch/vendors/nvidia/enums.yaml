@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # MELLANOX-ENTITY-STATE-MIB ModuleStateType (mellanoxEntStateModuleCurrentState, Onyx)
+  mlnx_module_state:
+    "1": OK          # ok
+    "2": Critical    # disabled
+    "3": Warning     # reset
+    "4": NotPresent  # missing
+    "5": Critical    # criticalFault
+    "6": Warning     # nonCriticalFault
+    "7": Unknown     # unknown
+  # ENTITY-SENSOR-MIB EntitySensorStatus. Cumulus attaches a sensor row to each power
+  # supply and fan entity and reports their state here.
+  entity_sensor_status:
+    "1": OK          # ok
+    "2": Unknown     # unavailable
+    "3": Critical    # nonoperational

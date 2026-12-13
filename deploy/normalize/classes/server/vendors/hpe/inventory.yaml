@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: hpe
+module: inventory
+mappings:
+  snmp_server_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: HPE
+      fields:
+        model: cpqSiProductName
+        serial_number: cpqSiSysSerialNum
+        sku: cpqSiSysProductId
+
+  snmp_server_bios_info:
+    join_info:
+      singleton: true
+      fields:
+        version: cpqSeSysRomVer
+
+  snmp_server_bmc_info:
+    sources:
+      - metric: cpqHoFwVerVersion
+        when:
+          label: cpqHoFwVerDisplayName
+          contains: iLO
+        labels:
+          firmware_version: cpqHoFwVerVersion
+
+  snmp_server_firmware_info:
+    join_info:
+      indexes: [cpqHoFwVerIndex]
+      fields:
+        component: cpqHoFwVerDisplayName
+        firmware_version: cpqHoFwVerVersion
+
+  snmp_server_processor_info:
+    join_info:
+      indexes: [cpqSeCpuUnitIndex]
+      fields:
+        id: cpqSeCpuUnitIndex
+        model: cpqSeCpuName
+        total_cores: cpqSeCpuCore
+        total_threads: cpqSeCPUCoreMaxThreads
+        speed_mhz: cpqSeCPUMaxSpeed
+        socket: cpqSeCpuSocketNumber
+
+  snmp_server_memory_info:
+    join_info:
+      indexes: [cpqHeResMem2Module]
+      scales:
+        capacity_mib: 0.0009765625
+      omit_if_zero: [capacity_mib]
+      fields:
+        id: cpqHeResMem2Module
+        slot: cpqHeResMem2ModuleHwLocation
+        capacity_mib: cpqHeResMem2ModuleSize
+        manufacturer: cpqHeResMem2ModuleManufacturer
+        part_number: cpqHeResMem2ModulePartNo
+        serial_number: cpqHeResMem2ModuleSerialNo
+        speed_mhz: cpqHeResMem2ModuleFrequency
+        max_speed_mhz: cpqHeResMem2ModuleFrequency
+
+  snmp_server_network_adapter_info:
+    join_info:
+      indexes: [cpqNicIfPhysAdapterIndex]
+      fields:
+        id: cpqNicIfPhysAdapterIndex
+        model: cpqNicIfPhysAdapterName
+        mac_address: cpqNicIfPhysAdapterMACAddress
+        pci_location: cpqNicIfPhysAdapterPciLocation
+
+  snmp_server_storage_controller_info:
+    join_info:
+      indexes: [cpqDaAccelCntlrIndex]
+      fields:
+        id: cpqDaAccelCntlrIndex
+        name: cpqDaAccelSerialNumber
+
+  snmp_server_storage_volume_info:
+    join_info:
+      indexes: [cpqDaLogDrvCntlrIndex, cpqDaLogDrvIndex]
+      scales:
+        capacity_bytes: 1048576
+      fields:
+        id: cpqDaLogDrvIndex
+        name: cpqDaLogDrvOsName
+        capacity_bytes: cpqDaLogDrvSize
+        raid_level: cpqDaLogDrvFaultTol
+
+  snmp_server_storage_enclosure_info:
+    join_info:
+      indexes: [cpqSsBoxCntlrIndex, cpqSsBoxBusIndex]
+      fields:
+        id: cpqSsBoxBusIndex
+        location: cpqSsBoxLocationString
+        model: cpqSsBoxModel
+        serial_number: cpqSsBoxSerialNumber
+        firmware_version: cpqSsBoxBackPlaneVersion
+
+  snmp_server_powersupply_info:
+    join_info:
+      indexes: [cpqHeFltTolPowerSupplyChassis, cpqHeFltTolPowerSupplyBay]
+      fields:
+        id: cpqHeFltTolPowerSupplyBay
+        name: cpqHeFltTolPowerSupplyName
+        capacity_watts: cpqHeFltTolPowerSupplyCapacityMaximum
+        serial_number: cpqHeFltTolPowerSupplySerialNumber
+        firmware_version: cpqHeFltTolPowerSupplyFirmwareRev
+
+  snmp_server_powersupply_power_capacity_watts:
+    sources:
+      - metric: cpqHeFltTolPowerSupplyCapacityMaximum
+        omit_zero: true
+        labels:
+          id: cpqHeFltTolPowerSupplyBay
+          chassis_id: cpqHeFltTolPowerSupplyChassis
+          name: cpqHeFltTolPowerSupplySerialNumber
+
+  snmp_server_drive_info:
+    join_info:
+      indexes: [cpqDaPhyDrvCntlrIndex, cpqDaPhyDrvIndex]
+      scales:
+        capacity_bytes: 1048576
+      fields:
+        id: cpqDaPhyDrvIndex
+        model: cpqDaPhyDrvModel
+        serial_number: cpqDaPhyDrvSerialNum
+        capacity_bytes: cpqDaPhyDrvSize
+        media_type: cpqDaPhyDrvMediaType

@@ -1,0 +1,183 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: netapp
+module: telemetry
+# Written from the MIBs; not yet validated against a live device.
+#
+# Capacity comes from dfTable's 64-bit KB columns (KB x 1024 = bytes). dfFileSys is
+# "aggr1" for an aggregate and "/vol/<name>/" for a volume; ".snapshot" rows are the
+# snapshot reserve and are left out. Pool id is the aggregate or volume name, the
+# same key aggrTable and volTable use; volumes also carry svm.
+mappings:
+  snmp_storage_system_health_info:
+    sources:
+      - metric: miscGlobalStatus
+        enum: storage_netapp_global_status
+
+  snmp_storage_node_health_info:
+    sources:
+      - metric: cDOTMiscGlobalStatus
+        enum: storage_netapp_global_status
+        labels:
+          id: cDOTMiscNodeName
+
+  # nodeHealth: false(0) / true(1).
+  snmp_storage_node_cluster_connected:
+    sources:
+      - metric: nodeHealth
+        labels:
+          id: nodeName
+
+  # TimeTicks: snmp_exporter reports hundredths of a second.
+  snmp_storage_node_uptime_seconds:
+    sources:
+      - metric: nodeUptime
+        transforms:
+          - scale: 0.01
+        labels:
+          id: nodeName
+
+  # nodeEnvOverTemperature: no(1) / yes(2) -> 0 / 1.
+  snmp_storage_node_over_temperature:
+    sources:
+      - metric: nodeEnvOverTemperature
+        transforms:
+          - offset: -1
+        labels:
+          id: nodeName
+
+  snmp_storage_node_failed_fans:
+    sources:
+      - metric: nodeEnvFailedFanCount
+        labels:
+          id: nodeName
+
+  snmp_storage_node_failed_psus:
+    sources:
+      - metric: nodeEnvFailedPowerSupplyCount
+        labels:
+          id: nodeName
+
+  snmp_storage_battery_health_info:
+    sources:
+      - metric: nodeNvramBatteryStatus
+        enum: storage_netapp_battery_health
+        labels:
+          node_id: nodeName
+          state: nodeNvramBatteryStatus
+        label_enums:
+          state: storage_netapp_battery_state
+
+  snmp_storage_enclosure_health_info:
+    sources:
+      - metric: enclContactState
+        enum: storage_netapp_encl_health
+        labels:
+          id: enclIndex
+          name: enclChannelShelfAddr
+          state: enclContactState
+        label_enums:
+          state: storage_netapp_encl_state
+
+  snmp_storage_disks:
+    sources:
+      - metric: diskTotalCount
+        transforms:
+          - constant_label: {state: total}
+      - metric: diskActiveCount
+        transforms:
+          - constant_label: {state: active}
+      - metric: diskSpareCount
+        transforms:
+          - constant_label: {state: spare}
+      - metric: diskFailedCount
+        transforms:
+          - constant_label: {state: failed}
+      - metric: diskPrefailedCount
+        transforms:
+          - constant_label: {state: prefailed}
+      - metric: diskReconstructingCount
+        transforms:
+          - constant_label: {state: reconstructing}
+
+  # aggrState / volState are text (online, offline, restricted); aggrStatus and
+  # volStatus ("raid_dp, normal") are kept as status. A degraded RAID group shows in
+  # status and in snmp_storage_disks, not in health.
+  snmp_storage_pool_health_info:
+    sources:
+      - metric: aggrState
+        enum: storage_pool_state_health
+        labels:
+          id: aggrName
+          name: aggrName
+          state: aggrState
+          status: aggrStatus
+        transforms:
+          - constant_label: {type: aggregate}
+      - metric: volState
+        enum: storage_pool_state_health
+        labels:
+          id: volName
+          name: volName
+          svm: volVserver
+          state: volState
+          status: volStatus
+        transforms:
+          - constant_label: {type: volume}
+
+  snmp_storage_pool_capacity_bytes:
+    join_info: &df
+      indexes: [dfIndex]
+      fields:
+        fs: dfFileSys
+        svm: dfVserver
+        type: dfType
+        value: df64TotalKBytes
+      scales:
+        value: 1024
+      value_field: value
+      field_enums:
+        type: storage_netapp_df_type
+      omit_if_label_contains:
+        fs: .snapshot
+      extract:
+        - label: name
+          from: fs
+          regex: '^/vol/([^/]+)/?$'
+        - label: name
+          from: fs
+          regex: '^([^/]+)$'
+      label_templates:
+        id: "{name}"
+      drop_labels: [fs]
+
+  snmp_storage_pool_used_bytes:
+    join_info:
+      <<: *df
+      fields:
+        fs: dfFileSys
+        svm: dfVserver
+        type: dfType
+        value: df64UsedKBytes
+
+  snmp_storage_pool_available_bytes:
+    join_info:
+      <<: *df
+      fields:
+        fs: dfFileSys
+        svm: dfVserver
+        type: dfType
+        value: df64AvailKBytes
+
+  snmp_storage_read_bytes_total:
+    sources:
+      - metric: misc64DiskReadBytes
+        transforms:
+          - constant_label: {layer: disk}
+
+  snmp_storage_write_bytes_total:
+    sources:
+      - metric: misc64DiskWriteBytes
+        transforms:
+          - constant_label: {layer: disk}

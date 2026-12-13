@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+match:
+  any:
+    - product_name_regex: "ThinkSystem SR630 V2"
+overrides:
+  snmp_server_thermal_fan_speed_rpm:
+    sources:
+      - metric: fanSpeed
+        transforms:
+          - parse_percent: true
+          - multiply_metric: fanCritLimitLow
+            join_on: [fanIndex]
+        labels:
+          fan_name: fanDescr
+          id: fanIndex
+          chassis_id: fanIndex

@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Panduit PDU (.19536.16). Module names match panduit_pdu profile.yaml.
+# requires-manual-mib: PANDUIT-PDU-MIB.mib
+# Class prefix is pdu_; the vendor segment is panduit, not panduit_pdu.
+# Read-only: no outlet control, no threshold blocks, no access-control .15, no sensors .17.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  pdu_panduit_telemetry:
+    walk:
+      - 1.3.6.1.4.1.19536.16.1.2.2.1.1   # panduitPduStatus
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.1   # panduitPduInputCurrent
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.2   # panduitPduInputAppPower
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.3   # panduitPduInputAppPowerPercent
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.4   # panduitPduInputActPower
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.5   # panduitPduInputActPowerStatus
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.6   # panduitPduInputFrequency
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.7   # panduitPduInputReActPower
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.8   # panduitPduInputPowerFactor
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.9   # panduitPduInputEnergy
+      - 1.3.6.1.4.1.19536.16.1.3.2.1.10  # panduitPduInputLifetimeEnergy
+      - 1.3.6.1.4.1.19536.16.1.4.1.1.2   # panduitPduPhaseName
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.1   # panduitPduPhaseCurrent
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.4   # panduitPduPhaseVoltage
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.6   # panduitPduPhaseAppPower
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.8   # panduitPduPhaseActPower
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.9   # panduitPduPhaseActPowerStatus
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.10  # panduitPduPhaseFrequency
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.11  # panduitPduPhaseCurrentLoadPercent
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.12  # panduitPduPhaseReActPower
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.13  # panduitPduPhasePowerFactor
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.14  # panduitPduPhaseEnergy
+      - 1.3.6.1.4.1.19536.16.1.4.2.1.15  # panduitPduPhaseLifetimeEnergy
+      - 1.3.6.1.4.1.19536.16.1.5.1.1.2   # panduitPduGroupName
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.1   # panduitPduGroupCurrent
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.2   # panduitPduGroupCurrentStatus
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.3   # panduitPduGroupVoltage
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.4   # panduitPduGroupAppPower
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.5   # panduitPduGroupActPower
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.6   # panduitPduGroupFrequency
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.7   # panduitPduGroupCurrentLoadPercent
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.8   # panduitPduGroupReActPower
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.9   # panduitPduGroupPowerFactor
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.10  # panduitPduGroupEnergy
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.11  # panduitPduGroupLifetimeEnergy
+      - 1.3.6.1.4.1.19536.16.1.5.2.1.13  # panduitPduGroupBreakerState
+      - 1.3.6.1.4.1.19536.16.1.6.1.1.2   # panduitPduOutletName
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.1   # panduitPduOutletPowerState
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.2   # panduitPduOutletCurrent
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.3   # panduitPduOutletVoltage
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.4   # panduitPduOutletAppPower
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.5   # panduitPduOutletActPower
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.6   # panduitPduOutletActPowerStatus
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.7   # panduitPduOutletFrequency
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.8   # panduitPduOutletCurrentLoadPercent
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.9   # panduitPduOutletReActPower
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.10  # panduitPduOutletPowerFactor
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.11  # panduitPduOutletEnergy
+      - 1.3.6.1.4.1.19536.16.1.6.2.1.12  # panduitPduOutletLifetimeEnergy
+
+  pdu_panduit_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                    # system
+      - 1.3.6.1.4.1.19536.16.1.2.1.1.2   # panduitPduName
+      - 1.3.6.1.4.1.19536.16.1.2.1.1.3   # panduitPduManufacturer
+      - 1.3.6.1.4.1.19536.16.1.2.1.1.5   # panduitPduPartNumber
+      - 1.3.6.1.4.1.19536.16.1.2.1.1.6   # panduitPduSerialNum
+      - 1.3.6.1.4.1.19536.16.1.2.1.1.7   # panduitPduHwVersion
+      - 1.3.6.1.4.1.19536.16.1.2.1.1.8   # panduitPduNmcFwVersion
+      - 1.3.6.1.4.1.19536.16.1.3.1.1.1   # panduitPduInputType
+      - 1.3.6.1.4.1.19536.16.1.3.1.1.2   # panduitPduInputRating
+      - 1.3.6.1.4.1.19536.16.1.3.1.1.3   # panduitPduOutputVoltType
+      - 1.3.6.1.4.1.19536.16.1.4.1.1.2   # panduitPduPhaseName
+      - 1.3.6.1.4.1.19536.16.1.4.1.1.3   # panduitPduPhaseCurrentRating
+      - 1.3.6.1.4.1.19536.16.1.5.1.1.2   # panduitPduGroupName
+      - 1.3.6.1.4.1.19536.16.1.5.1.1.3   # panduitPduGroupType
+      - 1.3.6.1.4.1.19536.16.1.5.1.1.4   # panduitPduGroupBreakerRating
+      - 1.3.6.1.4.1.19536.16.1.5.1.1.5   # panduitPduGroupPhaseNumber
+      - 1.3.6.1.4.1.19536.16.1.5.1.1.6   # panduitPduGroupOutletCount
+      - 1.3.6.1.4.1.19536.16.1.6.1.1.2   # panduitPduOutletName
+      - 1.3.6.1.4.1.19536.16.1.6.1.1.3   # panduitPduOutletControllable
+      - 1.3.6.1.4.1.19536.16.1.6.1.1.4   # panduitPduOutletType
+      - 1.3.6.1.4.1.19536.16.1.6.1.1.5   # panduitPduOutletCurrentRating
+      - 1.3.6.1.4.1.19536.16.1.6.1.1.6   # panduitPduOutletPhaseNumber
+      - 1.3.6.1.4.1.19536.16.1.6.1.1.7   # panduitPduOutletGroupNumber

@@ -1,0 +1,72 @@
+# Synthetic powerscale inventory scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# storage_powerscale_inventory module. Replace with a sanitized capture once one is contributed.
+# TYPE chassisModel gauge
+chassisModel{chassisModel="F710-1U-Dual-512GB-2x1GE-2x100GE QSFP+-300TB SSD",chassisNumber="1"} 1
+# TYPE chassisSerialNumber gauge
+chassisSerialNumber{chassisNumber="1",chassisSerialNumber="JWXEB220400001"} 1
+# TYPE clusterGUID gauge
+clusterGUID{clusterGUID="000e1e8a4c0a3f2b9d5e7a1c2f4b6d8e9f01"} 1
+# TYPE clusterName gauge
+clusterName{clusterName="pscale"} 1
+# TYPE diskChassisNumber gauge
+diskChassisNumber{diskBay="1",diskChassisNumber="1",diskDeviceName="/dev/da1",diskFirmwareVersion="0102",diskLogicalNumber="0",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0001TQ8",diskStatus="HEALTHY"} 1
+diskChassisNumber{diskBay="2",diskChassisNumber="1",diskDeviceName="/dev/da2",diskFirmwareVersion="0102",diskLogicalNumber="1",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0002TQ8",diskStatus="SMARTFAIL"} 1
+diskChassisNumber{diskBay="3",diskChassisNumber="1",diskDeviceName="/dev/da3",diskFirmwareVersion="0102",diskLogicalNumber="2",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0003TQ8",diskStatus="DEAD"} 1
+diskChassisNumber{diskBay="4",diskChassisNumber="1",diskDeviceName="N/A",diskFirmwareVersion="",diskLogicalNumber="3",diskModel="",diskSerialNumber="",diskStatus="EMPTY"} 1
+# TYPE diskDeviceName gauge
+diskDeviceName{diskBay="1",diskChassisNumber="1",diskDeviceName="/dev/da1",diskFirmwareVersion="0102",diskLogicalNumber="0",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0001TQ8",diskStatus="HEALTHY"} 1
+diskDeviceName{diskBay="2",diskChassisNumber="1",diskDeviceName="/dev/da2",diskFirmwareVersion="0102",diskLogicalNumber="1",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0002TQ8",diskStatus="SMARTFAIL"} 1
+diskDeviceName{diskBay="3",diskChassisNumber="1",diskDeviceName="/dev/da3",diskFirmwareVersion="0102",diskLogicalNumber="2",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0003TQ8",diskStatus="DEAD"} 1
+diskDeviceName{diskBay="4",diskChassisNumber="1",diskDeviceName="N/A",diskFirmwareVersion="",diskLogicalNumber="3",diskModel="",diskSerialNumber="",diskStatus="EMPTY"} 1
+# TYPE diskFirmwareVersion gauge
+diskFirmwareVersion{diskBay="1",diskChassisNumber="1",diskDeviceName="/dev/da1",diskFirmwareVersion="0102",diskLogicalNumber="0",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0001TQ8",diskStatus="HEALTHY"} 1
+diskFirmwareVersion{diskBay="2",diskChassisNumber="1",diskDeviceName="/dev/da2",diskFirmwareVersion="0102",diskLogicalNumber="1",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0002TQ8",diskStatus="SMARTFAIL"} 1
+diskFirmwareVersion{diskBay="3",diskChassisNumber="1",diskDeviceName="/dev/da3",diskFirmwareVersion="0102",diskLogicalNumber="2",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0003TQ8",diskStatus="DEAD"} 1
+diskFirmwareVersion{diskBay="4",diskChassisNumber="1",diskDeviceName="N/A",diskFirmwareVersion="",diskLogicalNumber="3",diskModel="",diskSerialNumber="",diskStatus="EMPTY"} 1
+# TYPE diskLogicalNumber gauge
+diskLogicalNumber{diskBay="1",diskChassisNumber="1",diskDeviceName="/dev/da1",diskFirmwareVersion="0102",diskLogicalNumber="0",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0001TQ8",diskStatus="HEALTHY"} 0
+diskLogicalNumber{diskBay="2",diskChassisNumber="1",diskDeviceName="/dev/da2",diskFirmwareVersion="0102",diskLogicalNumber="1",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0002TQ8",diskStatus="SMARTFAIL"} 1
+diskLogicalNumber{diskBay="3",diskChassisNumber="1",diskDeviceName="/dev/da3",diskFirmwareVersion="0102",diskLogicalNumber="2",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0003TQ8",diskStatus="DEAD"} 2
+diskLogicalNumber{diskBay="4",diskChassisNumber="1",diskDeviceName="N/A",diskFirmwareVersion="",diskLogicalNumber="3",diskModel="",diskSerialNumber="",diskStatus="EMPTY"} 3
+# TYPE diskModel gauge
+diskModel{diskBay="1",diskChassisNumber="1",diskDeviceName="/dev/da1",diskFirmwareVersion="0102",diskLogicalNumber="0",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0001TQ8",diskStatus="HEALTHY"} 1
+diskModel{diskBay="2",diskChassisNumber="1",diskDeviceName="/dev/da2",diskFirmwareVersion="0102",diskLogicalNumber="1",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0002TQ8",diskStatus="SMARTFAIL"} 1
+diskModel{diskBay="3",diskChassisNumber="1",diskDeviceName="/dev/da3",diskFirmwareVersion="0102",diskLogicalNumber="2",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0003TQ8",diskStatus="DEAD"} 1
+diskModel{diskBay="4",diskChassisNumber="1",diskDeviceName="N/A",diskFirmwareVersion="",diskLogicalNumber="3",diskModel="",diskSerialNumber="",diskStatus="EMPTY"} 1
+# TYPE diskSerialNumber gauge
+diskSerialNumber{diskBay="1",diskChassisNumber="1",diskDeviceName="/dev/da1",diskFirmwareVersion="0102",diskLogicalNumber="0",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0001TQ8",diskStatus="HEALTHY"} 1
+diskSerialNumber{diskBay="2",diskChassisNumber="1",diskDeviceName="/dev/da2",diskFirmwareVersion="0102",diskLogicalNumber="1",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0002TQ8",diskStatus="SMARTFAIL"} 1
+diskSerialNumber{diskBay="3",diskChassisNumber="1",diskDeviceName="/dev/da3",diskFirmwareVersion="0102",diskLogicalNumber="2",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0003TQ8",diskStatus="DEAD"} 1
+diskSerialNumber{diskBay="4",diskChassisNumber="1",diskDeviceName="N/A",diskFirmwareVersion="",diskLogicalNumber="3",diskModel="",diskSerialNumber="",diskStatus="EMPTY"} 1
+# TYPE diskSizeBytes gauge
+diskSizeBytes{diskBay="1",diskChassisNumber="1",diskDeviceName="/dev/da1",diskFirmwareVersion="0102",diskLogicalNumber="0",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0001TQ8",diskStatus="HEALTHY"} 1.5362991415296e+13
+diskSizeBytes{diskBay="2",diskChassisNumber="1",diskDeviceName="/dev/da2",diskFirmwareVersion="0102",diskLogicalNumber="1",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0002TQ8",diskStatus="SMARTFAIL"} 1.5362991415296e+13
+diskSizeBytes{diskBay="3",diskChassisNumber="1",diskDeviceName="/dev/da3",diskFirmwareVersion="0102",diskLogicalNumber="2",diskModel="KPM6XRUG15T3",diskSerialNumber="X0R0A0003TQ8",diskStatus="DEAD"} 1.5362991415296e+13
+diskSizeBytes{diskBay="4",diskChassisNumber="1",diskDeviceName="N/A",diskFirmwareVersion="",diskLogicalNumber="3",diskModel="",diskSerialNumber="",diskStatus="EMPTY"} 0
+# TYPE nodeName gauge
+nodeName{nodeName="pscale-1"} 1
+# TYPE nodeType gauge
+nodeType 0
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="storage_powerscale_inventory"} 0.002250708
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="storage_powerscale_inventory"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="storage_powerscale_inventory"} 12
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="storage_powerscale_inventory"} 44
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="storage_powerscale_inventory"} 0.001991583
+# TYPE sysContact gauge
+sysContact{sysContact="storage@example.net"} 1
+# TYPE sysDescr gauge
+sysDescr{sysDescr="pscale-1 2147484001 Isilon OneFS v9.4.0.12"} 1
+# TYPE sysLocation gauge
+sysLocation{sysLocation="DC1 row 4 rack 12"} 1
+# TYPE sysName gauge
+sysName{sysName="pscale-1"} 1
+# TYPE sysObjectID gauge
+sysObjectID{sysObjectID="1.3.6.1.4.1.12325.1.1.2.1.1"} 1
+# TYPE sysUpTime gauge
+sysUpTime 1.23456789e+08

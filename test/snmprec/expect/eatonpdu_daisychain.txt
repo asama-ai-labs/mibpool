@@ -1,0 +1,13 @@
+inventory snmp_pdu_breaker_info 18
+inventory snmp_pdu_outlet_info 72
+inventory snmp_pdu_sensor_info 3
+inventory snmp_pdu_system_info 3
+module inventory pdu_eaton_pdu_inventory
+module telemetry pdu_eaton_pdu_telemetry
+telemetry snmp_pdu_breaker_current_amperes 18
+telemetry snmp_pdu_outlet_current_amperes 72
+telemetry snmp_pdu_outlet_power_info 72
+telemetry snmp_pdu_outlet_power_watts 72
+telemetry snmp_pdu_phase_power_watts 9
+telemetry snmp_pdu_sensor_humidity_ratio 1
+telemetry snmp_pdu_sensor_temperature_celsius 2

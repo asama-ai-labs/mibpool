@@ -1,0 +1,220 @@
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  ups_generic_inventory:
+    walk:
+    - 1.3.6.1.2.1.33.1.1
+    get:
+    - 1.3.6.1.2.1.1.5.0
+    - 1.3.6.1.2.1.1.6.0
+    - 1.3.6.1.2.1.33.1.9.5.0
+    - 1.3.6.1.2.1.33.1.9.6.0
+    metrics:
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., `telephone closet, 3rd floor').
+    - name: upsIdentManufacturer
+      oid: 1.3.6.1.2.1.33.1.1.1
+      type: DisplayString
+      help: The name of the UPS manufacturer.
+    - name: upsIdentModel
+      oid: 1.3.6.1.2.1.33.1.1.2
+      type: DisplayString
+      help: The UPS Model designation.
+    - name: upsIdentUPSSoftwareVersion
+      oid: 1.3.6.1.2.1.33.1.1.3
+      type: DisplayString
+      help: The UPS firmware/software version(s)
+    - name: upsIdentAgentSoftwareVersion
+      oid: 1.3.6.1.2.1.33.1.1.4
+      type: DisplayString
+      help: The UPS agent software version
+    - name: upsIdentName
+      oid: 1.3.6.1.2.1.33.1.1.5
+      type: DisplayString
+      help: A string identifying the UPS
+    - name: upsIdentAttachedDevices
+      oid: 1.3.6.1.2.1.33.1.1.6
+      type: DisplayString
+      help: A string identifying the devices attached to the output(s) of the UPS
+    - name: upsConfigOutputVA
+      oid: 1.3.6.1.2.1.33.1.9.5
+      type: gauge
+      help: The magnitude of the nominal Volt-Amp rating.
+    - name: upsConfigOutputPower
+      oid: 1.3.6.1.2.1.33.1.9.6
+      type: gauge
+      help: The magnitude of the nominal true power rating.
+  ups_generic_telemetry:
+    walk:
+    - 1.3.6.1.2.1.33.1.3.3.1.2
+    - 1.3.6.1.2.1.33.1.3.3.1.3
+    - 1.3.6.1.2.1.33.1.3.3.1.4
+    - 1.3.6.1.2.1.33.1.3.3.1.5
+    - 1.3.6.1.2.1.33.1.4.4.1.2
+    - 1.3.6.1.2.1.33.1.4.4.1.3
+    - 1.3.6.1.2.1.33.1.4.4.1.4
+    - 1.3.6.1.2.1.33.1.4.4.1.5
+    - 1.3.6.1.2.1.33.1.5.3.1.2
+    get:
+    - 1.3.6.1.2.1.33.1.2.1.0
+    - 1.3.6.1.2.1.33.1.2.2.0
+    - 1.3.6.1.2.1.33.1.2.3.0
+    - 1.3.6.1.2.1.33.1.2.4.0
+    - 1.3.6.1.2.1.33.1.2.5.0
+    - 1.3.6.1.2.1.33.1.2.6.0
+    - 1.3.6.1.2.1.33.1.2.7.0
+    - 1.3.6.1.2.1.33.1.4.1.0
+    - 1.3.6.1.2.1.33.1.4.2.0
+    - 1.3.6.1.2.1.33.1.5.1.0
+    - 1.3.6.1.2.1.33.1.6.1.0
+    - 1.3.6.1.2.1.33.1.7.3.0
+    metrics:
+    - name: upsBatteryStatus
+      oid: 1.3.6.1.2.1.33.1.2.1
+      type: gauge
+      help: The indication of the capacity remaining in the UPS system's batteries
+      enum_values:
+        1: unknown
+        2: batteryNormal
+        3: batteryLow
+        4: batteryDepleted
+    - name: upsSecondsOnBattery
+      oid: 1.3.6.1.2.1.33.1.2.2
+      type: gauge
+      help: If the unit is on battery power, the elapsed time since the UPS last switched
+        to battery power, or the time since the network management subsystem was last
+        restarted, whichever is less
+    - name: upsEstimatedMinutesRemaining
+      oid: 1.3.6.1.2.1.33.1.2.3
+      type: gauge
+      help: An estimate of the time to battery charge depletion under the present
+        load conditions if the utility power is off and remains off, or if it were
+        to be lost and remain off.
+    - name: upsEstimatedChargeRemaining
+      oid: 1.3.6.1.2.1.33.1.2.4
+      type: gauge
+      help: An estimate of the battery charge remaining expressed as a percent of
+        full charge.
+    - name: upsBatteryVoltage
+      oid: 1.3.6.1.2.1.33.1.2.5
+      type: gauge
+      help: The magnitude of the present battery voltage.
+    - name: upsBatteryCurrent
+      oid: 1.3.6.1.2.1.33.1.2.6
+      type: gauge
+      help: The present battery current.
+    - name: upsBatteryTemperature
+      oid: 1.3.6.1.2.1.33.1.2.7
+      type: gauge
+      help: The ambient temperature at or near the UPS Battery casing.
+    - name: upsInputFrequency
+      oid: 1.3.6.1.2.1.33.1.3.3.1.2
+      type: gauge
+      help: The present input frequency.
+      indexes:
+      - labelname: upsInputLineIndex
+        type: gauge
+    - name: upsInputVoltage
+      oid: 1.3.6.1.2.1.33.1.3.3.1.3
+      type: gauge
+      help: The magnitude of the present input voltage.
+      indexes:
+      - labelname: upsInputLineIndex
+        type: gauge
+    - name: upsInputCurrent
+      oid: 1.3.6.1.2.1.33.1.3.3.1.4
+      type: gauge
+      help: The magnitude of the present input current.
+      indexes:
+      - labelname: upsInputLineIndex
+        type: gauge
+    - name: upsInputTruePower
+      oid: 1.3.6.1.2.1.33.1.3.3.1.5
+      type: gauge
+      help: The magnitude of the present input true power.
+      indexes:
+      - labelname: upsInputLineIndex
+        type: gauge
+    - name: upsOutputSource
+      oid: 1.3.6.1.2.1.33.1.4.1
+      type: gauge
+      help: The present source of output power
+      enum_values:
+        1: other
+        2: none
+        3: normal
+        4: bypass
+        5: battery
+        6: booster
+        7: reducer
+    - name: upsOutputFrequency
+      oid: 1.3.6.1.2.1.33.1.4.2
+      type: gauge
+      help: The present output frequency.
+    - name: upsOutputVoltage
+      oid: 1.3.6.1.2.1.33.1.4.4.1.2
+      type: gauge
+      help: The present output voltage.
+      indexes:
+      - labelname: upsOutputLineIndex
+        type: gauge
+    - name: upsOutputCurrent
+      oid: 1.3.6.1.2.1.33.1.4.4.1.3
+      type: gauge
+      help: The present output current.
+      indexes:
+      - labelname: upsOutputLineIndex
+        type: gauge
+    - name: upsOutputPower
+      oid: 1.3.6.1.2.1.33.1.4.4.1.4
+      type: gauge
+      help: The present output true power.
+      indexes:
+      - labelname: upsOutputLineIndex
+        type: gauge
+    - name: upsOutputPercentLoad
+      oid: 1.3.6.1.2.1.33.1.4.4.1.5
+      type: gauge
+      help: The percentage of the UPS power capacity presently being used on this
+        output line, i.e., the greater of the percent load of true power capacity
+        and the percent load of VA.
+      indexes:
+      - labelname: upsOutputLineIndex
+        type: gauge
+    - name: upsBypassFrequency
+      oid: 1.3.6.1.2.1.33.1.5.1
+      type: gauge
+      help: The present bypass frequency.
+    - name: upsBypassVoltage
+      oid: 1.3.6.1.2.1.33.1.5.3.1.2
+      type: gauge
+      help: The present bypass voltage.
+      indexes:
+      - labelname: upsBypassLineIndex
+        type: gauge
+    - name: upsAlarmsPresent
+      oid: 1.3.6.1.2.1.33.1.6.1
+      type: gauge
+      help: The present number of active alarm conditions.
+    - name: upsTestResultsSummary
+      oid: 1.3.6.1.2.1.33.1.7.3
+      type: gauge
+      help: The results of the current or last UPS diagnostics test performed
+      enum_values:
+        1: donePass
+        2: doneWarning
+        3: doneError
+        4: aborted
+        5: inProgress
+        6: noTestsInitiated

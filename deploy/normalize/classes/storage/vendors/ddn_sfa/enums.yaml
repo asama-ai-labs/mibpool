@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # tempStatus: normal(1), warning(2), critical(3)
+  storage_sfa_temp_health:
+    "1": OK
+    "2": Warning
+    "3": Critical
+  # physDiskState: normal(1), failed(2), predictedfailure(3), unknown(4)
+  storage_sfa_disk_health:
+    "1": OK
+    "2": Critical
+    "3": Warning
+    "4": Unknown
+  storage_sfa_disk_state:
+    "1": normal
+    "2": failed
+    "3": predicted_failure
+    "4": unknown
+  # poolType: storage(1), spare(2), unassigned(3)
+  storage_sfa_pool_usage:
+    "1": storage
+    "2": spare
+    "3": unassigned

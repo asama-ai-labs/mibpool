@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Vertiv / Liebert UPSes behind an IntelliSlot card (RDU101, IS-UNITY, Web/485).
+# Liebert UPSes and Liebert PDUs (MPH2 etc.) report the same sysObjectID
+# 1.3.6.1.4.1.476.1.42, so requires_oid is lgpPwr, the power subtree only UPSes
+# fill. Liebert cards that answer only UPS-MIB and lgpFlexible (APM) do not
+# answer lgpPwr and fall through to ups_generic.
+vendor: vertiv_liebert_ups
+display_name: Vertiv Liebert UPS (LIEBERT-GP-POWER-MIB)
+auths:
+  - v2c
+  - public_v2
+sysObjectID:
+  - 1.3.6.1.4.1.476.1.42        # liebertGlobalProducts (all IntelliSlot cards)
+  - 1.3.6.1.4.1.476.1.42.4.2    # lgpUpsProducts
+requires_oid: 1.3.6.1.4.1.476.1.42.3.5
+identity:
+  product_name_oid: 1.3.6.1.4.1.476.1.42.2.4.2.1.4.1
+  serial_number_oid: 1.3.6.1.4.1.476.1.42.2.4.2.1.7.1
+modules:
+  telemetry: ups_vertiv_liebert_telemetry
+  inventory: ups_vertiv_liebert_inventory

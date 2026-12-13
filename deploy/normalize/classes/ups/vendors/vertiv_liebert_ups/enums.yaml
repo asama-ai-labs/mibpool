@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # lgpPwrBatteryTestResult.
+  ups_test_result_liebert:
+    "1": unknown
+    "2": passed
+    "3": failed
+    "4": in_progress
+    "5": failed
+    "6": aborted

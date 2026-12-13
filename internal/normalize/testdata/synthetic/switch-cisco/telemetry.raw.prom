@@ -1,0 +1,147 @@
+# Synthetic cisco telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# switch_cisco_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE cefcFRUPowerOperStatus gauge
+cefcFRUPowerOperStatus{entPhysicalIndex="470",entPhysicalName="PowerSupply-1"} 2
+cefcFRUPowerOperStatus{entPhysicalIndex="471",entPhysicalName="PowerSupply-2"} 8
+# TYPE cefcFanTrayOperStatus gauge
+cefcFanTrayOperStatus{entPhysicalIndex="534",entPhysicalName="Fan Module-1"} 2
+# TYPE cpmCPUMemoryFree gauge
+cpmCPUMemoryFree{cpmCPUTotalIndex="1"} 1.8e+07
+# TYPE cpmCPUMemoryUsed gauge
+cpmCPUMemoryUsed{cpmCPUTotalIndex="1"} 6e+06
+# TYPE cpmCPUTotal5minRev gauge
+cpmCPUTotal5minRev{cpmCPUTotalIndex="1"} 7
+# TYPE cpmCPUTotalPhysicalIndex gauge
+cpmCPUTotalPhysicalIndex{cpmCPUTotalIndex="1"} 22
+# TYPE dot3StatsAlignmentErrors gauge
+dot3StatsAlignmentErrors{dot3StatsIndex="1"} 1
+dot3StatsAlignmentErrors{dot3StatsIndex="2"} 1
+dot3StatsAlignmentErrors{dot3StatsIndex="3"} 1
+# TYPE dot3StatsFCSErrors gauge
+dot3StatsFCSErrors{dot3StatsIndex="1"} 10
+dot3StatsFCSErrors{dot3StatsIndex="2"} 20
+dot3StatsFCSErrors{dot3StatsIndex="3"} 30
+# TYPE dot3StatsRateControlAbility gauge
+dot3StatsRateControlAbility{dot3StatsIndex="1"} 0
+dot3StatsRateControlAbility{dot3StatsIndex="2"} 0
+dot3StatsRateControlAbility{dot3StatsIndex="3"} 0
+# TYPE entPhysicalClass gauge
+entPhysicalClass{entPhysicalIndex="10",entPhysicalName="Nexus9000 C93180YC-FX Chassis"} 3
+entPhysicalClass{entPhysicalIndex="21590",entPhysicalName="module-1 FRONT"} 8
+entPhysicalClass{entPhysicalIndex="21591",entPhysicalName="module-1 BACK"} 8
+entPhysicalClass{entPhysicalIndex="22",entPhysicalName="Slot 1"} 9
+entPhysicalClass{entPhysicalIndex="470",entPhysicalName="PowerSupply-1"} 6
+entPhysicalClass{entPhysicalIndex="471",entPhysicalName="PowerSupply-2"} 6
+entPhysicalClass{entPhysicalIndex="534",entPhysicalName="Fan Module-1"} 7
+# TYPE entSensorPrecision gauge
+entSensorPrecision{entPhysicalIndex="21590",entPhysicalName="module-1 FRONT"} 0
+entSensorPrecision{entPhysicalIndex="21591",entPhysicalName="module-1 BACK"} 0
+# TYPE entSensorScale gauge
+entSensorScale{entPhysicalIndex="21590",entPhysicalName="module-1 FRONT"} 9
+entSensorScale{entPhysicalIndex="21591",entPhysicalName="module-1 BACK"} 9
+# TYPE entSensorStatus gauge
+entSensorStatus{entPhysicalIndex="21590",entPhysicalName="module-1 FRONT"} 1
+entSensorStatus{entPhysicalIndex="21591",entPhysicalName="module-1 BACK"} 1
+# TYPE entSensorType gauge
+entSensorType{entPhysicalIndex="21590",entPhysicalName="module-1 FRONT"} 8
+entSensorType{entPhysicalIndex="21591",entPhysicalName="module-1 BACK"} 8
+# TYPE entSensorValue gauge
+entSensorValue{entPhysicalIndex="21590",entPhysicalName="module-1 FRONT"} 32
+entSensorValue{entPhysicalIndex="21591",entPhysicalName="module-1 BACK"} 45
+# TYPE ifAdminStatus_info gauge
+ifAdminStatus_info{ifAdminStatus="down",ifIndex="3",ifName="Ethernet1/3"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="1",ifName="Ethernet1/1"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="100",ifName="port-channel1"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="2",ifName="Ethernet1/2"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="200",ifName="Vlan10"} 1
+# TYPE ifAlias gauge
+ifAlias{ifAlias="",ifIndex="2",ifName="Ethernet1/2"} 1
+ifAlias{ifAlias="servers",ifIndex="200",ifName="Vlan10"} 1
+ifAlias{ifAlias="spare",ifIndex="3",ifName="Ethernet1/3"} 1
+ifAlias{ifAlias="to-spine",ifIndex="100",ifName="port-channel1"} 1
+ifAlias{ifAlias="uplink-spine1",ifIndex="1",ifName="Ethernet1/1"} 1
+# TYPE ifCounterDiscontinuityTime gauge
+ifCounterDiscontinuityTime{ifIndex="1",ifName="Ethernet1/1"} 0
+ifCounterDiscontinuityTime{ifIndex="100",ifName="port-channel1"} 0
+ifCounterDiscontinuityTime{ifIndex="2",ifName="Ethernet1/2"} 0
+ifCounterDiscontinuityTime{ifIndex="200",ifName="Vlan10"} 0
+ifCounterDiscontinuityTime{ifIndex="3",ifName="Ethernet1/3"} 0
+# TYPE ifHCInOctets gauge
+ifHCInOctets{ifIndex="1",ifName="Ethernet1/1"} 1e+06
+ifHCInOctets{ifIndex="100",ifName="port-channel1"} 1e+08
+ifHCInOctets{ifIndex="2",ifName="Ethernet1/2"} 2e+06
+ifHCInOctets{ifIndex="200",ifName="Vlan10"} 2e+08
+ifHCInOctets{ifIndex="3",ifName="Ethernet1/3"} 3e+06
+# TYPE ifHCInUcastPkts gauge
+ifHCInUcastPkts{ifIndex="1",ifName="Ethernet1/1"} 5000
+ifHCInUcastPkts{ifIndex="100",ifName="port-channel1"} 500000
+ifHCInUcastPkts{ifIndex="2",ifName="Ethernet1/2"} 10000
+ifHCInUcastPkts{ifIndex="200",ifName="Vlan10"} 1e+06
+ifHCInUcastPkts{ifIndex="3",ifName="Ethernet1/3"} 15000
+# TYPE ifHCOutOctets gauge
+ifHCOutOctets{ifIndex="1",ifName="Ethernet1/1"} 2e+06
+ifHCOutOctets{ifIndex="100",ifName="port-channel1"} 2e+08
+ifHCOutOctets{ifIndex="2",ifName="Ethernet1/2"} 4e+06
+ifHCOutOctets{ifIndex="200",ifName="Vlan10"} 4e+08
+ifHCOutOctets{ifIndex="3",ifName="Ethernet1/3"} 6e+06
+# TYPE ifHCOutUcastPkts gauge
+ifHCOutUcastPkts{ifIndex="1",ifName="Ethernet1/1"} 7000
+ifHCOutUcastPkts{ifIndex="100",ifName="port-channel1"} 700000
+ifHCOutUcastPkts{ifIndex="2",ifName="Ethernet1/2"} 14000
+ifHCOutUcastPkts{ifIndex="200",ifName="Vlan10"} 1.4e+06
+ifHCOutUcastPkts{ifIndex="3",ifName="Ethernet1/3"} 21000
+# TYPE ifInDiscards gauge
+ifInDiscards{ifIndex="1",ifName="Ethernet1/1"} 3
+ifInDiscards{ifIndex="100",ifName="port-channel1"} 300
+ifInDiscards{ifIndex="2",ifName="Ethernet1/2"} 6
+ifInDiscards{ifIndex="200",ifName="Vlan10"} 600
+ifInDiscards{ifIndex="3",ifName="Ethernet1/3"} 9
+# TYPE ifInErrors gauge
+ifInErrors{ifIndex="1",ifName="Ethernet1/1"} 2
+ifInErrors{ifIndex="100",ifName="port-channel1"} 200
+ifInErrors{ifIndex="2",ifName="Ethernet1/2"} 4
+ifInErrors{ifIndex="200",ifName="Vlan10"} 400
+ifInErrors{ifIndex="3",ifName="Ethernet1/3"} 6
+# TYPE ifIndex gauge
+ifIndex{ifIndex="1",ifName="Ethernet1/1"} 1
+ifIndex{ifIndex="100",ifName="port-channel1"} 100
+ifIndex{ifIndex="2",ifName="Ethernet1/2"} 2
+ifIndex{ifIndex="200",ifName="Vlan10"} 200
+ifIndex{ifIndex="3",ifName="Ethernet1/3"} 3
+# TYPE ifName gauge
+ifName{ifIndex="1",ifName="Ethernet1/1"} 1
+ifName{ifIndex="100",ifName="port-channel1"} 1
+ifName{ifIndex="2",ifName="Ethernet1/2"} 1
+ifName{ifIndex="200",ifName="Vlan10"} 1
+ifName{ifIndex="3",ifName="Ethernet1/3"} 1
+# TYPE ifOperStatus_info gauge
+ifOperStatus_info{ifIndex="1",ifName="Ethernet1/1",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="100",ifName="port-channel1",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="2",ifName="Ethernet1/2",ifOperStatus="down"} 1
+ifOperStatus_info{ifIndex="200",ifName="Vlan10",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="3",ifName="Ethernet1/3",ifOperStatus="down"} 1
+# TYPE ifOutDiscards gauge
+ifOutDiscards{ifIndex="1",ifName="Ethernet1/1"} 1
+ifOutDiscards{ifIndex="100",ifName="port-channel1"} 100
+ifOutDiscards{ifIndex="2",ifName="Ethernet1/2"} 2
+ifOutDiscards{ifIndex="200",ifName="Vlan10"} 200
+ifOutDiscards{ifIndex="3",ifName="Ethernet1/3"} 3
+# TYPE ifOutErrors gauge
+ifOutErrors{ifIndex="1",ifName="Ethernet1/1"} 0
+ifOutErrors{ifIndex="100",ifName="port-channel1"} 0
+ifOutErrors{ifIndex="2",ifName="Ethernet1/2"} 0
+ifOutErrors{ifIndex="200",ifName="Vlan10"} 0
+ifOutErrors{ifIndex="3",ifName="Ethernet1/3"} 0
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="switch_cisco_telemetry",vendor="cisco"} 0.003484333
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="switch_cisco_telemetry"} 0.002912667
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="switch_cisco_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="switch_cisco_telemetry"} 41
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="switch_cisco_telemetry"} 110
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="switch_cisco_telemetry"} 0.002701208

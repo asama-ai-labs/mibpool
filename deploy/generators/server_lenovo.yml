@@ -1,0 +1,187 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Lenovo XCC — infrequent inventory (identity, FW, CPU, DIMM, VPD, drives)
+# PCIe is split to server_lenovo_pcie — NEVER include in default scrapes.
+# Walking .14.2.1 (adapterGenericTable) genErrors and drops the whole .19046 MIB until BMC restart.
+# Runbook: docs/lenovo-xcc-pcie-walk-issue.md
+# Lenovo XCC — frequent telemetry (temp, voltage, fans, power, PSU)
+# Narrow walks: health/status columns + live gauges — not full VPD/FRU tables.
+# Avoid full PCIe (.14) which can crash XCC SNMP agent.
+auths:
+  v3:
+    version: 3
+    security_level: noAuthNoPriv
+    username: snmpuser
+
+modules:
+  server_lenovo_inventory:
+    walk:
+      # XCC does not register branch roots .5 / .8 for GETNEXT walks — use table entries.
+      # Firmware inventory (BMC / UEFI / LXPM versions + dates)
+      - 1.3.6.1.4.1.19046.11.1.1.5.1.1
+      # Machine identity (type, model, SN, UUID, product name)
+      - 1.3.6.1.4.1.19046.11.1.1.5.2.1
+      # Component FRU / VPD table
+      - 1.3.6.1.4.1.19046.11.1.1.5.17.1
+      # CPU inventory table
+      - 1.3.6.1.4.1.19046.11.1.1.5.20.1
+      # Memory inventory table
+      - 1.3.6.1.4.1.19046.11.1.1.5.21.1
+      # LED status table
+      - 1.3.6.1.4.1.19046.11.1.1.8.2.1
+      # Drive health (status only)
+      - 1.3.6.1.4.1.19046.11.1.1.12.2.1
+      # PSU inventory (part / serial / bay name)
+      - 1.3.6.1.4.1.19046.11.1.1.11.2.1
+      # Chassis available power capacity (fuel gauge)
+      - 1.3.6.1.4.1.19046.11.1.1.10.1.9
+    lookups:
+      - source_indexes: [cpuVpdIndex]
+        lookup: cpuVpdCpuModel
+      - source_indexes: [memoryVpdIndex]
+        lookup: memoryVpdDescription
+      - source_indexes: [powerIndex]
+        lookup: powerFruName
+    overrides:
+      cpuVpdHealthStatus:
+        type: DisplayString
+        help: CPU health status text reported by XCC (e.g. Normal).
+      memoryHealthStatus:
+        type: DisplayString
+        help: DIMM health status text reported by XCC (e.g. Normal).
+      componentLevelVpdFruName:
+        type: DisplayString
+      componentLevelVpdFruNumber:
+        type: DisplayString
+      componentLevelVpdManufacturingId:
+        type: DisplayString
+      componentLevelVpdSerialNumber:
+        type: DisplayString
+      componentLevelVpdTrackingFruName:
+        type: DisplayString
+      componentLevelVpdTrackingFruNumber:
+        type: DisplayString
+      componentLevelVpdTrackingSerialNumber:
+        type: DisplayString
+      cpuVpdCpuModel:
+        type: DisplayString
+      cpuVpdDescription:
+        type: DisplayString
+      diskFruName:
+        type: DisplayString
+      powerFruName:
+        type: DisplayString
+      powerFRUSerialNumber:
+        type: DisplayString
+      powerPartNumber:
+        type: DisplayString
+      machineLevelProductName:
+        type: DisplayString
+      machineLevelSerialNumber:
+        type: DisplayString
+      machineLevelUUID:
+        type: DisplayString
+      machineLevelVpdMachineModel:
+        type: DisplayString
+      machineLevelVpdMachineType:
+        type: DisplayString
+      memoryLenovoPartNumber:
+        type: DisplayString
+      memoryVpdDescription:
+        type: DisplayString
+      memoryVpdFRUSerialNumber:
+        type: DisplayString
+      memoryVpdPartNumber:
+        type: DisplayString
+      xccVpdReleaseDate:
+        type: DisplayString
+      xccVpdType:
+        type: DisplayString
+      xccVpdVersionString:
+        type: DisplayString
+
+  server_lenovo_pcie:
+    walk:
+      - 1.3.6.1.4.1.19046.11.1.1.14.2.1
+      # Network port link status (index aligns with adapterGenericIndex)
+      - 1.3.6.1.4.1.19046.11.1.1.14.4.1
+    lookups:
+      - source_indexes: [adapterGenericIndex]
+        lookup: adapterGenericVPDProdName
+    overrides:
+      adapterGenericCardInterface:
+        type: DisplayString
+      adapterGenericLocation:
+        type: DisplayString
+      adapterGenericVPDProdName:
+        type: DisplayString
+      adapterNetworkPortPhyPortLinkStatus:
+        type: DisplayString
+  server_lenovo_telemetry:
+    walk:
+      # Temperatures
+      - 1.3.6.1.4.1.19046.11.1.1.1
+      # Voltages
+      - 1.3.6.1.4.1.19046.11.1.1.2
+      # Fans (fanSpeed % + fanCritLimitLow current RPM)
+      - 1.3.6.1.4.1.19046.11.1.1.3
+      # Power scalars (skip dense history .10.3)
+      - 1.3.6.1.4.1.19046.11.1.1.10.1
+      - 1.3.6.1.4.1.19046.11.1.1.10.2
+      # PSU health (index + name + status only)
+      - 1.3.6.1.4.1.19046.11.1.1.11.2.1
+      # Drive health (index + name + status only)
+      - 1.3.6.1.4.1.19046.11.1.1.12.2.1
+      # Overall health summary (absent on some XCC firmware; safe no-op)
+      - 1.3.6.1.4.1.19046.11.1.1.4.2.1
+      # CPU health (index + description + status only)
+      - 1.3.6.1.4.1.19046.11.1.1.5.20.1.1
+      - 1.3.6.1.4.1.19046.11.1.1.5.20.1.2
+      - 1.3.6.1.4.1.19046.11.1.1.5.20.1.11
+      # Memory health (index + description + status only)
+      - 1.3.6.1.4.1.19046.11.1.1.5.21.1.1
+      - 1.3.6.1.4.1.19046.11.1.1.5.21.1.2
+      - 1.3.6.1.4.1.19046.11.1.1.5.21.1.8
+    lookups:
+      - source_indexes: [tempIndex]
+        lookup: tempDescr
+      - source_indexes: [fanIndex]
+        lookup: fanDescr
+      - source_indexes: [voltIndex]
+        lookup: voltDescr
+      - source_indexes: [cpuVpdIndex]
+        lookup: cpuVpdDescription
+      - source_indexes: [memoryVpdIndex]
+        lookup: memoryVpdDescription
+    overrides:
+      cpuVpdHealthStatus:
+        type: DisplayString
+      memoryHealthStatus:
+        type: DisplayString
+      diskFruName:
+        type: DisplayString
+      diskHealthStatus:
+        type: DisplayString
+      fanDescr:
+        type: DisplayString
+      fanHealthStatus:
+        type: DisplayString
+      fanSpeed:
+        type: DisplayString
+      powerFruName:
+        type: DisplayString
+      powerHealthStatus:
+        type: DisplayString
+      tempDescr:
+        type: DisplayString
+      tempHealthStatus:
+        type: DisplayString
+      systemHealthSummarySeverity:
+        type: DisplayString
+      systemHealthSummaryDescription:
+        type: DisplayString
+      voltDescr:
+        type: DisplayString
+      voltHealthStatus:
+        type: DisplayString

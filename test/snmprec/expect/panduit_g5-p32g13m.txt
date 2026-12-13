@@ -1,0 +1,4 @@
+inventory snmp_pdu_outlet_info 1
+inventory snmp_pdu_system_info 1
+module inventory pdu_panduit_g5_inventory
+module telemetry pdu_panduit_g5_telemetry

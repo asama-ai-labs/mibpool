@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: netapp
+module: inventory
+# Written from the MIBs; not yet validated against a live device.
+mappings:
+  # productVersion: "NetApp Release 9.8P3: Thu Mar 11 ..." -> 9.8P3.
+  # serial_number is the cluster serial; a node-scoped agent without one falls back to
+  # productSerialNum.
+  snmp_storage_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: NetApp
+      fields:
+        hostname: sysName
+        location: sysLocation
+        contact: sysContact
+        model: productModel
+        version: productVersion
+        cluster_name: clusterIdentityName
+        cluster_id: clusterIdentityUuid
+        serial_number: clusterIdentitySerialNumber
+        node_serial: productSerialNum
+      extract:
+        - label: firmware_version
+          from: version
+          regex: 'NetApp Release ([^\s:]+)'
+        - label: serial_number
+          from: node_serial
+          regex: '^(.+)$'
+      drop_labels: [version, node_serial]
+
+  snmp_storage_node_info:
+    join_info:
+      indexes: [nodeName]
+      fields:
+        id: nodeName
+        name: nodeName
+        manufacturer: nodeVendor
+        model: nodeModel
+        serial_number: nodeSerialNumber
+        location: nodeLocation
+        version: nodeProductVersion
+      extract:
+        - label: firmware_version
+          from: version
+          regex: 'NetApp Release ([^\s:]+)'
+      drop_labels: [version]
+
+  snmp_storage_pool_info:
+    sources:
+      - metric: aggrRaidType
+        labels:
+          id: aggrName
+          name: aggrName
+          node_id: aggrOwners
+          raid_type: aggrRaidType
+        transforms:
+          - constant_label: {type: aggregate}
+      - metric: volAggrName
+        labels:
+          id: volName
+          name: volName
+          svm: volVserver
+          parent: volAggrName
+        transforms:
+          - constant_label: {type: volume}
+
+  snmp_storage_enclosure_info:
+    join_info:
+      indexes: [enclIndex]
+      fields:
+        id: enclIndex
+        name: enclChannelShelfAddr
+        node_id: enclNodeName
+        manufacturer: enclProductVendor
+        model: enclProductModel
+        serial_number: enclProductSerialNo
+        hw_rev: enclProductRevision
+        disk_bays: enclNumberDiskBays

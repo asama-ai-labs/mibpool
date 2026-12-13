@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: juniper
+display_name: Juniper Junos (EX, QFX)
+# Written from the MIBs; not yet validated against a live device.
+auths:
+  - v2c
+  - public_v2
+sysObjectID:
+  # JUNIPER-SMI jnxProducts (sysObjectID is .2636.1.1.1.2.<model>)
+  - 1.3.6.1.4.1.2636.1
+identity:
+  product_name_oid: 1.3.6.1.4.1.2636.3.1.2.0   # jnxBoxDescr
+  serial_number_oid: 1.3.6.1.4.1.2636.3.1.3.0  # jnxBoxSerialNo
+modules:
+  telemetry: switch_juniper_telemetry
+  inventory: switch_juniper_inventory

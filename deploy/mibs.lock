@@ -1,0 +1,142 @@
+# MIB sources for deploy/scripts/download_mibs.sh. Generated YAMLs under deploy/generated/
+# were built from these files. mibpool does not redistribute MIBs: each one is fetched
+# from the pinned URL and checked against its sha256.
+#
+# Format: <file name in MIBDIR> <sha256> <url> [extract=<glob> for archives]
+# Manual MIBs (no public URL): "<file> - manual". Put the file in mibs-local/; see docs/MIBS.md.
+
+# Standard MIBs (NET-SNMP)
+BRIDGE-MIB 1e18de882086fca7be165e367d3b8e141379f5181fcaa3af0efe63f6710440da https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/BRIDGE-MIB.txt
+EtherLike-MIB 5873ed55dd3fa77fd26d4d22997290fe3a76769afe79489e4a44b63df5cfdfc3 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/EtherLike-MIB.txt
+HCNUM-TC c8d21522e37294169277cab9a9e6e0dae85ce2a106af3e64429ece8f35b6835c https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/HCNUM-TC.txt
+HOST-RESOURCES-MIB 0406b893dcfacc370a1ae04ccfe6ffdecb15f93e3377a1a5ded2bbde5d944165 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/HOST-RESOURCES-MIB.txt
+IF-MIB a41d2d0414bd6e1b3249257d0d035ea11554624c525b830f6910195b72b0c297 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/IF-MIB.txt
+INET-ADDRESS-MIB 2cec7722aa39eb8facf105b26e93d0bce4ca9f097638c094b0a4f247c86843dc https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/INET-ADDRESS-MIB.txt
+IP-MIB 6a6ec284b2de6f21a4d090927dba474a131c777d1c0b5a80a57fe21a7dd4a3d3 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/IP-MIB.txt
+IPV6-TC 4ce05d7b8acbe4d593b61fbe67690acd234065b09e95d659704de95a4e8c5621 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/IPV6-TC.txt
+NET-SNMP-MIB b0460053145ec563a026ccc7e792ab9ebb370c6aab3d57a9f95f3964cdd9d399 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/NET-SNMP-MIB.txt
+NET-SNMP-TC bf111deffcc7c36262d2e47ff8fd7d49eee8a3f1bdad6236367660da6854a233 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/NET-SNMP-TC.txt
+SNMP-FRAMEWORK-MIB 0b61ecae73be7eb8e7983f16ab8387f19574b671b9d53967e4058fb73ef7bcbb https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/SNMP-FRAMEWORK-MIB.txt
+SNMPv2-CONF b3e90ba682e10c76f6de90e65a0013143f0ec531b0ed546b2b8aa5ad5c0001eb https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/SNMPv2-CONF.txt
+SNMPv2-MIB b4f8ef130f580b86d2b6bc890564e46100785f589431df76954e878a7b166e11 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/SNMPv2-MIB.txt
+SNMPv2-SMI ece2355fc8b6140af702f86d77bd3f7398d80375fc6278c3e30ff3a31b53e0b7 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/SNMPv2-SMI.txt
+SNMPv2-TC c1379575e6a0ad25b2d7da68294153c1fd79750827376f2aa6323d072d73f0b8 https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/SNMPv2-TC.txt
+UCD-SNMP-MIB 06b96e575b9ac4ea69bb562958fb8e9222a77569bf8ecbb8c38876794d174a8f https://raw.githubusercontent.com/net-snmp/net-snmp/c4d46f9f7b5b32bf1d6b61d09bdabaae4ff3cd7a/mibs/UCD-SNMP-MIB.txt
+
+# Standard MIBs (not in NET-SNMP)
+IANAifType-MIB 17b4d02e998ea023dea1fb85ebe73d65ed44dfc7180dffc286a15f956d6cec2f https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/IANAifType-MIB
+ENTITY-MIB e56b77653a23171405dbae2431ed3f411dbe311e6ce1222cfd4cffd29dfe2e0c https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/ENTITY-MIB
+IANA-ENTITY-MIB a314f355c54a1d7b38c68d46d5e74bfc283e66564c6f2371780790da51d9f116 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/IANA-ENTITY-MIB
+UUID-TC-MIB 7c30999e1e38066e5f909b19422c74b03d06f8110409c2fcd8b3d9faa5061e20 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/UUID-TC-MIB
+P-BRIDGE-MIB 6dc239385992f51c08aca390749ed1af5ac16449394b33b19a98b9873f78d74e https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/P-BRIDGE-MIB
+Q-BRIDGE-MIB 7c89bcd1830251189afd6b326650f2b6eb2f31c4a04c3f82d45453bd2c194fbb https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/Q-BRIDGE-MIB
+RMON2-MIB 13ded5addbf2f54cece54c63ed6f34f5e0bfea6c09887a2bc5dce99916d43f8c https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/RMON2-MIB
+LLDP-MIB f0dac7bac08b6d632d2f2363aba8acf106ee7cf83c15f14823489390c31d6769 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/LLDP-MIB
+IANA-ADDRESS-FAMILY-NUMBERS-MIB 31517d0bd4c04dff1f9bbd5dd6f952bad75f92900b81596996bfdb1585d6345b https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/IANA-ADDRESS-FAMILY-NUMBERS-MIB
+IEEE8023-LAG-MIB a9e3dcfdd6be7e699b0d93d48173bed023d1e83bd4594523ee51913d8347713c https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/IEEE8023-LAG-MIB
+ENTITY-SENSOR-MIB 3ca987418ef2875b785725ac197be52730d5b4225b8a6961ad3983cbb5640be3 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/ENTITY-SENSOR-MIB
+ENTITY-STATE-MIB 5bf27909987c6f15e3ae5c81a02394e82c27f39e059717f4f65af03779bf6c8a https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/ENTITY-STATE-MIB
+ENTITY-STATE-TC-MIB ec822b4d7749b066b2d99950593d7a9a5c31c81ca928e8c242e8cc8d9342dfd1 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/ENTITY-STATE-TC-MIB
+IANAPowerStateSet-MIB f75e1f6b029919cfb7bd8b539c9722fa30bd8ba7464b9626120ae81ad4f6bb7a https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/IANAPowerStateSet-MIB
+RFC1213-MIB b21ec8c8f5a3169a07a54ad1f023e2fa56e6c38f43459a6e6029131f315a0f5f https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/RFC1213-MIB
+UPS-MIB 4fc06de5904de71ba577b03ba2dd4cf0229d398774e7b1cae201f9eca522a504 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/UPS-MIB
+
+# Server: Dell iDRAC
+iDRAC-SMIv2.mib 4b848a88eeee6b894a8de4e31161a8bcd80f19c5a220a45ae2c104cf7d473570 https://raw.githubusercontent.com/librenms/librenms-mibs/ee6e5612efec4b96eb8d97c88493d7bc795e90c5/IDRAC-MIB-SMIv2
+
+# Server: HPE iLO (archive, *cpq*.mib extracted)
+hpe-cpq-mibs.tar.gz be18d3977d62d24f5ac049168fb3bf8b73b19dc3180bc710781d2d9ec2f34a2c https://downloads.hpe.com/pub/softlib2/software1/pubsw-linux/p1580676047/v229101/upd11.85mib.tar.gz extract=*cpq*.mib
+
+# Server: Lenovo XCC
+LENOVO-SMI-MIB 162183fcd964a88730df7e7cb72b82cad8dc0bb6ee457eb88b9b1aed73bec609 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/lenovo/LENOVO-SMI-MIB
+LENOVO-PRODUCTS-MIB 8b2ef8315f3521d29b74477955e73b60be6fbd21934e3f8c6508341274e14ed5 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/lenovo/LENOVO-PRODUCTS-MIB
+LENOVO-XCC-MIB 69ca39bab1803340ff83ae1d22d86216a67b7a1101d970b953716f31656b783d https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/lenovo/LENOVO-XCC-MIB
+LENOVO-XCC-ALERT-MIB 32b4422c3034b4f6effc8f42dbf9f1349e561a5e31907d960ac41dface2693f8 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/lenovo/LENOVO-XCC-ALERT-MIB
+
+# Server: Supermicro
+SUPERMICRO-SMI ff528c60b431ebd92b43ca1e813679e5d113de5302a775eecb89fb999cbd61c7 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/supermicro/SUPERMICRO-SMI
+ATEN-IPMI-MIB 191071f32af8ba726e180c9cf2f940d23a5882e506dbf37cc14fdc1bf50e0a7f https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/supermicro/ATEN-IPMI-MIB
+SUPERMICRO-HEALTH-MIB 55c3d39cea743c75d310f92b595a609680b9efc85dc2465c8e40e940c9c52c02 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/supermicro/SUPERMICRO-HEALTH-MIB
+
+# Switch: Dell OS10
+DELLEMC-OS10-SMI-MIB.mib 9a312845e9a907439d4e9bf3def44fcfd3454b2506485d6b21dfdec30ff6f577 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/dell/DELLEMC-OS10-SMI-MIB.mib
+DELLEMC-OS10-TC-MIB.mib e5edbac852ab363c13ea5bad5d230f9edb84248bc5cfca6e3fdc5a3f4e63324c https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/dell/DELLEMC-OS10-TC-MIB.mib
+DELLEMC-OS10-PRODUCTS-MIB.mib 78eed2d8181cb7d2a9d0c9a408282c53cf373a78aa13ab32d269330f080c9224 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/dell/DELLEMC-OS10-PRODUCTS-MIB.mib
+DELLEMC-OS10-CHASSIS-MIB.mib 577a32194849f4d0a5f5feefd02e499fae0230ebe896a76028d6a87e9bc50c77 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/dell/DELLEMC-OS10-CHASSIS-MIB.mib
+DELLEMC-OS10-BGP4V2-MIB.mib 0d2928f43c27eba0eb838ae6c0ec162dba57d9288282599a280230d41460b50a https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/dell/DELLEMC-OS10-BGP4V2-MIB.mib
+DELLEMC-OS10-PORT-SECURITY-MIB.mib 2d57f5e3ac3ee5348b332867c378315a0614fe610b76048720acc58859915891 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/dell/DELLEMC-OS10-PORT-SECURITY-MIB.mib
+
+# Switch: Cisco
+CISCO-SMI 3ea80f8160af50ba77e7309b7f95b4b6edb3ddc57dbe67eb0ee18ae1b56fd332 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-SMI
+CISCO-TC c22a2d9d370eb06e5d40b4184a264d2aa7691049e0ee7f8b761b32a50ae4097f https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-TC
+CISCO-PRODUCTS-MIB 620d20c5371d93e7aed67015cf5a2caead8dcf8ee745b2b0b7319884d114826e https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-PRODUCTS-MIB
+CISCO-ENTITY-SENSOR-MIB f5e56e5413ace9c5ba7c02e007bdace3a9a43d75d9599c816d481c07b6a4a77f https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-ENTITY-SENSOR-MIB
+CISCO-ENTITY-FRU-CONTROL-MIB e92ba4ae34c917b29229ea9ebf91d11497b021f8136bf72fd0419675a09cb8eb https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-ENTITY-FRU-CONTROL-MIB
+CISCO-ENTITY-VENDORTYPE-OID-MIB 436fe0a837b19f9be54662fd233da4c79f265dcd0673bee063d3df4a4829e080 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-ENTITY-VENDORTYPE-OID-MIB
+CISCO-ENTITY-EXT-MIB d05ccbf196c6e887a4bbe052e182514dbfa12656e912449496fe61063404daf8 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-ENTITY-EXT-MIB
+CISCO-ENVMON-MIB 8e7df47be2a8e98787ec328fdef6b7323e794ac1ce566758487182f6446823ff https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-ENVMON-MIB
+CISCO-PROCESS-MIB ea82b950410bdb12b88eccc6d76231bc9c4536f0faa472711adbd5b376e42307 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-PROCESS-MIB
+CISCO-MEMORY-POOL-MIB a3233f34e65991d75c907d4d0999e676bfd66792cafa35d7e2954022a17b81f7 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-MEMORY-POOL-MIB
+CISCO-ENHANCED-MEMPOOL-MIB 5032ff0a3a8425ca699edda3217363a48a10f3ba7718c9ed9b84b33e5be70286 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-ENHANCED-MEMPOOL-MIB
+CISCO-QOS-PIB-MIB 49e83769e025d4e3dcbeae2d9e80814815beed1de5df432ce636096278c171dd https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/cisco/CISCO-QOS-PIB-MIB
+CISCO-SYSTEM-EXT-MIB f950d6576f65d2c9b28e9ee6cd7321fc752ebea33e35147e5ff8f40827d9ec37 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/cisco/CISCO-SYSTEM-EXT-MIB.my
+
+# Switch: Juniper
+JUNIPER-SMI 5a36341e30ca7f9174e3cbf895b1c629bdbb6d09272d603d7bd7989f73f7d839 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/juniper/mib-jnx-smi.txt
+JUNIPER-MIB 219348d8ed6972ffe48ab8dc5cca8c46735344116ff694f35193f7f9c802bd44 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/juniper/mib-jnx-chassis.txt
+JUNIPER-CHASSIS-DEFINES-MIB 33fc5aab71f9c753f2b8c503bfbe6f26eca1a28be4e4355d8c95daf22ecde155 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/juniper/mib-jnx-chas-defines.txt
+JUNIPER-DOM-MIB 79aa8c29a1bd88215e3b4cde6fbadb93e79c8f5b31cacad9d54754a56df9044f https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/juniper/mib-jnx-dom.txt
+JUNIPER-ALARM-MIB e5064e7d5d87522393e04cca95511f287a88b838c4ff7d1d5b86159597e30c13 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/juniper/mib-jnx-chassis-alarm.txt
+JUNIPER-EX-SMI f2fb4576bd65f1ced716f7f2b2a35ba04add2025f634a4253946d902309ec006 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/juniper/mib-jnx-ex-smi.txt
+JUNIPER-VIRTUALCHASSIS-MIB 5214043efe7412493d5b1581a0502b375752747611b743673db895421bae91f2 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/juniper/mib-jnx-virtualchassis.txt
+
+# Switch: Arista
+ARISTA-SMI-MIB 0f909eea68ad7144ebc82c3d140653c0faa31e66f6de439921c3e4a4a11ca4e3 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/arista/ARISTA-SMI-MIB
+ARISTA-ENTITY-SENSOR-MIB c879299d934dea06b4b31f72d815a1b4c2ba5e42fd9c35cabeef1117d0ed1236 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/arista/ARISTA-ENTITY-SENSOR-MIB
+ARISTA-GENERAL-MIB 49d1f7803683053d01118d28fc54f59c7b7fa21f66dc45b4da943fb984ba55c3 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/arista/ARISTA-GENERAL-MIB
+ARISTA-IF-MIB 526dc4e76b6bd6b46864d4662d3cbfe75655d7fd72be56c61e9c591f0fe57c46 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/arista/ARISTA-IF-MIB
+ARISTA-PRODUCTS-MIB 840116cdd708a1137a724b2e680bf90c082fc1da251a07022b788b917eaea0ca https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/arista/ARISTA-PRODUCTS-MIB.txt
+ARISTA-HARDWARE-UTILIZATION-MIB 83132ca6b4ff70647ac621b410596e2e982a1519d503554b81e961cd3b484382 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/arista/ARISTA-HARDWARE-UTILIZATION-MIB.txt
+
+# Switch: NVIDIA/Mellanox Onyx
+MELLANOX-SMI-MIB a9bfb315aa8ff960773363e68fecd84b23746d6e0b60e51034869c60a2b4b5ba https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/mellanox/MELLANOX-SMI-MIB.mib
+MELLANOX-PRODUCTS-MIB 1efd0a0cc052dc6d2e440379b8121dc42e4ada458f1ee0200bb0a04b61a49198 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/mellanox/MELLANOX-PRODUCTS-MIB.mib
+MELLANOX-ENTITY ab01d36a67a7aa948db185e6447ddb00c28eb620bff021fd34b2bc710c483f22 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/mellanox/MELLANOX-ENTITY.mib
+MELLANOX-ENTITY-STATE 8143150846a752962561255c28d736980bb9dc9f2ee91cdf054bfe77c2b65dbf https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/mellanox/MELLANOX-ENTITY-STATE.mib
+MELLANOX-IF-VPI-MIB 88b961802caaef84faabf37e04214a9981d09f9e73a93e6a59d17cb50d225b34 https://raw.githubusercontent.com/netdisco/netdisco-mibs/e817a0abd518ad314651ea7bf4490926b1e4cf69/mellanox/MELLANOX-IF-VPI-MIB.mib
+
+# PDU: Panduit G5 (PANDUIT-MIB)
+Panduit.MIB 8c8035d369b9f9a7068d2e979c740812286706ae111a770a7e59ff56e82a24b0 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/panduit/PANDUIT-MIB
+
+# PDU: Raritan PX (PDU2-MIB)
+raritan_PDU2-MIB.txt 107fe65d2af62fcaff17d3786eb56d07dbd85e4d6d53a6f61ebeef6587db4af3 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/raritan/PDU2-MIB
+
+# PDU: Vertiv Geist
+VERTIV-V5-MIB 6bd58ac5d82c09e273f51ca3a5b7099a6c6e7a73e7a31b7e3f47af942f3daff6 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/vertiv/VERTIV-V5-MIB
+
+# PDU + UPS: APC
+PowerNet-MIB 09fcb90fbe0c761a32365e75d7fc9adb80600eda12ca9866a6a1e703a278ef27 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/apc/PowerNet-MIB
+
+# PDU + UPS: Eaton
+EATON-OIDS 1e3b3dff6ad05d3e3e54db5b8fab857dd31019d339bf11a1f18c6891920d5375 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/eaton/EATON-OIDS
+EATON-EMP-MIB 31e061acc4e205d4dca9d59c98fb3b732390f07b3f65035083e8c5ebc3e85aa5 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/eaton/EATON-EMP-MIB
+EATON-EPDU-MIB 643da3909776082141570af544c1952de56144f7143671c414fb60dbf069f96f https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/eaton/EATON-EPDU-MIB
+XUPS-MIB e65256d748c7e13712c7ab1f3e0b71974de56b2e2382eca136323175ec30298b https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/eaton/XUPS-MIB
+EATON-SENSOR-MIB a33ea230a826a97d525b28ab98911357516e0b462febecd9beaa1016c884f8ef https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/eaton/EATON-SENSOR-MIB
+
+# PDU + UPS: Vertiv Liebert
+LIEBERT-GP-REGISTRATION-MIB 29c04ad5a33d306fd6ab7a5854d56a8d06f934bea03a3a4c17c59553760569d4 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/liebert/LIEBERT-GP-REGISTRATION-MIB
+LIEBERT-GP-AGENT-MIB b21750d5ad6e6ab39439fe93671373d83f218d78e57cf71ea56281a27c65b965 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/liebert/LIEBERT-GP-AGENT-MIB
+LIEBERT-GP-CONDITIONS-MIB bb25b31ba04f7c7dc79e36b3e21805e961926cbe33b3d3ba07d8d492177cd34e https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/liebert/LIEBERT-GP-CONDITIONS-MIB
+LIEBERT-GP-POWER-MIB 4d2cf46e50964a9feb2e7a89af1fb1c2d3af1c258d51b6ce980b7c9674410498 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/liebert/LIEBERT-GP-POWER-MIB
+LIEBERT-GP-PDU-MIB fe78db3874277dcfd00846126deafec796b54a23cb0a8dd4980f5108de67f2df https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/liebert/LIEBERT-GP-PDU-MIB
+LIEBERT-GP-SYSTEM-MIB 371ffa0ae20b68367526f2ba810db0f2ec3d06890de2bd48f9567e1b830b4011 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/liebert/LIEBERT-GP-SYSTEM-MIB
+LIEBERT-GP-ENVIRONMENTAL-MIB e7e9e6b80772b6d34e4da153ccb89051b006495ee4d0572004ea454ac3c52d1c https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/liebert/LIEBERT-GP-ENVIRONMENTAL-MIB
+
+# Storage
+NETAPP-MIB ce5ab44d3050544617b4892ff3e04664c85b44b0e22eac75094d7692f4af6fc6 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/netapp/NETAPP-MIB
+ISILON-MIB dd82ca6585ffa40f17708d5de3a718977eef9a7e29330dcfbac9db1f91258aba https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/emc/ISILON-MIB
+SFA-INFO 8de4409e760a9577dde0f30d6810ae037bcca7ba34909f14be9e9f5a23e06b80 https://raw.githubusercontent.com/librenms/librenms/548cb6922fcbee82a171c05cf9f5e4c34723ac8c/mibs/ddn/SFA-INFO
+
+# PDU: Panduit (PANDUIT-PDU-MIB, .19536.16). Ships inside the PDU firmware package only.
+PANDUIT-PDU-MIB.mib - manual

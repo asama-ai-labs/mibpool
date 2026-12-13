@@ -1,0 +1,176 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: dell
+module: inventory
+mappings:
+  snmp_server_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Dell
+      fields:
+        model: systemModelName
+        serial_number: systemServiceTag
+        sku: systemExpressServiceCode
+        hostname: systemFQDN
+
+  snmp_server_bios_info:
+    join_info:
+      singleton: true
+      fields:
+        version: systemBIOSVersionName
+        release_date: systemBIOSReleaseDateName
+        manufacturer: systemBIOSManufacturerName
+
+  snmp_server_chassis_info:
+    join_info:
+      singleton: true
+      fields:
+        name: chassisName
+        manufacturer: chassisManufacturerName
+        model: chassisModelTypeName
+        service_tag: chassisServiceTagName
+        asset_tag: chassisAssetTagName
+
+  snmp_server_bmc_info:
+    sources:
+      - metric: firmwareVersionName
+        when:
+          label: firmwareTypeName
+          contains: iDRAC
+        labels:
+          firmware_version: firmwareVersionName
+
+  snmp_server_firmware_info:
+    join_info:
+      indexes: [firmwareIndex]
+      fields:
+        component: firmwareTypeName
+        firmware_version: firmwareVersionName
+
+  snmp_server_processor_info:
+    join_info:
+      indexes: [processorDeviceIndex]
+      fields:
+        id: processorDeviceIndex
+        model: processorDeviceBrandName
+        total_cores: processorDeviceCoreCount
+        total_threads: processorDeviceThreadCount
+        speed_mhz: processorDeviceCurrentSpeed
+        socket: processorDeviceFQDD
+
+  snmp_server_memory_info:
+    join_info:
+      indexes: [memoryDeviceIndex]
+      scales:
+        capacity_mib: 0.0009765625
+      omit_if_zero: [capacity_mib]
+      fields:
+        id: memoryDeviceIndex
+        slot: memoryDeviceFQDD
+        capacity_mib: memoryDeviceSize
+        manufacturer: memoryDeviceManufacturerName
+        part_number: memoryDevicePartNumberName
+        serial_number: memoryDeviceSerialNumberName
+        speed_mhz: memoryDeviceCurrentOperatingSpeed
+        max_speed_mhz: memoryDeviceSpeed
+
+  snmp_server_powersupply_info:
+    join_info:
+      indexes: [powerSupplyIndex]
+      scales:
+        capacity_watts: 0.1
+      fields:
+        id: powerSupplyIndex
+        name: powerSupplyFQDD
+        fqdd: powerSupplyFQDD
+        capacity_watts: powerSupplyRatedInputWattage
+        serial_number: powerSupplySerialNumber
+        input_voltage: powerSupplyCurrentInputVoltage
+
+  snmp_server_powersupply_power_capacity_watts:
+    sources:
+      - metric: powerSupplyOutputWatts
+        transforms:
+          - scale: 0.1
+        labels:
+          name: powerSupplyLocationName
+          id: powerSupplyIndex
+          chassis_id: powerSupplychassisIndex
+
+  snmp_server_drive_info:
+    join_info:
+      indexes: [physicalDiskNumber]
+      scales:
+        capacity_bytes: 1048576
+      fields:
+        id: physicalDiskNumber
+        name: physicalDiskName
+        model: physicalDiskProductID
+        serial_number: physicalDiskSerialNo
+        capacity_bytes: physicalDiskCapacityInMB
+        media_type: physicalDiskMediaType
+        fqdd: physicalDiskFQDD
+
+  snmp_server_storage_controller_info:
+    join_info:
+      indexes: [controllerNumber]
+      fields:
+        id: controllerNumber
+        name: controllerName
+        firmware_version: controllerFWVersion
+        driver_version: controllerDriverVersion
+
+  snmp_server_storage_volume_info:
+    join_info:
+      indexes: [virtualDiskNumber]
+      scales:
+        capacity_bytes: 1048576
+      fields:
+        id: virtualDiskNumber
+        name: virtualDiskName
+        capacity_bytes: virtualDiskSizeInMB
+        raid_level: virtualDiskLayout
+        state: virtualDiskState
+        fqdd: virtualDiskFQDD
+
+  snmp_server_enclosure_info:
+    join_info:
+      indexes: [enclosureNumber]
+      fields:
+        id: enclosureNumber
+        name: enclosureName
+        firmware_version: enclosureFirmwareVersion
+        drive_count: enclosureDriveCount
+
+  snmp_server_storage_enclosure_info:
+    join_info:
+      indexes: [enclosureNumber]
+      fields:
+        id: enclosureNumber
+        location: enclosureName
+        model: enclosureName
+        firmware_version: enclosureFirmwareVersion
+
+  snmp_server_pcie_device_info:
+    join_info:
+      indexes: [pCIDeviceIndex]
+      fields:
+        id: pCIDeviceIndex
+        name: pCIDeviceDescriptionName
+        manufacturer: pCIDeviceManufacturerName
+        fqdd: pCIDeviceFQDD
+        data_bus_width: pCIDeviceDataBusWidth
+        chassis_id: pCIDevicechassisIndex
+
+  snmp_server_network_adapter_info:
+    join_info:
+      indexes: [networkDeviceIndex]
+      fields:
+        id: networkDeviceIndex
+        model: networkDeviceProductName
+        manufacturer: networkDeviceVendorName
+        mac_address: networkDeviceCurrentMACAddress
+        connection_status: networkDeviceConnectionStatus
+        fqdd: networkDeviceFQDD

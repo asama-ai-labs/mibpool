@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # lgpPduPsEntryWiringType. two-phase-3-wire L1-L2-PE is a line-to-line single
+  # phase feed; two-phase-4-wire L1-L2-N-PE is split phase.
+  liebert_input_type:
+    "1": single_phase
+    "2": single_phase
+    "3": delta
+    "4": wye
+    "5": split
+  # lgpPduRbEntryLineSource / lgpPduRcpEntryLineSource line-to-neutral values.
+  # (Branch codes 7-9 are line-line plus line-neutral; their neutral leg names the phase.)
+  liebert_rb_phase:
+    "1": "1"
+    "2": "2"
+    "3": "3"
+    "7": "1"
+    "8": "2"
+    "9": "3"
+  liebert_rcp_phase:
+    "1": "1"
+    "2": "2"
+    "3": "3"
+  # lgpPduRcpEntryType.
+  liebert_receptacle:
+    "1": nema_5_20r
+    "2": c13
+    "3": c19
+    "7": other
+    "8": other
+  # lgpPduRcpEntryCapabilities: control in 3, 4, 6.
+  liebert_switchable:
+    "1": "false"
+    "2": "false"
+    "3": "true"
+    "4": "true"
+    "5": "false"
+    "6": "true"
+  # lgpPduRcpEntryPwrState.
+  liebert_outlet_power:
+    "0": unknown
+    "1": "off"
+    "2": "on"
+    "3": pending
+  # lgpPduRcpEntryOperationCondition. abnormal(4) is "off but still drawing current".
+  liebert_rcp_condition:
+    "1": OK
+    "2": Warning
+    "3": Critical
+    "4": Warning

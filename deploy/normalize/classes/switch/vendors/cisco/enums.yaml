@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # CISCO-ENTITY-FRU-CONTROL-MIB cefcFRUPowerOperStatus → health
+  cefc_power:
+    "1": Critical  # offEnvOther
+    "2": OK        # on
+    "3": Warning   # offAdmin
+    "4": Critical  # offDenied
+    "5": Critical  # offEnvPower
+    "6": Critical  # offEnvTemp
+    "7": Critical  # offEnvFan
+    "8": Critical  # failed
+    "9": Warning   # onButFanFail
+    "10": Critical # offCooling
+    "11": Critical # offConnectorRating
+    "12": Warning  # onButInlinePowerFail
+  # CISCO-ENVMON-MIB CiscoEnvMonState → health
+  cisco_envmon:
+    "1": OK          # normal
+    "2": Warning     # warning
+    "3": Critical    # critical
+    "4": Critical    # shutdown
+    "5": NotPresent  # notPresent
+    "6": Critical    # notFunctioning
+  # CISCO-ENTITY-FRU-CONTROL-MIB cefcFanTrayOperStatus → health
+  cefc_fan:
+    "1": Unknown   # unknown
+    "2": OK        # up
+    "3": Critical  # down
+    "4": Warning   # warning

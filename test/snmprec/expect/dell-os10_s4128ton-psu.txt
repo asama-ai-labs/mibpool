@@ -1,0 +1,13 @@
+inventory snmp_switch_card_info 1
+inventory snmp_switch_fan_info 6
+inventory snmp_switch_fan_tray_info 4
+inventory snmp_switch_psu_info 2
+inventory snmp_switch_system_info 1
+module inventory switch_dell_os10_inventory
+module telemetry switch_dell_os10_telemetry
+telemetry snmp_switch_card_health_info 1
+telemetry snmp_switch_card_temp_celsius 1
+telemetry snmp_switch_chassis_temp_celsius 1
+telemetry snmp_switch_fan_health_info 6
+telemetry snmp_switch_fan_tray_health_info 4
+telemetry snmp_switch_psu_health_info 2

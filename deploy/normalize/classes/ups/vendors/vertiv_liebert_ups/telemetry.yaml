@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: vertiv_liebert_ups
+module: telemetry
+# Measurement rows are picked by their point OID (copied onto each row by the
+# generator lookups): 3.5.2.1.1 source 1 input, 3.5.2.1.5 output to load,
+# 3.5.2.1.7 bypass, 3.5.2.1.6 battery.
+mappings:
+  snmp_ups_battery_status_info:
+    sources:
+      - metric: lgpPwrBatteryCapacityStatus
+        enum: ups_battery_status
+  snmp_ups_battery_charge_percent:
+    sources:
+      - metric: lgpPwrBatteryCapacity
+  # UNITS "minutes"; 65535 means the UPS cannot estimate it.
+  snmp_ups_battery_runtime_seconds:
+    sources:
+      - metric: lgpPwrBatteryTimeRemaining
+        omit_gt: 3932040   # 65534 minutes, after the scale
+        transforms: [{scale: 60}]
+  snmp_ups_battery_voltage_volts:
+    sources:
+      - metric: lgpPwrDcMeasurementPointVolts
+        when: {label: lgpPwrDcMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.6}
+  snmp_ups_battery_current_amperes:
+    sources:
+      - metric: lgpPwrDcMeasurementPointCurrent
+        when: {label: lgpPwrDcMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.6}
+  snmp_ups_battery_temperature_celsius:
+    sources:
+      - metric: lgpEnvTemperatureMeasurementDegC
+        when: {label: lgpEnvTemperatureDescrDegC, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.6}
+      - metric: lgpEnvTemperatureMeasurementDegC
+        when: {label: lgpEnvTemperatureDescrDegC, equals: 1.3.6.1.4.1.476.1.42.3.4.1.1.6}
+  snmp_ups_ambient_temperature_celsius:
+    sources:
+      - metric: lgpEnvTemperatureMeasurementDegC
+        when: {label: lgpEnvTemperatureDescrDegC, equals: 1.3.6.1.4.1.476.1.42.3.4.1.1.4}
+  # UNITS "seconds".
+  snmp_ups_on_battery_seconds:
+    sources:
+      - metric: lgpPwrBatteryPresentDischargeTime
+
+  snmp_ups_input_voltage_volts:
+    sources:
+      - metric: lgpPwrLineMeasurementVolts
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.1}
+        labels: {id: lgpPwrLineMeasurementIndex}
+  snmp_ups_input_current_amperes:
+    sources:
+      - metric: lgpPwrLineMeasurementCurrent
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.1}
+        labels: {id: lgpPwrLineMeasurementIndex}
+  snmp_ups_input_power_watts:
+    sources:
+      - metric: lgpPwrLineMeasurementTruePower
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.1}
+        labels: {id: lgpPwrLineMeasurementIndex}
+  # UNITS "Hertz" (whole).
+  snmp_ups_input_frequency_hertz:
+    sources:
+      - metric: lgpPwrMeasurementPointFrequency
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.1}
+
+  snmp_ups_output_status_info:
+    sources:
+      - metric: lgpPwrStateUpsOutputSource
+        enum: ups_output_source
+  snmp_ups_output_voltage_volts:
+    sources:
+      - metric: lgpPwrLineMeasurementVolts
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.5}
+        labels: {id: lgpPwrLineMeasurementIndex}
+  snmp_ups_output_current_amperes:
+    sources:
+      - metric: lgpPwrLineMeasurementCurrent
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.5}
+        labels: {id: lgpPwrLineMeasurementIndex}
+  snmp_ups_output_power_watts:
+    sources:
+      - metric: lgpPwrLineMeasurementTruePower
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.5}
+        labels: {id: lgpPwrLineMeasurementIndex}
+  snmp_ups_output_load_percent:
+    sources:
+      - metric: lgpPwrLineMeasurementPercentLoad
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.5}
+        labels: {id: lgpPwrLineMeasurementIndex}
+  # UNITS "0.1 Percent".
+  snmp_ups_load_percent:
+    sources:
+      - metric: lgpPwrMeasurementPointVAPercent
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.5}
+        transforms: [{scale: 0.1}]
+  snmp_ups_output_frequency_hertz:
+    sources:
+      - metric: lgpPwrMeasurementPointFrequency
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.5}
+
+  snmp_ups_bypass_voltage_volts:
+    sources:
+      - metric: lgpPwrLineMeasurementVolts
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.7}
+        labels: {id: lgpPwrLineMeasurementIndex}
+  snmp_ups_bypass_frequency_hertz:
+    sources:
+      - metric: lgpPwrMeasurementPointFrequency
+        when: {label: lgpPwrMeasurementPointId, equals: 1.3.6.1.4.1.476.1.42.3.5.2.1.7}
+
+  snmp_ups_alarms_active:
+    sources:
+      - metric: lgpConditionsPresent
+  snmp_ups_self_test_status_info:
+    sources:
+      - metric: lgpPwrBatteryTestResult
+        enum: ups_test_result_liebert

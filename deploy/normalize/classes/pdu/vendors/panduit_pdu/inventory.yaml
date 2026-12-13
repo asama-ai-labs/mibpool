@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: panduit_pdu
+module: inventory
+mappings:
+  snmp_pdu_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        pdu_id: "1"
+      fields:
+        manufacturer: panduitPduManufacturer
+        model: panduitPduPartNumber
+        serial_number: panduitPduSerialNum
+        firmware_version: panduitPduNmcFwVersion
+        hostname: sysName
+        part_number: panduitPduPartNumber
+        hw_rev: panduitPduHwVersion
+      field_enums:
+        manufacturer: manufacturer
+
+  snmp_pdu_inlet_info:
+    join_info:
+      indexes: [panduitPduIndex]
+      fields:
+        pdu_id: panduitPduIndex
+        id: panduitPduIndex
+        input_type: panduitPduInputType
+        rated_va: panduitPduInputRating
+        voltage_type: panduitPduOutputVoltType
+      scales:
+        rated_va: 0.1
+      field_enums:
+        input_type: input_type_panduit_pdu
+        voltage_type: voltage_type_panduit
+
+  snmp_pdu_phase_info:
+    join_info:
+      indexes: [panduitPduIndex, panduitPduPhaseIndex]
+      fields:
+        pdu_id: panduitPduIndex
+        inlet_id: panduitPduIndex
+        id: panduitPduPhaseIndex
+        name: panduitPduPhaseName
+        rated_amps: panduitPduPhaseCurrentRating
+      scales:
+        rated_amps: 0.01
+
+  snmp_pdu_breaker_info:
+    join_info:
+      indexes: [panduitPduIndex, panduitPduGroupIndex]
+      fields:
+        pdu_id: panduitPduIndex
+        id: panduitPduGroupIndex
+        name: panduitPduGroupName
+        pole_type: panduitPduGroupType
+        rated_amps: panduitPduGroupBreakerRating
+        phase_id: panduitPduGroupPhaseNumber
+        outlet_count: panduitPduGroupOutletCount
+      scales:
+        rated_amps: 0.01
+      field_enums:
+        pole_type: pole_type_panduit_pdu
+
+  snmp_pdu_outlet_info:
+    join_info:
+      indexes: [panduitPduIndex, panduitPduOutletIndex]
+      fields:
+        pdu_id: panduitPduIndex
+        id: panduitPduOutletIndex
+        name: panduitPduOutletName
+        receptacle: panduitPduOutletType
+        rated_amps: panduitPduOutletCurrentRating
+        phase_id: panduitPduOutletPhaseNumber
+        breaker_id: panduitPduOutletGroupNumber
+        switchable: panduitPduOutletControllable
+      scales:
+        rated_amps: 0.01
+      field_enums:
+        receptacle: receptacle
+        switchable: switchable

@@ -1,0 +1,5 @@
+module inventory pdu_apc_pdu_inventory
+module telemetry pdu_apc_pdu_telemetry
+telemetry snmp_pdu_inlet_power_health_info 1
+telemetry snmp_pdu_phase_current_amperes 1
+telemetry snmp_pdu_phase_power_health_info 1

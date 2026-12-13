@@ -1,0 +1,110 @@
+# Synthetic vertiv_liebert_pdu telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# pdu_vertiv_liebert_pdu_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE lgpPduAuxMeasHum gauge
+lgpPduAuxMeasHum{lgpPduAuxMeasSensorIndex="2",lgpPduAuxMeasSensorMeasurementIndex="1",lgpPduAuxMeasType="2",lgpPduEntryIndex="1"} 452
+# TYPE lgpPduAuxMeasTempDegC gauge
+lgpPduAuxMeasTempDegC{lgpPduAuxMeasSensorIndex="1",lgpPduAuxMeasSensorMeasurementIndex="1",lgpPduAuxMeasType="1",lgpPduEntryIndex="1"} 235
+# TYPE lgpPduPsEntryApTotal gauge
+lgpPduPsEntryApTotal{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1"} 1600
+# TYPE lgpPduPsEntryEnergyAccum gauge
+lgpPduPsEntryEnergyAccum{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1"} 20450
+# TYPE lgpPduPsEntryPfTotal gauge
+lgpPduPsEntryPfTotal{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1"} 94
+# TYPE lgpPduPsEntryPwrTotal gauge
+lgpPduPsEntryPwrTotal{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1"} 1500
+# TYPE lgpPduPsLineEntryApLN gauge
+lgpPduPsLineEntryApLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="1"} 560
+lgpPduPsLineEntryApLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="2"} 430
+lgpPduPsLineEntryApLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="3"} 610
+# TYPE lgpPduPsLineEntryEcHundredths gauge
+lgpPduPsLineEntryEcHundredths{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="1"} 242
+lgpPduPsLineEntryEcHundredths{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="2"} 180
+lgpPduPsLineEntryEcHundredths{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="3"} 230
+# TYPE lgpPduPsLineEntryEpLNTenths gauge
+lgpPduPsLineEntryEpLNTenths{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="1"} 2381
+lgpPduPsLineEntryEpLNTenths{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="2"} 2395
+lgpPduPsLineEntryEpLNTenths{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="3"} 2370
+# TYPE lgpPduPsLineEntryPfLN gauge
+lgpPduPsLineEntryPfLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="1"} 93
+lgpPduPsLineEntryPfLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="2"} 93
+lgpPduPsLineEntryPfLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="3"} 93
+# TYPE lgpPduPsLineEntryPwrLN gauge
+lgpPduPsLineEntryPwrLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="1"} 520
+lgpPduPsLineEntryPwrLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="2"} 400
+lgpPduPsLineEntryPwrLN{lgpPduEntryIndex="1",lgpPduPsEntryIndex="1",lgpPduPsLineEntryIndex="3"} 580
+# TYPE lgpPduRbEntryAp gauge
+lgpPduRbEntryAp{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1"} 548
+lgpPduRbEntryAp{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2"} 370
+# TYPE lgpPduRbEntryEcHundredths gauge
+lgpPduRbEntryEcHundredths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1"} 228
+lgpPduRbEntryEcHundredths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2"} 150
+# TYPE lgpPduRbEntryEnergyAccum gauge
+lgpPduRbEntryEnergyAccum{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1"} 1000
+lgpPduRbEntryEnergyAccum{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2"} 2000
+# TYPE lgpPduRbEntryEpLNTenths gauge
+lgpPduRbEntryEpLNTenths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1"} 2385
+lgpPduRbEntryEpLNTenths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2"} 2390
+# TYPE lgpPduRbEntryPf gauge
+lgpPduRbEntryPf{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1"} 91
+lgpPduRbEntryPf{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2"} 91
+# TYPE lgpPduRbEntryPwr gauge
+lgpPduRbEntryPwr{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1"} 508
+lgpPduRbEntryPwr{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2"} 330
+# TYPE lgpPduRcpEntryApOut gauge
+lgpPduRcpEntryApOut{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 250
+lgpPduRcpEntryApOut{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 226
+lgpPduRcpEntryApOut{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 310
+lgpPduRcpEntryApOut{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 10
+# TYPE lgpPduRcpEntryEcHundredths gauge
+lgpPduRcpEntryEcHundredths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 120
+lgpPduRcpEntryEcHundredths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 108
+lgpPduRcpEntryEcHundredths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 150
+lgpPduRcpEntryEcHundredths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 0
+# TYPE lgpPduRcpEntryEnergyAccum gauge
+lgpPduRcpEntryEnergyAccum{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 77
+lgpPduRcpEntryEnergyAccum{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 77
+lgpPduRcpEntryEnergyAccum{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 77
+lgpPduRcpEntryEnergyAccum{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 77
+# TYPE lgpPduRcpEntryEpTenths gauge
+lgpPduRcpEntryEpTenths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 2385
+lgpPduRcpEntryEpTenths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 2385
+lgpPduRcpEntryEpTenths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 2390
+lgpPduRcpEntryEpTenths{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 2390
+# TYPE lgpPduRcpEntryFreq gauge
+lgpPduRcpEntryFreq{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 500
+lgpPduRcpEntryFreq{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 500
+lgpPduRcpEntryFreq{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 500
+lgpPduRcpEntryFreq{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 500
+# TYPE lgpPduRcpEntryOperationCondition gauge
+lgpPduRcpEntryOperationCondition{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 1
+lgpPduRcpEntryOperationCondition{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 2
+lgpPduRcpEntryOperationCondition{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 1
+lgpPduRcpEntryOperationCondition{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 4
+# TYPE lgpPduRcpEntryPf gauge
+lgpPduRcpEntryPf{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 90
+lgpPduRcpEntryPf{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 90
+lgpPduRcpEntryPf{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 90
+lgpPduRcpEntryPf{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 90
+# TYPE lgpPduRcpEntryPwrOut gauge
+lgpPduRcpEntryPwrOut{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 240
+lgpPduRcpEntryPwrOut{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 216
+lgpPduRcpEntryPwrOut{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 300
+lgpPduRcpEntryPwrOut{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 0
+# TYPE lgpPduRcpEntryPwrState gauge
+lgpPduRcpEntryPwrState{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="1"} 2
+lgpPduRcpEntryPwrState{lgpPduEntryIndex="1",lgpPduRbEntryIndex="1",lgpPduRcpEntryIndex="2"} 2
+lgpPduRcpEntryPwrState{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="1"} 2
+lgpPduRcpEntryPwrState{lgpPduEntryIndex="1",lgpPduRbEntryIndex="2",lgpPduRcpEntryIndex="2"} 1
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="pdu_vertiv_liebert_pdu_telemetry",vendor="vertiv_liebert_pdu"} 0.004064875
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="pdu_vertiv_liebert_pdu_telemetry"} 0.002925041
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="pdu_vertiv_liebert_pdu_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="pdu_vertiv_liebert_pdu_telemetry"} 27
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="pdu_vertiv_liebert_pdu_telemetry"} 71
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="pdu_vertiv_liebert_pdu_telemetry"} 0.002744041

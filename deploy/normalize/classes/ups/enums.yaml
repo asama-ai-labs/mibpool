@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# UPS enum tables. Table names start with ups_ because class enum tables are
+# shared across classes once loaded. Vendor-specific codes live in each
+# vendor's enums.yaml.
+enums:
+  # UPS-MIB upsBatteryStatus; also LIEBERT-GP-POWER-MIB lgpPwrBatteryCapacityStatus.
+  ups_battery_status:
+    "1": Unknown
+    "2": Normal
+    "3": Low
+    "4": Depleted
+  # UPS-MIB upsOutputSource; also xupsOutputSource 1-7 and lgpPwrStateUpsOutputSource.
+  ups_output_source:
+    "1": other
+    "2": off
+    "3": normal
+    "4": bypass
+    "5": battery
+    "6": boost
+    "7": trim
+  # UPS-MIB upsTestResultsSummary.
+  ups_test_result:
+    "1": passed
+    "2": warning
+    "3": failed
+    "4": aborted
+    "5": in_progress
+    "6": not_run
+  # Case fold of upsIdentManufacturer / xupsIdentManufacturer ("EATON", "DELL").
+  # Looked up as reported, then lower-cased.
+  ups_manufacturer:
+    eaton: Eaton
+    dell: Dell
+    apc: APC
+    vertiv: Vertiv
+    liebert: Liebert

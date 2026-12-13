@@ -1,0 +1,45 @@
+# Synthetic powerscale telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# storage_powerscale_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE clusterHealth gauge
+clusterHealth 1
+# TYPE clusterIfsInBytes gauge
+clusterIfsInBytes 9.12345678901234e+14
+# TYPE clusterIfsOutBytes gauge
+clusterIfsOutBytes 1.823456789012345e+15
+# TYPE diskChassisNumber gauge
+diskChassisNumber{diskBay="1"} 1
+diskChassisNumber{diskBay="2"} 1
+diskChassisNumber{diskBay="3"} 1
+diskChassisNumber{diskBay="4"} 1
+# TYPE diskStatus gauge
+diskStatus{diskBay="1",diskStatus="HEALTHY"} 1
+diskStatus{diskBay="2",diskStatus="SMARTFAIL"} 1
+diskStatus{diskBay="3",diskStatus="DEAD"} 1
+diskStatus{diskBay="4",diskStatus="EMPTY"} 1
+# TYPE fanSpeed gauge
+fanSpeed{fanDescription="Chassis fan 0",fanName="Fan0_Speed",fanNumber="1"} 10560
+fanSpeed{fanDescription="Chassis fan 1",fanName="Fan1_Speed",fanNumber="2"} 10440
+# TYPE ifsAvailableBytes gauge
+ifsAvailableBytes 4.52e+14
+# TYPE ifsTotalBytes gauge
+ifsTotalBytes 1.205e+15
+# TYPE ifsUsedBytes gauge
+ifsUsedBytes 7.23e+14
+# TYPE nodeHealth gauge
+nodeHealth 0
+# TYPE nodeName gauge
+nodeName{nodeName="pscale-1"} 1
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="storage_powerscale_telemetry"} 0.00091825
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="storage_powerscale_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="storage_powerscale_telemetry"} 9
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="storage_powerscale_telemetry"} 28
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="storage_powerscale_telemetry"} 0.000854333
+# TYPE tempSensorValue gauge
+tempSensorValue{tempSensorDescription="Air inlet temperature",tempSensorName="Temp_Inlet",tempSensorNumber="1",tempSensorValue="24.0"} 1
+tempSensorValue{tempSensorDescription="CPU 0 temperature",tempSensorName="Temp_CPU0",tempSensorNumber="2",tempSensorValue="51.5"} 1

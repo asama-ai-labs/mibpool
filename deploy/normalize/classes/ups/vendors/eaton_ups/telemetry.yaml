@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: eaton_ups
+module: telemetry
+mappings:
+  snmp_ups_battery_status_info:
+    sources:
+      - metric: xupsBatteryAbmStatus
+        enum: ups_battery_status_eaton
+  # xupsBatteryAged yes(1) -> 1, no(2) -> 0.
+  snmp_ups_battery_replace_needed:
+    sources:
+      - metric: xupsBatteryAged
+        transforms: [{scale: -1, offset: 2}]
+  snmp_ups_battery_charge_percent:
+    sources:
+      - metric: xupsBatCapacity
+  # UNITS "seconds".
+  snmp_ups_battery_runtime_seconds:
+    sources:
+      - metric: xupsBatTimeRemaining
+  snmp_ups_battery_voltage_volts:
+    sources:
+      - metric: xupsBatVoltage
+  snmp_ups_battery_current_amperes:
+    sources:
+      - metric: xupsBatCurrent
+
+  # Voltages, currents and watts are whole units; frequencies are 0.1 Hz.
+  snmp_ups_input_voltage_volts:
+    sources:
+      - metric: xupsInputVoltage
+        labels: {id: xupsInputPhase}
+  snmp_ups_input_current_amperes:
+    sources:
+      - metric: xupsInputCurrent
+        labels: {id: xupsInputPhase}
+  snmp_ups_input_power_watts:
+    sources:
+      - metric: xupsInputWatts
+        labels: {id: xupsInputPhase}
+  snmp_ups_input_frequency_hertz:
+    sources:
+      - metric: xupsInputFrequency
+        transforms: [{scale: 0.1}]
+
+  snmp_ups_output_status_info:
+    sources:
+      - metric: xupsOutputSource
+        enum: ups_output_source_eaton
+  snmp_ups_output_voltage_volts:
+    sources:
+      - metric: xupsOutputVoltage
+        labels: {id: xupsOutputPhase}
+  snmp_ups_output_current_amperes:
+    sources:
+      - metric: xupsOutputCurrent
+        labels: {id: xupsOutputPhase}
+  snmp_ups_output_power_watts:
+    sources:
+      - metric: xupsOutputWatts
+        labels: {id: xupsOutputPhase}
+  snmp_ups_output_load_percent:
+    sources:
+      - metric: xupsOutputPercentLoad
+        labels: {id: xupsOutputPhase}
+  snmp_ups_load_percent:
+    sources:
+      - metric: xupsOutputLoad
+  snmp_ups_output_frequency_hertz:
+    sources:
+      - metric: xupsOutputFrequency
+        transforms: [{scale: 0.1}]
+
+  snmp_ups_bypass_voltage_volts:
+    sources:
+      - metric: xupsBypassVoltage
+        labels: {id: xupsBypassPhase}
+  snmp_ups_bypass_frequency_hertz:
+    sources:
+      - metric: xupsBypassFrequency
+        transforms: [{scale: 0.1}]
+
+  snmp_ups_ambient_temperature_celsius:
+    sources:
+      - metric: xupsEnvAmbientTemp
+  snmp_ups_alarms_active:
+    sources:
+      - metric: xupsAlarms
+  snmp_ups_self_test_status_info:
+    sources:
+      - metric: xupsTestBatteryStatus
+        enum: ups_test_result_eaton

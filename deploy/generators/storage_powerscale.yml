@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Dell PowerScale / Isilon OneFS walks for mibpool. Written from ISILON-MIB; not yet
+# checked against a live device (see docs/MIBS.md). Module names match the powerscale profile.yaml.
+#
+# The cluster group (12124.1) is cluster-wide; the node group (12124.2) describes the
+# node whose agent answers: its chassis, disks, fans and temperature sensors.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  storage_powerscale_telemetry:
+    walk:
+      - 1.3.6.1.4.1.12124.1.1.2           # clusterHealth
+      - 1.3.6.1.4.1.12124.1.2.1.1         # clusterIfsInBytes
+      - 1.3.6.1.4.1.12124.1.2.1.3         # clusterIfsOutBytes
+      - 1.3.6.1.4.1.12124.1.3.1           # ifsTotalBytes
+      - 1.3.6.1.4.1.12124.1.3.2           # ifsUsedBytes
+      - 1.3.6.1.4.1.12124.1.3.3           # ifsAvailableBytes
+      - 1.3.6.1.4.1.12124.2.1.1           # nodeName
+      - 1.3.6.1.4.1.12124.2.1.2           # nodeHealth
+      # diskTable status
+      - 1.3.6.1.4.1.12124.2.52.1.3        # diskChassisNumber
+      - 1.3.6.1.4.1.12124.2.52.1.5        # diskStatus
+      # fans and temperatures
+      - 1.3.6.1.4.1.12124.2.53.1.4        # fanSpeed
+      - 1.3.6.1.4.1.12124.2.54.1.4        # tempSensorValue
+    lookups:
+      - source_indexes: [fanNumber]
+        lookup: 1.3.6.1.4.1.12124.2.53.1.2   # fanName
+        drop_source_indexes: false
+      - source_indexes: [fanNumber]
+        lookup: 1.3.6.1.4.1.12124.2.53.1.3   # fanDescription
+        drop_source_indexes: false
+      - source_indexes: [tempSensorNumber]
+        lookup: 1.3.6.1.4.1.12124.2.54.1.2   # tempSensorName
+        drop_source_indexes: false
+      - source_indexes: [tempSensorNumber]
+        lookup: 1.3.6.1.4.1.12124.2.54.1.3   # tempSensorDescription
+        drop_source_indexes: false
+    overrides:
+      nodeName:
+        type: DisplayString
+      diskStatus:
+        type: DisplayString
+      tempSensorValue:
+        type: DisplayString
+      fanName:
+        type: DisplayString
+      fanDescription:
+        type: DisplayString
+      tempSensorName:
+        type: DisplayString
+      tempSensorDescription:
+        type: DisplayString
+
+  storage_powerscale_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                     # SNMPv2-MIB system
+      - 1.3.6.1.4.1.12124.1.1.1           # clusterName
+      - 1.3.6.1.4.1.12124.1.1.3           # clusterGUID
+      - 1.3.6.1.4.1.12124.2.1.1           # nodeName
+      - 1.3.6.1.4.1.12124.2.1.3           # nodeType
+      - 1.3.6.1.4.1.12124.2.51.1.3        # chassisSerialNumber
+      - 1.3.6.1.4.1.12124.2.51.1.4        # chassisModel
+      # diskTable identity
+      - 1.3.6.1.4.1.12124.2.52.1.2        # diskLogicalNumber
+      - 1.3.6.1.4.1.12124.2.52.1.3        # diskChassisNumber
+      - 1.3.6.1.4.1.12124.2.52.1.4        # diskDeviceName
+      - 1.3.6.1.4.1.12124.2.52.1.6        # diskModel
+      - 1.3.6.1.4.1.12124.2.52.1.7        # diskSerialNumber
+      - 1.3.6.1.4.1.12124.2.52.1.8        # diskFirmwareVersion
+      - 1.3.6.1.4.1.12124.2.52.1.9        # diskSizeBytes
+    lookups:
+      - source_indexes: [diskBay]
+        lookup: 1.3.6.1.4.1.12124.2.52.1.2  # diskLogicalNumber
+        drop_source_indexes: false
+      - source_indexes: [diskBay]
+        lookup: 1.3.6.1.4.1.12124.2.52.1.3  # diskChassisNumber
+        drop_source_indexes: false
+      - source_indexes: [diskBay]
+        lookup: 1.3.6.1.4.1.12124.2.52.1.4  # diskDeviceName
+        drop_source_indexes: false
+      - source_indexes: [diskBay]
+        lookup: 1.3.6.1.4.1.12124.2.52.1.6  # diskModel
+        drop_source_indexes: false
+      - source_indexes: [diskBay]
+        lookup: 1.3.6.1.4.1.12124.2.52.1.7  # diskSerialNumber
+        drop_source_indexes: false
+      - source_indexes: [diskBay]
+        lookup: 1.3.6.1.4.1.12124.2.52.1.8  # diskFirmwareVersion
+        drop_source_indexes: false
+      - source_indexes: [diskBay]
+        lookup: 1.3.6.1.4.1.12124.2.52.1.5  # diskStatus (skips empty bays)
+        drop_source_indexes: false
+    overrides:
+      sysDescr:
+        type: DisplayString
+      sysName:
+        type: DisplayString
+      sysLocation:
+        type: DisplayString
+      sysContact:
+        type: DisplayString
+      clusterName:
+        type: DisplayString
+      clusterGUID:
+        type: DisplayString
+      nodeName:
+        type: DisplayString
+      chassisSerialNumber:
+        type: DisplayString
+      chassisModel:
+        type: DisplayString
+      diskDeviceName:
+        type: DisplayString
+      diskStatus:
+        type: DisplayString
+      diskModel:
+        type: DisplayString
+      diskSerialNumber:
+        type: DisplayString
+      diskFirmwareVersion:
+        type: DisplayString

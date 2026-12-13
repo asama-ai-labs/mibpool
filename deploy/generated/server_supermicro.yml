@@ -1,0 +1,581 @@
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  server_supermicro_inventory:
+    walk:
+    - 1.3.6.1.4.1.21317.1.14.2.1.13
+    - 1.3.6.1.4.1.21317.1.6.2.1.2
+    - 1.3.6.1.4.1.21317.1.6.2.1.3
+    - 1.3.6.1.4.1.21317.1.6.2.1.4
+    - 1.3.6.1.4.1.21317.1.6.2.1.6
+    - 1.3.6.1.4.1.21317.1.6.3.1.2
+    - 1.3.6.1.4.1.21317.1.6.3.1.3
+    - 1.3.6.1.4.1.21317.1.6.3.1.4
+    - 1.3.6.1.4.1.21317.1.6.3.1.5
+    - 1.3.6.1.4.1.21317.1.6.3.1.6
+    - 1.3.6.1.4.1.21317.1.6.3.1.7
+    - 1.3.6.1.4.1.21317.1.6.3.1.8
+    - 1.3.6.1.4.1.21317.1.7.1.1.2
+    - 1.3.6.1.4.1.21317.1.7.1.1.3
+    - 1.3.6.1.4.1.21317.1.7.1.1.5
+    - 1.3.6.1.4.1.21317.1.7.2.1.10
+    - 1.3.6.1.4.1.21317.1.7.2.1.8
+    - 1.3.6.1.4.1.21317.1.7.3.1.12
+    - 1.3.6.1.4.1.21317.1.7.3.1.5
+    get:
+    - 1.3.6.1.4.1.21317.1.16.1.2.0
+    - 1.3.6.1.4.1.21317.1.16.1.3.0
+    - 1.3.6.1.4.1.21317.1.16.2.2.0
+    - 1.3.6.1.4.1.21317.1.16.2.3.0
+    - 1.3.6.1.4.1.21317.1.16.2.4.0
+    - 1.3.6.1.4.1.21317.1.16.2.5.0
+    - 1.3.6.1.4.1.21317.1.16.3.2.0
+    - 1.3.6.1.4.1.21317.1.16.3.3.0
+    - 1.3.6.1.4.1.21317.1.16.3.4.0
+    - 1.3.6.1.4.1.21317.1.16.3.6.0
+    - 1.3.6.1.4.1.21317.1.16.3.7.0
+    - 1.3.6.1.4.1.21317.1.5.1.0
+    - 1.3.6.1.4.1.21317.1.5.2.0
+    - 1.3.6.1.4.1.21317.1.5.3.0
+    - 1.3.6.1.4.1.21317.1.5.4.0
+    - 1.3.6.1.4.1.21317.1.5.5.0
+    - 1.3.6.1.4.1.21317.1.5.7.0
+    metrics:
+    - name: psuSerialNumber
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.13
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: chassisPartNumber
+      oid: 1.3.6.1.4.1.21317.1.16.1.2
+      type: DisplayString
+      help: Manufacturer or FRU part number.
+    - name: chassisSerialNumber
+      oid: 1.3.6.1.4.1.21317.1.16.1.3
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+    - name: boardManufacturer
+      oid: 1.3.6.1.4.1.21317.1.16.2.2
+      type: DisplayString
+      help: FRU Board Manufacturer
+    - name: boardProductName
+      oid: 1.3.6.1.4.1.21317.1.16.2.3
+      type: DisplayString
+      help: FRU Board Product Name
+    - name: boardSerialNumber
+      oid: 1.3.6.1.4.1.21317.1.16.2.4
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+    - name: boardPartNumber
+      oid: 1.3.6.1.4.1.21317.1.16.2.5
+      type: DisplayString
+      help: Manufacturer or FRU part number.
+    - name: productManufacturer
+      oid: 1.3.6.1.4.1.21317.1.16.3.2
+      type: DisplayString
+      help: FRU Product Manufacturer
+    - name: productName
+      oid: 1.3.6.1.4.1.21317.1.16.3.3
+      type: DisplayString
+      help: FRU Product Name
+    - name: productPartNumber
+      oid: 1.3.6.1.4.1.21317.1.16.3.4
+      type: DisplayString
+      help: Manufacturer or FRU part number.
+    - name: productSerialNumber
+      oid: 1.3.6.1.4.1.21317.1.16.3.6
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+    - name: productAssetTag
+      oid: 1.3.6.1.4.1.21317.1.16.3.7
+      type: DisplayString
+      help: FRU Product Asset Tag
+    - name: bmcMajorVesion
+      oid: 1.3.6.1.4.1.21317.1.5.1
+      type: gauge
+      help: BMC Major Vesion
+    - name: bmcMinorVesion
+      oid: 1.3.6.1.4.1.21317.1.5.2
+      type: gauge
+      help: BMC Minor Vesion
+    - name: bmcBuildDate
+      oid: 1.3.6.1.4.1.21317.1.5.3
+      type: DisplayString
+      help: BMC FW Build Date
+    - name: biosVesion
+      oid: 1.3.6.1.4.1.21317.1.5.4
+      type: DisplayString
+      help: BIOS Vesion
+    - name: biosBuildDate
+      oid: 1.3.6.1.4.1.21317.1.5.5
+      type: DisplayString
+      help: BIOS Build Date
+    - name: bmcBuildVesion
+      oid: 1.3.6.1.4.1.21317.1.5.7
+      type: gauge
+      help: BMC Build Vesion
+    - name: cpuProcessor
+      oid: 1.3.6.1.4.1.21317.1.6.2.1.2
+      type: DisplayString
+      help: Processor name.
+      indexes:
+      - labelname: cpuNumber
+        type: gauge
+    - name: cpuSpeed
+      oid: 1.3.6.1.4.1.21317.1.6.2.1.3
+      type: gauge
+      help: Processor speed (MHz).
+      indexes:
+      - labelname: cpuNumber
+        type: gauge
+    - name: cpuCore
+      oid: 1.3.6.1.4.1.21317.1.6.2.1.4
+      type: gauge
+      help: The number of processor cores.
+      indexes:
+      - labelname: cpuNumber
+        type: gauge
+    - name: cpuManufacturer
+      oid: 1.3.6.1.4.1.21317.1.6.2.1.6
+      type: DisplayString
+      help: CPU Manufacturer
+      indexes:
+      - labelname: cpuNumber
+        type: gauge
+    - name: dimmLocation
+      oid: 1.3.6.1.4.1.21317.1.6.3.1.2
+      type: DisplayString
+      help: The location of this DIMM.
+      indexes:
+      - labelname: dimmNumber
+        type: gauge
+    - name: dimmMaxCapSpeed
+      oid: 1.3.6.1.4.1.21317.1.6.3.1.3
+      type: gauge
+      help: The max capable speed (MHz) of this DIMM.
+      indexes:
+      - labelname: dimmNumber
+        type: gauge
+    - name: dimmOpSpeed
+      oid: 1.3.6.1.4.1.21317.1.6.3.1.4
+      type: gauge
+      help: The current operation speed (MHz) of this DIMM.
+      indexes:
+      - labelname: dimmNumber
+        type: gauge
+    - name: dimmSize
+      oid: 1.3.6.1.4.1.21317.1.6.3.1.5
+      type: gauge
+      help: The size (MBytes) of this DIMM.
+      indexes:
+      - labelname: dimmNumber
+        type: gauge
+    - name: dimmSerialNo
+      oid: 1.3.6.1.4.1.21317.1.6.3.1.6
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+      indexes:
+      - labelname: dimmNumber
+        type: gauge
+    - name: dimmPartNo
+      oid: 1.3.6.1.4.1.21317.1.6.3.1.7
+      type: DisplayString
+      help: The serial number of this DIMM.
+      indexes:
+      - labelname: dimmNumber
+        type: gauge
+    - name: dimmManufacturer
+      oid: 1.3.6.1.4.1.21317.1.6.3.1.8
+      type: DisplayString
+      help: The manufacturer of this DIMM.
+      indexes:
+      - labelname: dimmNumber
+        type: gauge
+    - name: controllerProductName
+      oid: 1.3.6.1.4.1.21317.1.7.1.1.2
+      type: DisplayString
+      help: Product name of the controller.
+      indexes:
+      - labelname: controllerNumber
+        type: gauge
+    - name: controllerSerial
+      oid: 1.3.6.1.4.1.21317.1.7.1.1.3
+      type: DisplayString
+      help: Serial number of the controller.
+      indexes:
+      - labelname: controllerNumber
+        type: gauge
+    - name: controllerFwVersion
+      oid: 1.3.6.1.4.1.21317.1.7.1.1.5
+      type: DisplayString
+      help: Firmware version of the controller.
+      indexes:
+      - labelname: controllerNumber
+        type: gauge
+    - name: hddSerialNumber
+      oid: 1.3.6.1.4.1.21317.1.7.2.1.10
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+      indexes:
+      - labelname: hddNumber
+        type: gauge
+    - name: hddModelName
+      oid: 1.3.6.1.4.1.21317.1.7.2.1.8
+      type: DisplayString
+      help: Model name of the HDD.
+      indexes:
+      - labelname: hddNumber
+        type: gauge
+    - name: volName
+      oid: 1.3.6.1.4.1.21317.1.7.3.1.12
+      type: DisplayString
+      help: The name of the volume.
+      indexes:
+      - labelname: volNumber
+        type: gauge
+    - name: priRaidLevel
+      oid: 1.3.6.1.4.1.21317.1.7.3.1.5
+      type: gauge
+      help: Primary raid level of the volume.
+      indexes:
+      - labelname: volNumber
+        type: gauge
+  server_supermicro_telemetry:
+    walk:
+    - 1.3.6.1.4.1.10876.2.1.1.1.1.12
+    - 1.3.6.1.4.1.10876.2.1.1.1.1.2
+    - 1.3.6.1.4.1.10876.2.1.1.1.1.3
+    - 1.3.6.1.4.1.10876.2.1.1.1.1.4
+    - 1.3.6.1.4.1.10876.2.1.1.1.1.5
+    - 1.3.6.1.4.1.10876.2.1.1.1.1.6
+    - 1.3.6.1.4.1.21317.1.14.2.1.10
+    - 1.3.6.1.4.1.21317.1.14.2.1.11
+    - 1.3.6.1.4.1.21317.1.14.2.1.12
+    - 1.3.6.1.4.1.21317.1.14.2.1.2
+    - 1.3.6.1.4.1.21317.1.14.2.1.3
+    - 1.3.6.1.4.1.21317.1.14.2.1.4
+    - 1.3.6.1.4.1.21317.1.14.2.1.5
+    - 1.3.6.1.4.1.21317.1.14.2.1.8
+    - 1.3.6.1.4.1.21317.1.14.2.1.9
+    - 1.3.6.1.4.1.21317.1.3.1.10
+    - 1.3.6.1.4.1.21317.1.3.1.13
+    - 1.3.6.1.4.1.21317.1.3.1.2
+    - 1.3.6.1.4.1.21317.1.3.1.5
+    - 1.3.6.1.4.1.21317.1.3.1.6
+    - 1.3.6.1.4.1.21317.1.3.1.7
+    - 1.3.6.1.4.1.21317.1.3.1.8
+    - 1.3.6.1.4.1.21317.1.3.1.9
+    - 1.3.6.1.4.1.21317.1.7.2.1.12
+    - 1.3.6.1.4.1.21317.1.7.3.1.11
+    - 1.3.6.1.4.1.21317.1.7.3.1.12
+    get:
+    - 1.3.6.1.4.1.10876.2.2.0
+    metrics:
+    - name: smHealthMonitorStatus
+      oid: 1.3.6.1.4.1.10876.2.1.1.1.1.12
+      type: gauge
+      help: Indicates the status of the monitor device
+      indexes:
+      - labelname: smHealthMonitorIndex
+        type: gauge
+      lookups:
+      - labels:
+        - smHealthMonitorIndex
+        labelname: smHealthMonitorName
+        oid: 1.3.6.1.4.1.10876.2.1.1.1.1.2
+        type: DisplayString
+    - name: smHealthMonitorName
+      oid: 1.3.6.1.4.1.10876.2.1.1.1.1.2
+      type: DisplayString
+      help: A textual full name assigned to the Monitor device
+      indexes:
+      - labelname: smHealthMonitorIndex
+        type: gauge
+      lookups:
+      - labels:
+        - smHealthMonitorIndex
+        labelname: smHealthMonitorName
+        oid: 1.3.6.1.4.1.10876.2.1.1.1.1.2
+        type: DisplayString
+    - name: smHealthMonitorType
+      oid: 1.3.6.1.4.1.10876.2.1.1.1.1.3
+      type: gauge
+      help: Identifies this Monitor device type.
+      indexes:
+      - labelname: smHealthMonitorIndex
+        type: gauge
+      lookups:
+      - labels:
+        - smHealthMonitorIndex
+        labelname: smHealthMonitorName
+        oid: 1.3.6.1.4.1.10876.2.1.1.1.1.2
+        type: DisplayString
+    - name: smHealthMonitorReading
+      oid: 1.3.6.1.4.1.10876.2.1.1.1.1.4
+      type: gauge
+      help: Current measured sensor reading.
+      indexes:
+      - labelname: smHealthMonitorIndex
+        type: gauge
+      lookups:
+      - labels:
+        - smHealthMonitorIndex
+        labelname: smHealthMonitorName
+        oid: 1.3.6.1.4.1.10876.2.1.1.1.1.2
+        type: DisplayString
+    - name: smHealthMonitorHighLimit
+      oid: 1.3.6.1.4.1.10876.2.1.1.1.1.5
+      type: gauge
+      help: Indicates the the High limit for the Monitor device that are currently
+        in use on the managed device
+      indexes:
+      - labelname: smHealthMonitorIndex
+        type: gauge
+      lookups:
+      - labels:
+        - smHealthMonitorIndex
+        labelname: smHealthMonitorName
+        oid: 1.3.6.1.4.1.10876.2.1.1.1.1.2
+        type: DisplayString
+    - name: smHealthMonitorLowLimit
+      oid: 1.3.6.1.4.1.10876.2.1.1.1.1.6
+      type: gauge
+      help: Indicates the value for the Low limitation for the Monitor device that
+        are currently in use on the managed device
+      indexes:
+      - labelname: smHealthMonitorIndex
+        type: gauge
+      lookups:
+      - labels:
+        - smHealthMonitorIndex
+        labelname: smHealthMonitorName
+        oid: 1.3.6.1.4.1.10876.2.1.1.1.1.2
+        type: DisplayString
+    - name: smHealthAllinoneStatus
+      oid: 1.3.6.1.4.1.10876.2.2
+      type: gauge
+      help: Indicates the all-in-one status of the monitoring items
+    - name: temperature2
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.10
+      type: gauge
+      help: PSU Temperature2.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: fanRPM1
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.11
+      type: gauge
+      help: PSU Fan RPM1.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: fanRPM2
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.12
+      type: gauge
+      help: PSU Fan RPM2.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: psuStatus
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.2
+      type: gauge
+      help: PSU Status.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+      enum_values:
+        0: fail
+        1: good
+    - name: inputVoltage
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.3
+      type: DisplayString
+      help: PSU Input Voltage.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: inputCurrent
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.4
+      type: DisplayString
+      help: PSU Input Current.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: inputPower
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.5
+      type: gauge
+      help: PSU Input Power.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: outputPower
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.8
+      type: gauge
+      help: PSU Output Power.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: temperature1
+      oid: 1.3.6.1.4.1.21317.1.14.2.1.9
+      type: gauge
+      help: PSU Temperature1.
+      indexes:
+      - labelname: psuIndex
+        type: gauge
+    - name: unrThreshold
+      oid: 1.3.6.1.4.1.21317.1.3.1.10
+      type: DisplayString
+      help: The total number of octets received on the interface, including framing
+        characters
+      indexes:
+      - labelname: sensorNumber
+        type: gauge
+      lookups:
+      - labels:
+        - sensorNumber
+        labelname: sensorIDString
+        oid: 1.3.6.1.4.1.21317.1.3.1.13
+        type: DisplayString
+    - name: sensorIDString
+      oid: 1.3.6.1.4.1.21317.1.3.1.13
+      type: DisplayString
+      help: 16-byte length field for displaying each available sensors' ID string.
+      indexes:
+      - labelname: sensorNumber
+        type: gauge
+      lookups:
+      - labels:
+        - sensorNumber
+        labelname: sensorIDString
+        oid: 1.3.6.1.4.1.21317.1.3.1.13
+        type: DisplayString
+      regex_extracts:
+        Kind:
+        - value: '1'
+          regex: ^(?:(?i).*temp.*)$
+        - value: '2'
+          regex: ^(?:(?i).*fan.*)$
+        - value: '5'
+          regex: ^(?:(?i).*intru.*)$
+        - value: '4'
+          regex: ^(?:(?i).*(status|power|watt|curr|amp).*)$
+        - value: '3'
+          regex: ^(?:.*[Vv].*)$
+    - name: sensorReading
+      oid: 1.3.6.1.4.1.21317.1.3.1.2
+      type: DisplayString
+      help: Current measured sensor reading.
+      indexes:
+      - labelname: sensorNumber
+        type: gauge
+      lookups:
+      - labels:
+        - sensorNumber
+        labelname: sensorIDString
+        oid: 1.3.6.1.4.1.21317.1.3.1.13
+        type: DisplayString
+    - name: lncThreshold
+      oid: 1.3.6.1.4.1.21317.1.3.1.5
+      type: DisplayString
+      help: An estimate of the interface's current bandwidth in bits per second
+      indexes:
+      - labelname: sensorNumber
+        type: gauge
+      lookups:
+      - labels:
+        - sensorNumber
+        labelname: sensorIDString
+        oid: 1.3.6.1.4.1.21317.1.3.1.13
+        type: DisplayString
+    - name: lcThreshold
+      oid: 1.3.6.1.4.1.21317.1.3.1.6
+      type: DisplayString
+      help: The interface's address at its protocol sub-layer
+      indexes:
+      - labelname: sensorNumber
+        type: gauge
+      lookups:
+      - labels:
+        - sensorNumber
+        labelname: sensorIDString
+        oid: 1.3.6.1.4.1.21317.1.3.1.13
+        type: DisplayString
+    - name: lnrThreshold
+      oid: 1.3.6.1.4.1.21317.1.3.1.7
+      type: DisplayString
+      help: The desired state of the interface
+      indexes:
+      - labelname: sensorNumber
+        type: gauge
+      lookups:
+      - labels:
+        - sensorNumber
+        labelname: sensorIDString
+        oid: 1.3.6.1.4.1.21317.1.3.1.13
+        type: DisplayString
+    - name: uncThreshold
+      oid: 1.3.6.1.4.1.21317.1.3.1.8
+      type: DisplayString
+      help: The current operational state of the interface
+      indexes:
+      - labelname: sensorNumber
+        type: gauge
+      lookups:
+      - labels:
+        - sensorNumber
+        labelname: sensorIDString
+        oid: 1.3.6.1.4.1.21317.1.3.1.13
+        type: DisplayString
+    - name: ucThreshold
+      oid: 1.3.6.1.4.1.21317.1.3.1.9
+      type: DisplayString
+      help: The value of sysUpTime at the time the interface entered its current operational
+        state
+      indexes:
+      - labelname: sensorNumber
+        type: gauge
+      lookups:
+      - labels:
+        - sensorNumber
+        labelname: sensorIDString
+        oid: 1.3.6.1.4.1.21317.1.3.1.13
+        type: DisplayString
+    - name: hddFwState
+      oid: 1.3.6.1.4.1.21317.1.7.2.1.12
+      type: gauge
+      help: The firmware state of the HDD
+      indexes:
+      - labelname: hddNumber
+        type: gauge
+    - name: volState
+      oid: 1.3.6.1.4.1.21317.1.7.3.1.11
+      type: gauge
+      help: State of the volume
+      indexes:
+      - labelname: volNumber
+        type: gauge
+      lookups:
+      - labels:
+        - volNumber
+        labelname: volName
+        oid: 1.3.6.1.4.1.21317.1.7.3.1.12
+        type: DisplayString
+    - name: volName
+      oid: 1.3.6.1.4.1.21317.1.7.3.1.12
+      type: DisplayString
+      help: The name of the volume.
+      indexes:
+      - labelname: volNumber
+        type: gauge
+      lookups:
+      - labels:
+        - volNumber
+        labelname: volName
+        oid: 1.3.6.1.4.1.21317.1.7.3.1.12
+        type: DisplayString

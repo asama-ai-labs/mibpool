@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  health:
+    nonRecoverable: Critical
+    "2": Unknown
+  powersupply_sensor_state:
+    "1": Enabled
+    "2": Disabled
+    "3": StandbyOffline
+    presenceDetected: Enabled
+  drive_operational_state:
+    "1": Enabled
+    "2": Disabled
+    "3": StandbyOffline
+    ready: Enabled
+    online: Enabled
+    offline: Disabled
+  power_redundancy:
+    "1": Unknown
+    "2": Full
+    "3": Degraded
+    "4": Lost
+    full: Full
+    degraded: Degraded
+    lost: Lost

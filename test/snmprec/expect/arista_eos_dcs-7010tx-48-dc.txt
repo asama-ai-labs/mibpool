@@ -1,0 +1,10 @@
+inventory snmp_switch_card_info 1
+inventory snmp_switch_chassis_info 1
+inventory snmp_switch_fan_info 2
+inventory snmp_switch_psu_info 2
+inventory snmp_switch_system_info 1
+module inventory switch_arista_inventory
+module telemetry switch_arista_telemetry
+telemetry snmp_switch_fan_health_info 2
+telemetry snmp_switch_psu_health_info 2
+telemetry snmp_switch_temp_celsius 14

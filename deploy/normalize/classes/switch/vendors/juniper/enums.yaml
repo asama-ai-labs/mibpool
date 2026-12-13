@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # JUNIPER-MIB jnxOperatingState → health
+  jnx_state:
+    "1": Unknown   # unknown
+    "2": OK        # running
+    "3": OK        # ready
+    "4": Warning   # reset
+    "5": Warning   # runningAtFullSpeed (fans)
+    "6": Critical  # down
+    "7": OK        # standby

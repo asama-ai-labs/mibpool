@@ -1,0 +1,209 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# NetApp ONTAP 9 (cluster mode) walks for mibpool. Written from NETAPP-MIB; not yet
+# checked against a live device (see docs/MIBS.md). Module names match the netapp profile.yaml.
+#
+# Cluster identity and nodes come from clusterIdentity and nodeTable (indexed by the
+# IMPLIED node name). Aggregate and volume capacity come from dfTable's 64-bit KB
+# columns (df64*KBytes), state from aggrTable and volTable. ONTAP 9 does not fill the
+# 7-Mode per-disk RAID tables, so disks are reported through diskSummary counts.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  storage_netapp_telemetry:
+    walk:
+      - 1.3.6.1.4.1.789.1.2.2.4           # miscGlobalStatus
+      - 1.3.6.1.4.1.789.1.2.2.25          # miscGlobalStatusMessage
+      - 1.3.6.1.4.1.789.1.2.2.32          # misc64DiskReadBytes
+      - 1.3.6.1.4.1.789.1.2.2.33          # misc64DiskWriteBytes
+      - 1.3.6.1.4.1.789.1.2.2.36.1.2      # cDOTMiscGlobalStatus (per node)
+      # nodeTable health and environment
+      - 1.3.6.1.4.1.789.1.25.2.1.7        # nodeUptime
+      - 1.3.6.1.4.1.789.1.25.2.1.11       # nodeHealth
+      - 1.3.6.1.4.1.789.1.25.2.1.17       # nodeNvramBatteryStatus
+      - 1.3.6.1.4.1.789.1.25.2.1.18       # nodeEnvOverTemperature
+      - 1.3.6.1.4.1.789.1.25.2.1.19       # nodeEnvFailedFanCount
+      - 1.3.6.1.4.1.789.1.25.2.1.21       # nodeEnvFailedPowerSupplyCount
+      # dfTable capacity (64-bit KB)
+      - 1.3.6.1.4.1.789.1.5.4.1.2         # dfFileSys
+      - 1.3.6.1.4.1.789.1.5.4.1.23        # dfType
+      - 1.3.6.1.4.1.789.1.5.4.1.29        # df64TotalKBytes
+      - 1.3.6.1.4.1.789.1.5.4.1.30        # df64UsedKBytes
+      - 1.3.6.1.4.1.789.1.5.4.1.31        # df64AvailKBytes
+      - 1.3.6.1.4.1.789.1.5.4.1.34        # dfVserver
+      # aggregate / volume state
+      - 1.3.6.1.4.1.789.1.5.11.1.2        # aggrName
+      - 1.3.6.1.4.1.789.1.5.11.1.5        # aggrState
+      - 1.3.6.1.4.1.789.1.5.11.1.6        # aggrStatus
+      - 1.3.6.1.4.1.789.1.5.8.1.2         # volName
+      - 1.3.6.1.4.1.789.1.5.8.1.5         # volState
+      - 1.3.6.1.4.1.789.1.5.8.1.6         # volStatus
+      - 1.3.6.1.4.1.789.1.5.8.1.14        # volVserver
+      # diskSummary
+      - 1.3.6.1.4.1.789.1.6.4.1           # diskTotalCount
+      - 1.3.6.1.4.1.789.1.6.4.2           # diskActiveCount
+      - 1.3.6.1.4.1.789.1.6.4.3           # diskReconstructingCount
+      - 1.3.6.1.4.1.789.1.6.4.7           # diskFailedCount
+      - 1.3.6.1.4.1.789.1.6.4.8           # diskSpareCount
+      - 1.3.6.1.4.1.789.1.6.4.11          # diskPrefailedCount
+      # shelf contact state
+      - 1.3.6.1.4.1.789.1.21.1.2.1.2      # enclContactState
+    lookups:
+      - source_indexes: [enclIndex]
+        lookup: 1.3.6.1.4.1.789.1.21.1.2.1.3  # enclChannelShelfAddr
+        drop_source_indexes: false
+      - source_indexes: [dfIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.4.1.2   # dfFileSys
+        drop_source_indexes: false
+      - source_indexes: [dfIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.4.1.34  # dfVserver
+        drop_source_indexes: false
+      - source_indexes: [dfIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.4.1.23  # dfType
+        drop_source_indexes: false
+      - source_indexes: [aggrIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.11.1.2  # aggrName
+        drop_source_indexes: false
+      - source_indexes: [aggrIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.11.1.6  # aggrStatus
+        drop_source_indexes: false
+      - source_indexes: [volIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.8.1.2   # volName
+        drop_source_indexes: false
+      - source_indexes: [volIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.8.1.14  # volVserver
+        drop_source_indexes: false
+      - source_indexes: [volIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.8.1.6   # volStatus
+        drop_source_indexes: false
+    overrides:
+      miscGlobalStatusMessage:
+        type: DisplayString
+      dfFileSys:
+        type: DisplayString
+      dfVserver:
+        type: DisplayString
+      aggrName:
+        type: DisplayString
+      aggrState:
+        type: DisplayString
+      aggrStatus:
+        type: DisplayString
+      volName:
+        type: DisplayString
+      volState:
+        type: DisplayString
+      volStatus:
+        type: DisplayString
+      volVserver:
+        type: DisplayString
+      enclChannelShelfAddr:
+        type: DisplayString
+
+  storage_netapp_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                     # SNMPv2-MIB system
+      - 1.3.6.1.4.1.789.1.1.2             # productVersion
+      - 1.3.6.1.4.1.789.1.1.5             # productModel
+      - 1.3.6.1.4.1.789.1.1.6             # productFirmwareVersion
+      - 1.3.6.1.4.1.789.1.1.9             # productSerialNum
+      - 1.3.6.1.4.1.789.1.25.1            # clusterIdentity (uuid, name, serial)
+      # nodeTable identity
+      - 1.3.6.1.4.1.789.1.25.2.1.3        # nodeLocation
+      - 1.3.6.1.4.1.789.1.25.2.1.4        # nodeModel
+      - 1.3.6.1.4.1.789.1.25.2.1.5        # nodeSerialNumber
+      - 1.3.6.1.4.1.789.1.25.2.1.10       # nodeVendor
+      - 1.3.6.1.4.1.789.1.25.2.1.23       # nodeProductVersion
+      - 1.3.6.1.4.1.789.1.25.2.1.24       # nodeFirmwareVersion
+      # aggregates and volumes
+      - 1.3.6.1.4.1.789.1.5.11.1.2        # aggrName
+      - 1.3.6.1.4.1.789.1.5.11.1.11       # aggrRaidType
+      - 1.3.6.1.4.1.789.1.5.11.1.13       # aggrOwners
+      - 1.3.6.1.4.1.789.1.5.8.1.2         # volName
+      - 1.3.6.1.4.1.789.1.5.8.1.9         # volAggrName
+      - 1.3.6.1.4.1.789.1.5.8.1.14        # volVserver
+      # disk shelves
+      - 1.3.6.1.4.1.789.1.21.1.2.1.3      # enclChannelShelfAddr
+      - 1.3.6.1.4.1.789.1.21.1.2.1.6      # enclProductVendor
+      - 1.3.6.1.4.1.789.1.21.1.2.1.7      # enclProductModel
+      - 1.3.6.1.4.1.789.1.21.1.2.1.8      # enclProductRevision
+      - 1.3.6.1.4.1.789.1.21.1.2.1.9      # enclProductSerialNo
+      - 1.3.6.1.4.1.789.1.21.1.2.1.10     # enclNumberDiskBays
+      - 1.3.6.1.4.1.789.1.21.1.2.1.65     # enclNodeName
+    lookups:
+      - source_indexes: [aggrIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.11.1.2  # aggrName
+        drop_source_indexes: false
+      - source_indexes: [aggrIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.11.1.13 # aggrOwners
+        drop_source_indexes: false
+      - source_indexes: [volIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.8.1.2   # volName
+        drop_source_indexes: false
+      - source_indexes: [volIndex]
+        lookup: 1.3.6.1.4.1.789.1.5.8.1.14  # volVserver
+        drop_source_indexes: false
+    overrides:
+      sysDescr:
+        type: DisplayString
+      sysName:
+        type: DisplayString
+      sysLocation:
+        type: DisplayString
+      sysContact:
+        type: DisplayString
+      productVersion:
+        type: DisplayString
+      productModel:
+        type: DisplayString
+      productFirmwareVersion:
+        type: DisplayString
+      productSerialNum:
+        type: DisplayString
+      clusterIdentityUuid:
+        type: DisplayString
+      clusterIdentityName:
+        type: DisplayString
+      clusterIdentitySerialNumber:
+        type: DisplayString
+      nodeLocation:
+        type: DisplayString
+      nodeModel:
+        type: DisplayString
+      nodeSerialNumber:
+        type: DisplayString
+      nodeVendor:
+        type: DisplayString
+      nodeProductVersion:
+        type: DisplayString
+      nodeFirmwareVersion:
+        type: DisplayString
+      aggrName:
+        type: DisplayString
+      aggrRaidType:
+        type: DisplayString
+      aggrOwners:
+        type: DisplayString
+      volName:
+        type: DisplayString
+      volAggrName:
+        type: DisplayString
+      volVserver:
+        type: DisplayString
+      enclChannelShelfAddr:
+        type: DisplayString
+      enclProductVendor:
+        type: DisplayString
+      enclProductModel:
+        type: DisplayString
+      enclProductRevision:
+        type: DisplayString
+      enclProductSerialNo:
+        type: DisplayString
+      enclNodeName:
+        type: DisplayString

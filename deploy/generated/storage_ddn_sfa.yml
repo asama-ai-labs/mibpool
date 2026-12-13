@@ -1,0 +1,250 @@
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  storage_ddn_sfa_inventory:
+    walk:
+    - 1.3.6.1.2.1.1
+    - 1.3.6.1.4.1.6894.2.8.1.2
+    - 1.3.6.1.4.1.6894.2.8.1.3
+    - 1.3.6.1.4.1.6894.2.8.1.4
+    - 1.3.6.1.4.1.6894.2.9.1.2
+    - 1.3.6.1.4.1.6894.2.9.1.3
+    - 1.3.6.1.4.1.6894.2.9.1.4
+    - 1.3.6.1.4.1.6894.2.9.1.5
+    - 1.3.6.1.4.1.6894.2.9.1.6
+    get:
+    - 1.3.6.1.4.1.6894.2.30.0
+    metrics:
+    - name: sysDescr
+      oid: 1.3.6.1.2.1.1.1
+      type: DisplayString
+      help: A textual description of the entity
+    - name: sysObjectID
+      oid: 1.3.6.1.2.1.1.2
+      type: OctetString
+      help: The vendor's authoritative identification of the network management subsystem
+        contained in the entity
+    - name: sysUpTime
+      oid: 1.3.6.1.2.1.1.3
+      type: gauge
+      help: The time (in hundredths of a second) since the network management portion
+        of the system was last re-initialized.
+    - name: sysContact
+      oid: 1.3.6.1.2.1.1.4
+      type: DisplayString
+      help: The textual identification of the contact person for this managed node,
+        together with information on how to contact this person.
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., `telephone closet, 3rd floor').
+    - name: sysServices
+      oid: 1.3.6.1.2.1.1.7
+      type: gauge
+      help: A value which indicates the set of services that this entity primarily
+        offers
+    - name: sysORLastChange
+      oid: 1.3.6.1.2.1.1.8
+      type: gauge
+      help: The value of sysUpTime at the time of the most recent change in state
+        or value of any instance of sysORID.
+    - name: sysORIndex
+      oid: 1.3.6.1.2.1.1.9.1.1
+      type: gauge
+      help: Table index identifying one row in the SNMP table.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORID
+      oid: 1.3.6.1.2.1.1.9.1.2
+      type: OctetString
+      help: An authoritative identification of a capabilities statement with respect
+        to various MIB modules supported by the local SNMP application acting as a
+        command responder.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORDescr
+      oid: 1.3.6.1.2.1.1.9.1.3
+      type: DisplayString
+      help: A textual description of the capabilities identified by the corresponding
+        instance of sysORID.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORUpTime
+      oid: 1.3.6.1.2.1.1.9.1.4
+      type: gauge
+      help: The value of sysUpTime at the time this conceptual row was last instantiated.
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: systemName
+      oid: 1.3.6.1.4.1.6894.2.30
+      type: DisplayString
+      help: The name that has been assigned to the system.
+    - name: poolId
+      oid: 1.3.6.1.4.1.6894.2.8.1.2
+      type: gauge
+      help: An integer which give the pool id as displayed in the OID.
+      indexes:
+      - labelname: poolIndex
+        type: gauge
+    - name: poolType
+      oid: 1.3.6.1.4.1.6894.2.8.1.3
+      type: gauge
+      help: The type of pool.
+      indexes:
+      - labelname: poolIndex
+        type: gauge
+      enum_values:
+        1: storage
+        2: spare
+        3: unassigned
+    - name: poolNumDisks
+      oid: 1.3.6.1.4.1.6894.2.8.1.4
+      type: gauge
+      help: The number of disks in the corresponding pool.
+      indexes:
+      - labelname: poolIndex
+        type: gauge
+    - name: physDiskPoolId
+      oid: 1.3.6.1.4.1.6894.2.9.1.2
+      type: gauge
+      help: An integer which give the pool id as displayed in the OID.
+      indexes:
+      - labelname: physDiskIndex
+        type: gauge
+    - name: physDiskId
+      oid: 1.3.6.1.4.1.6894.2.9.1.3
+      type: gauge
+      help: An integer which give the physical disk id as displayed in the OID.
+      indexes:
+      - labelname: physDiskIndex
+        type: gauge
+    - name: physDiskWWN
+      oid: 1.3.6.1.4.1.6894.2.9.1.4
+      type: DisplayString
+      help: A string which gives the WWN of the physical disk.
+      indexes:
+      - labelname: physDiskIndex
+        type: gauge
+    - name: physDiskEnc
+      oid: 1.3.6.1.4.1.6894.2.9.1.5
+      type: DisplayString
+      help: A string which gives the physical disk enclosure number.
+      indexes:
+      - labelname: physDiskIndex
+        type: gauge
+    - name: physDiskSlot
+      oid: 1.3.6.1.4.1.6894.2.9.1.6
+      type: gauge
+      help: An integer which give the physical disk position number.
+      indexes:
+      - labelname: physDiskIndex
+        type: gauge
+  storage_ddn_sfa_telemetry:
+    walk:
+    - 1.3.6.1.4.1.6894.2.2.1.2
+    - 1.3.6.1.4.1.6894.2.2.1.3
+    - 1.3.6.1.4.1.6894.2.2.1.4
+    - 1.3.6.1.4.1.6894.2.4.1.2
+    - 1.3.6.1.4.1.6894.2.4.1.3
+    - 1.3.6.1.4.1.6894.2.4.1.4
+    - 1.3.6.1.4.1.6894.2.6.1.2
+    - 1.3.6.1.4.1.6894.2.6.1.3
+    - 1.3.6.1.4.1.6894.2.6.1.4
+    - 1.3.6.1.4.1.6894.2.9.1.3
+    - 1.3.6.1.4.1.6894.2.9.1.7
+    metrics:
+    - name: tempStatus
+      oid: 1.3.6.1.4.1.6894.2.2.1.4
+      type: gauge
+      help: The current temperature status of the unit.
+      indexes:
+      - labelname: tempIndex
+        type: gauge
+      lookups:
+      - labels:
+        - tempIndex
+        labelname: tempEncId
+        oid: 1.3.6.1.4.1.6894.2.2.1.2
+        type: DisplayString
+      - labels:
+        - tempIndex
+        labelname: tempEncPos
+        oid: 1.3.6.1.4.1.6894.2.2.1.3
+        type: gauge
+      enum_values:
+        1: normal
+        2: warning
+        3: critical
+    - name: fanStatus
+      oid: 1.3.6.1.4.1.6894.2.4.1.4
+      type: gauge
+      help: The current fan status of the unit.
+      indexes:
+      - labelname: fanIndex
+        type: gauge
+      lookups:
+      - labels:
+        - fanIndex
+        labelname: fanEncId
+        oid: 1.3.6.1.4.1.6894.2.4.1.2
+        type: DisplayString
+      - labels:
+        - fanIndex
+        labelname: fanEncPos
+        oid: 1.3.6.1.4.1.6894.2.4.1.3
+        type: gauge
+      enum_values:
+        1: healthy
+        2: failure
+    - name: powerStatus
+      oid: 1.3.6.1.4.1.6894.2.6.1.4
+      type: gauge
+      help: The current power supply status of the unit.
+      indexes:
+      - labelname: powerIndex
+        type: gauge
+      lookups:
+      - labels:
+        - powerIndex
+        labelname: powerEncId
+        oid: 1.3.6.1.4.1.6894.2.6.1.2
+        type: DisplayString
+      - labels:
+        - powerIndex
+        labelname: powerEncPos
+        oid: 1.3.6.1.4.1.6894.2.6.1.3
+        type: gauge
+      enum_values:
+        1: healthy
+        2: failure
+    - name: physDiskState
+      oid: 1.3.6.1.4.1.6894.2.9.1.7
+      type: gauge
+      help: An integer which gives the state of a physical disk.
+      indexes:
+      - labelname: physDiskIndex
+        type: gauge
+      lookups:
+      - labels:
+        - physDiskIndex
+        labelname: physDiskId
+        oid: 1.3.6.1.4.1.6894.2.9.1.3
+        type: gauge
+      enum_values:
+        1: normal
+        2: failed
+        3: predictedfailure
+        4: unknown

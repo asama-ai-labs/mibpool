@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: ddn_sfa
+module: inventory
+# Written from the MIBs; not yet validated against a live device.
+# SFA-INFO has no model, serial or firmware objects; sysDescr is the controller's
+# Linux kernel. cluster_name is the SFA systemName.
+mappings:
+  snmp_storage_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: DDN
+      fields:
+        hostname: sysName
+        location: sysLocation
+        contact: sysContact
+        cluster_name: systemName
+
+  snmp_storage_pool_info:
+    join_info:
+      indexes: [poolIndex]
+      constant_labels:
+        type: pool
+      fields:
+        id: poolId
+        usage: poolType
+      field_enums:
+        usage: storage_sfa_pool_usage
+
+  snmp_storage_pool_disks:
+    join_info:
+      indexes: [poolIndex]
+      constant_labels:
+        type: pool
+      fields:
+        id: poolId
+        value: poolNumDisks
+      value_field: value
+
+  snmp_storage_disk_info:
+    join_info:
+      indexes: [physDiskIndex]
+      fields:
+        id: physDiskId
+        pool_id: physDiskPoolId
+        wwn: physDiskWWN
+        enclosure_id: physDiskEnc
+        bay: physDiskSlot

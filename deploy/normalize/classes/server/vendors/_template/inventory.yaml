@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: example
+module: inventory
+mappings:
+  snmp_server_system_info:
+    join_info:
+      indexes: [rawSerialIndex]
+      fields:
+        manufacturer: rawManufacturerMetric
+        model: rawModelMetric
+        serial_number: rawSerialMetric
+        sku: rawSkuMetric
+
+  snmp_server_processor_info:
+    join_info:
+      indexes: [rawCpuIndex]
+      fields:
+        id: rawCpuIndex
+        model: rawCpuModelMetric
+        total_cores: rawCpuCoresMetric
+        total_threads: rawCpuThreadsMetric
+        speed_mhz: rawCpuSpeedMetric
+        socket: rawCpuSocketMetric
+
+  snmp_server_memory_info:
+    join_info:
+      indexes: [rawMemIndex]
+      fields:
+        id: rawMemIndex
+        slot: rawMemSlotMetric
+        capacity_mib: rawMemCapacityMetric
+        part_number: rawMemPartMetric
+        serial_number: rawMemSerialMetric
+        speed_mhz: rawMemSpeedMetric
+        max_speed_mhz: rawMemMaxSpeedMetric

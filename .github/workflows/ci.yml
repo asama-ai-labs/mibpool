@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Tests, vet and the fixture release check on every push and pull request.
+# The fixtures and snmp-replay submodules are checked out, so the normalizer
+# goldens and TestCheckedInFixturesAreSanitized run instead of skipping.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Check formatting
+        run: |
+          unformatted="$(gofmt -l cmd internal tools)"
+          if [ -n "$unformatted" ]; then
+            echo "::error::Run gofmt -w on: $unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: Fixture release check
+        run: go run ./tools/check-fixture-leaks
+
+      - name: Canonical fixtures are up to date
+        run: |
+          go run ./tools/gen-testdata -all > /dev/null
+          git -C fixtures diff --exit-code
+
+      - name: Test snmp-replay
+        working-directory: snmp-replay
+        run: go test ./...

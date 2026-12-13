@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: vertiv_liebert_pdu
+module: inventory
+mappings:
+  # The PDU row has the user label and serial; model, firmware and the input
+  # rating come from its power source rows (first one wins).
+  snmp_pdu_system_info:
+    join_info:
+      indexes: [lgpPduEntryIndex]
+      constant_labels:
+        manufacturer: Vertiv
+      fields:
+        pdu_id: lgpPduEntryIndex
+        hostname: lgpPduEntryUsrLabel
+        serial_number: lgpPduEntrySerialNumber
+        model: lgpPduPsEntryModel
+        firmware_version: lgpPduPsEntryFirmwareVersion
+        rated_amps: lgpPduPsEntryEcInputRated
+        rated_voltage_min: lgpPduPsEntryEpInputRated
+        rated_voltage_max: lgpPduPsEntryEpInputRated
+      scales:
+        rated_amps: 0.1
+      ignore_values:
+        rated_amps: ["0"]
+        rated_voltage_min: ["0"]
+        rated_voltage_max: ["0"]
+
+  snmp_pdu_inlet_info:
+    join_info:
+      indexes: [lgpPduEntryIndex, lgpPduPsEntryIndex]
+      fields:
+        pdu_id: lgpPduEntryIndex
+        id: lgpPduPsEntryIndex
+        name: lgpPduPsEntrySysAssignLabel
+        input_type: lgpPduPsEntryWiringType
+      ignore_values:
+        input_type: ["0"]
+      field_enums:
+        input_type: liebert_input_type
+
+  snmp_pdu_phase_info:
+    join_info:
+      indexes: [lgpPduEntryIndex, lgpPduPsEntryIndex, lgpPduPsLineEntryIndex]
+      fields:
+        pdu_id: lgpPduEntryIndex
+        inlet_id: lgpPduPsEntryIndex
+        id: lgpPduPsLineEntryLine
+      label_templates:
+        name: "L{id}"
+
+  snmp_pdu_breaker_info:
+    join_info:
+      indexes: [lgpPduEntryIndex, lgpPduRbEntryIndex]
+      fields:
+        pdu_id: lgpPduEntryIndex
+        id: lgpPduRbEntryIndex
+        name: lgpPduRbEntryUsrLabel
+        sys_label: lgpPduRbEntrySysAssignLabel
+        rated_amps: lgpPduRbEntryEcRated
+        phase_id: lgpPduRbEntryLineSource
+        outlet_count: lgpPduRbEntryRcpCount
+      scales:
+        rated_amps: 0.1
+      ignore_values:
+        rated_amps: ["0"]
+        phase_id: ["0", "4", "5", "6", "10", "11"]
+      field_enums:
+        phase_id: liebert_rb_phase
+      extract:
+        - {label: name, from: sys_label, regex: "^(.+)$"}
+      drop_labels: [sys_label]
+
+  snmp_pdu_outlet_info:
+    join_info:
+      indexes: [lgpPduEntryIndex, lgpPduRbEntryIndex, lgpPduRcpEntryIndex]
+      fields:
+        pdu_id: lgpPduEntryIndex
+        breaker_id: lgpPduRbEntryIndex
+        name: lgpPduRcpEntryUsrLabel
+        sys_label: lgpPduRcpEntrySysAssignLabel
+        receptacle: lgpPduRcpEntryType
+        phase_id: lgpPduRcpEntryLineSource
+        switchable: lgpPduRcpEntryCapabilities
+      ignore_values:
+        receptacle: ["0"]
+        phase_id: ["0", "4", "5", "6", "7", "8"]
+        switchable: ["0"]
+      field_enums:
+        receptacle: liebert_receptacle
+        phase_id: liebert_rcp_phase
+        switchable: liebert_switchable
+      label_templates:
+        id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"
+      extract:
+        - {label: name, from: sys_label, regex: "^(.+)$"}
+      drop_labels: [sys_label]
+
+  snmp_pdu_sensor_info:
+    sources:
+      - metric: lgpPduAuxMeasSensorSysAssignLabel
+        when: {metric: lgpPduAuxMeasType, equals: "1"}
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduAuxMeasSensorIndex, name: lgpPduAuxMeasSensorSysAssignLabel}
+        transforms: [{constant_label: {type: temperature}}]
+      - metric: lgpPduAuxMeasSensorSysAssignLabel
+        when: {metric: lgpPduAuxMeasType, equals: "2"}
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduAuxMeasSensorIndex, name: lgpPduAuxMeasSensorSysAssignLabel}
+        transforms: [{constant_label: {type: humidity}}]

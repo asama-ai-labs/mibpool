@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: switch_generic
+module: inventory
+# Interfaces, ENTITY (chassis, power supplies, fans, modules), LLDP, LAG, FDB and
+# HOST-RESOURCES mappings come from the shared file.
+include:
+  - common/standard_inventory.yaml
+mappings:
+  # SNMPv2-MIB system plus the single ENTITY chassis (class 3) when there is exactly
+  # one. The manufacturer is entPhysicalMfgName or left empty: the pack does not
+  # guess it from sysDescr.
+  snmp_switch_system_info:
+    join_info:
+      singleton: true
+      fields:
+        hostname: sysName
+        sys_descr: sysDescr
+        location: sysLocation
+        contact: sysContact
+      enrich_singleton:
+        - indexes: [entPhysicalIndex]
+          keep_if_field_equals:
+            class: "3"
+          fields:
+            manufacturer: entPhysicalMfgName
+            model: entPhysicalModelName
+            serial_number: entPhysicalSerialNum
+            hw_rev: entPhysicalHardwareRev
+            firmware_version: entPhysicalSoftwareRev
+            class: entPhysicalClass
+      drop_labels: [class]

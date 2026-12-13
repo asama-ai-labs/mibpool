@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: supermicro
+module: inventory
+# EXPERIMENTAL. ATEN-IPMI-MIB identity comes from the IPMI FRU (fruinfo) scalars.
+# Many boards leave productName empty and put the system model in productPartNumber
+# (e.g. SYS-5029P-WTR), so model falls back to the part number.
+mappings:
+  snmp_server_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Supermicro
+      fields:
+        manufacturer: productManufacturer
+        model: productName
+        sku: productPartNumber
+        serial_number: productSerialNumber
+      extract:
+        - label: model
+          from: sku
+          regex: '^(.+)$'
+
+  snmp_server_chassis_info:
+    join_info:
+      singleton: true
+      fields:
+        model: chassisPartNumber
+        service_tag: chassisSerialNumber
+        asset_tag: productAssetTag
+      constant_labels:
+        name: Chassis
+
+  # The motherboard FRU (model and serial of the board itself).
+  snmp_server_component_fru_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        id: board
+      fields:
+        name: boardProductName
+        fru_number: boardPartNumber
+        serial_number: boardSerialNumber
+        manufacturer: boardManufacturer
+
+  # bmcMajorVesion.bmcMinorVesion.bmcBuildVesion, e.g. 1.74.11. Agents without
+  # bmcBuildVesion (X9/X10) get no firmware_version label.
+  snmp_server_bmc_info:
+    join_info:
+      singleton: true
+      fields:
+        major: bmcMajorVesion
+        minor: bmcMinorVesion
+        build: bmcBuildVesion
+      label_templates:
+        firmware_version: "{major}.{minor}.{build}"
+      drop_labels: [major, minor, build]
+
+  snmp_server_bios_info:
+    join_info:
+      singleton: true
+      fields:
+        version: biosVesion
+        release_date: biosBuildDate
+
+  snmp_server_processor_info:
+    join_info:
+      indexes: [cpuNumber]
+      fields:
+        id: cpuNumber
+        model: cpuProcessor
+        total_cores: cpuCore
+        speed_mhz: cpuSpeed
+
+  snmp_server_memory_info:
+    join_info:
+      indexes: [dimmNumber]
+      fields:
+        id: dimmNumber
+        slot: dimmLocation
+        capacity_mib: dimmSize
+        manufacturer: dimmManufacturer
+        part_number: dimmPartNo
+        serial_number: dimmSerialNo
+        speed_mhz: dimmOpSpeed
+        max_speed_mhz: dimmMaxCapSpeed
+
+  snmp_server_powersupply_info:
+    join_info:
+      indexes: [psuIndex]
+      fields:
+        id: psuIndex
+        serial_number: psuSerialNumber
+
+  snmp_server_storage_controller_info:
+    join_info:
+      indexes: [controllerNumber]
+      fields:
+        id: controllerNumber
+        name: controllerProductName
+        firmware_version: controllerFwVersion
+
+  snmp_server_drive_info:
+    join_info:
+      indexes: [hddNumber]
+      fields:
+        id: hddNumber
+        model: hddModelName
+        serial_number: hddSerialNumber
+
+  snmp_server_storage_volume_info:
+    join_info:
+      indexes: [volNumber]
+      fields:
+        id: volNumber
+        name: volName
+        raid_level: priRaidLevel

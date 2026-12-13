@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Supermicro BMC walks for mibpool (experimental). Module names match the supermicro
+# profile.yaml. Checked against LibreNMS recordings of X10/X11 BMCs; not yet against a
+# live device (see docs/servers/supermicro-bmc-snmp.md).
+#
+# The BMC agent implements ATEN-IPMI-MIB (enterprise 21317). Its sensorTable has no
+# sensor type or unit column, so the sensor kind is derived from sensorIDString with a
+# regex_extract (sensorIDStringKind): 1 temperature, 2 fan, 3 voltage, 4 discrete status,
+# 5 chassis intrusion. Readings and thresholds are decimal strings ("32.000").
+#
+# SUPERMICRO-HEALTH-MIB (enterprise 10876, smHealth) is walked as well: it carries a
+# typed sensor table with status and an all-in-one health rollup. Agents that only
+# implement ATEN-IPMI-MIB return nothing for it.
+#
+# ATEN-IPMI-MIB reuses generic object names (status, state, speed, serial, ...), so the
+# overrides for those columns are keyed by OID.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  server_supermicro_telemetry:
+    walk:
+      # ATEN-IPMI-MIB sensorTable (1.3.6.1.4.1.21317.1.3.1)
+      - 1.3.6.1.4.1.21317.1.3.1.2   # sensorReading
+      - 1.3.6.1.4.1.21317.1.3.1.5   # lncThreshold
+      - 1.3.6.1.4.1.21317.1.3.1.6   # lcThreshold
+      - 1.3.6.1.4.1.21317.1.3.1.7   # lnrThreshold
+      - 1.3.6.1.4.1.21317.1.3.1.8   # uncThreshold
+      - 1.3.6.1.4.1.21317.1.3.1.9   # ucThreshold
+      - 1.3.6.1.4.1.21317.1.3.1.10  # unrThreshold
+      - 1.3.6.1.4.1.21317.1.3.1.13  # sensorIDString (regex_extract -> sensorIDStringKind)
+      # ATEN-IPMI-MIB power supplies (psuTable 1.3.6.1.4.1.21317.1.14.2.1)
+      - 1.3.6.1.4.1.21317.1.14.2.1.2   # psuStatus fail(0) good(1)
+      - 1.3.6.1.4.1.21317.1.14.2.1.3   # inputVoltage (string, V)
+      - 1.3.6.1.4.1.21317.1.14.2.1.4   # inputCurrent (string, A)
+      - 1.3.6.1.4.1.21317.1.14.2.1.5   # inputPower (W)
+      - 1.3.6.1.4.1.21317.1.14.2.1.8   # outputPower (W)
+      - 1.3.6.1.4.1.21317.1.14.2.1.9   # temperature1 (C)
+      - 1.3.6.1.4.1.21317.1.14.2.1.10  # temperature2 (C)
+      - 1.3.6.1.4.1.21317.1.14.2.1.11  # fanRPM1
+      - 1.3.6.1.4.1.21317.1.14.2.1.12  # fanRPM2
+      # ATEN-IPMI-MIB RAID drive and volume state
+      - 1.3.6.1.4.1.21317.1.7.2.1.12   # fwState (hddEntry)
+      - 1.3.6.1.4.1.21317.1.7.3.1.11   # state (volumeEntry)
+      - 1.3.6.1.4.1.21317.1.7.3.1.12   # volName
+      # SUPERMICRO-HEALTH-MIB smHealthMonitorTable (1.3.6.1.4.1.10876.2.1.1.1)
+      - 1.3.6.1.4.1.10876.2.1.1.1.1.2   # smHealthMonitorName
+      - 1.3.6.1.4.1.10876.2.1.1.1.1.3   # smHealthMonitorType 0 fan, 1 voltage, 2 temperature
+      - 1.3.6.1.4.1.10876.2.1.1.1.1.4   # smHealthMonitorReading (RPM, mV, C)
+      - 1.3.6.1.4.1.10876.2.1.1.1.1.5   # smHealthMonitorHighLimit
+      - 1.3.6.1.4.1.10876.2.1.1.1.1.6   # smHealthMonitorLowLimit
+      - 1.3.6.1.4.1.10876.2.1.1.1.1.12  # smHealthMonitorStatus 0 OK, 1 Warning, 2 Critical
+      - 1.3.6.1.4.1.10876.2.2           # smHealthAllinoneStatus
+    lookups:
+      - source_indexes: [sensorNumber]
+        lookup: sensorIDString
+        drop_source_indexes: false
+      - source_indexes: [smHealthMonitorIndex]
+        lookup: smHealthMonitorName
+        drop_source_indexes: false
+      - source_indexes: [volNumber]
+        lookup: volName
+        drop_source_indexes: false
+    overrides:
+      sensorIDString:
+        type: DisplayString
+        regex_extracts:
+          Kind:
+            - regex: '(?i).*temp.*'
+              value: '1'
+            - regex: '(?i).*fan.*'
+              value: '2'
+            - regex: '(?i).*intru.*'
+              value: '5'
+            - regex: '(?i).*(status|power|watt|curr|amp).*'
+              value: '4'
+            - regex: '.*[Vv].*'
+              value: '3'
+      sensorReading:
+        type: DisplayString
+      lncThreshold:
+        type: DisplayString
+      lcThreshold:
+        type: DisplayString
+      lnrThreshold:
+        type: DisplayString
+      uncThreshold:
+        type: DisplayString
+      ucThreshold:
+        type: DisplayString
+      unrThreshold:
+        type: DisplayString
+      inputVoltage:
+        type: DisplayString
+      inputCurrent:
+        type: DisplayString
+      volName:
+        type: DisplayString
+      1.3.6.1.4.1.21317.1.7.2.1.12:
+        name: hddFwState
+      1.3.6.1.4.1.21317.1.7.3.1.11:
+        name: volState
+      smHealthMonitorName:
+        type: DisplayString
+
+  server_supermicro_inventory:
+    walk:
+      # ATEN-IPMI-MIB boardinfo (scalars)
+      - 1.3.6.1.4.1.21317.1.5.1   # bmcMajorVesion
+      - 1.3.6.1.4.1.21317.1.5.2   # bmcMinorVesion
+      - 1.3.6.1.4.1.21317.1.5.3   # bmcBuildDate
+      - 1.3.6.1.4.1.21317.1.5.4   # biosVesion
+      - 1.3.6.1.4.1.21317.1.5.5   # biosBuildDate
+      - 1.3.6.1.4.1.21317.1.5.7   # bmcBuildVesion
+      # ATEN-IPMI-MIB fruinfo (scalars). productVersion (.16.3.5) is skipped: agents send
+      # it as an octet string although the MIB says Integer32.
+      - 1.3.6.1.4.1.21317.1.16.1.2   # chassisPartNumber
+      - 1.3.6.1.4.1.21317.1.16.1.3   # chassisSerialNumber
+      - 1.3.6.1.4.1.21317.1.16.2.2   # boardManufacturer
+      - 1.3.6.1.4.1.21317.1.16.2.3   # boardProductName
+      - 1.3.6.1.4.1.21317.1.16.2.4   # boardSerialNumber
+      - 1.3.6.1.4.1.21317.1.16.2.5   # boardPartNumber
+      - 1.3.6.1.4.1.21317.1.16.3.2   # productManufacturer
+      - 1.3.6.1.4.1.21317.1.16.3.3   # productName
+      - 1.3.6.1.4.1.21317.1.16.3.4   # productPartNumber
+      - 1.3.6.1.4.1.21317.1.16.3.6   # productSerialNumber
+      - 1.3.6.1.4.1.21317.1.16.3.7   # productAssetTag
+      # ATEN-IPMI-MIB cpuTable / dimmTable
+      - 1.3.6.1.4.1.21317.1.6.2.1.2  # processor
+      - 1.3.6.1.4.1.21317.1.6.2.1.3  # speed (MHz)
+      - 1.3.6.1.4.1.21317.1.6.2.1.4  # core
+      - 1.3.6.1.4.1.21317.1.6.2.1.6  # manufacturer
+      - 1.3.6.1.4.1.21317.1.6.3.1.2  # dimmLocation
+      - 1.3.6.1.4.1.21317.1.6.3.1.3  # dimmMaxCapSpeed (MHz)
+      - 1.3.6.1.4.1.21317.1.6.3.1.4  # dimmOpSpeed (MHz)
+      - 1.3.6.1.4.1.21317.1.6.3.1.5  # dimmSize (MB)
+      - 1.3.6.1.4.1.21317.1.6.3.1.6  # dimmSerialNo
+      - 1.3.6.1.4.1.21317.1.6.3.1.7  # dimmPartNo
+      - 1.3.6.1.4.1.21317.1.6.3.1.8  # dimmManufacturer
+      # ATEN-IPMI-MIB RAID controller / drives / volumes
+      - 1.3.6.1.4.1.21317.1.7.1.1.2  # controllerProductName
+      - 1.3.6.1.4.1.21317.1.7.1.1.3  # serial
+      - 1.3.6.1.4.1.21317.1.7.1.1.5  # fwVersion
+      - 1.3.6.1.4.1.21317.1.7.2.1.8  # modelName (hdd)
+      - 1.3.6.1.4.1.21317.1.7.2.1.10 # sn (hdd)
+      - 1.3.6.1.4.1.21317.1.7.3.1.5  # priRaidLevel
+      - 1.3.6.1.4.1.21317.1.7.3.1.12 # volName
+      # ATEN-IPMI-MIB PSU serial numbers
+      - 1.3.6.1.4.1.21317.1.14.2.1.13  # psuSerialNumber
+    overrides:
+      biosVesion:
+        type: DisplayString
+      biosBuildDate:
+        type: DisplayString
+      bmcBuildDate:
+        type: DisplayString
+      chassisPartNumber:
+        type: DisplayString
+      chassisSerialNumber:
+        type: DisplayString
+      boardManufacturer:
+        type: DisplayString
+      boardProductName:
+        type: DisplayString
+      boardSerialNumber:
+        type: DisplayString
+      boardPartNumber:
+        type: DisplayString
+      productManufacturer:
+        type: DisplayString
+      productName:
+        type: DisplayString
+      productPartNumber:
+        type: DisplayString
+      productSerialNumber:
+        type: DisplayString
+      productAssetTag:
+        type: DisplayString
+      1.3.6.1.4.1.21317.1.6.2.1.2:
+        type: DisplayString
+        name: cpuProcessor
+      1.3.6.1.4.1.21317.1.6.2.1.3:
+        name: cpuSpeed
+      1.3.6.1.4.1.21317.1.6.2.1.4:
+        name: cpuCore
+      1.3.6.1.4.1.21317.1.6.2.1.6:
+        type: DisplayString
+        name: cpuManufacturer
+      dimmLocation:
+        type: DisplayString
+      dimmSerialNo:
+        type: DisplayString
+      dimmPartNo:
+        type: DisplayString
+      dimmManufacturer:
+        type: DisplayString
+      controllerProductName:
+        type: DisplayString
+      1.3.6.1.4.1.21317.1.7.1.1.3:
+        type: DisplayString
+        name: controllerSerial
+      1.3.6.1.4.1.21317.1.7.1.1.5:
+        type: DisplayString
+        name: controllerFwVersion
+      1.3.6.1.4.1.21317.1.7.2.1.8:
+        type: DisplayString
+        name: hddModelName
+      1.3.6.1.4.1.21317.1.7.2.1.10:
+        type: DisplayString
+        name: hddSerialNumber
+      volName:
+        type: DisplayString
+      psuSerialNumber:
+        type: DisplayString

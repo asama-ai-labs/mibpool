@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: netapp
+display_name: NetApp ONTAP (cluster mode)
+# Written from the MIBs; not yet validated against a live device.
+auths:
+  - v2c
+  - public_v2
+sysObjectID:
+  # NETAPP-MIB netappProducts: .789.2.3 clustered filer, .2.4 node, .2.5 cluster, .2.6 SVM.
+  # .789.1123 (E-Series, SANtricity) does not implement NETAPP-MIB's filer tables; the
+  # requires_oid gate keeps it out.
+  - 1.3.6.1.4.1.789
+requires_oid: 1.3.6.1.4.1.789.1.1   # NETAPP-MIB product group
+identity:
+  product_name_oid: 1.3.6.1.4.1.789.1.1.5.0     # productModel
+  serial_number_oid: 1.3.6.1.4.1.789.1.1.9.0    # productSerialNum
+modules:
+  telemetry: storage_netapp_telemetry
+  inventory: storage_netapp_inventory

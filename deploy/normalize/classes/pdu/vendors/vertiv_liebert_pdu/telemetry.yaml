@@ -1,0 +1,147 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: vertiv_liebert_pdu
+module: telemetry
+# pdu_id is lgpPduEntryIndex. Inlet = power source (lgpPduPsEntryIndex), phase =
+# power-source line, breaker = receptacle branch, outlet = receptacle with id
+# "<branch>.<receptacle>" (receptacle numbers restart on every branch).
+mappings:
+  snmp_pdu_inlet_power_watts:
+    sources:
+      - metric: lgpPduPsEntryPwrTotal
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduPsEntryIndex}
+  snmp_pdu_inlet_power_apparent_va:
+    sources:
+      - metric: lgpPduPsEntryApTotal
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduPsEntryIndex}
+  snmp_pdu_inlet_power_factor:
+    sources:
+      - metric: lgpPduPsEntryPfTotal
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduPsEntryIndex}
+        transforms: [{scale: 0.01}]
+        omit_lte: 0
+  snmp_pdu_inlet_energy_kwh:
+    sources:
+      - metric: lgpPduPsEntryEnergyAccum
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduPsEntryIndex}
+        transforms: [{scale: 0.1}]
+
+  snmp_pdu_phase_voltage_volts:
+    sources:
+      - metric: lgpPduPsLineEntryEpLNTenths
+        labels: {pdu_id: lgpPduEntryIndex, inlet_id: lgpPduPsEntryIndex, id: lgpPduPsLineEntryIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_phase_current_amperes:
+    sources:
+      - metric: lgpPduPsLineEntryEcHundredths
+        labels: {pdu_id: lgpPduEntryIndex, inlet_id: lgpPduPsEntryIndex, id: lgpPduPsLineEntryIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_phase_power_watts:
+    sources:
+      - metric: lgpPduPsLineEntryPwrLN
+        labels: {pdu_id: lgpPduEntryIndex, inlet_id: lgpPduPsEntryIndex, id: lgpPduPsLineEntryIndex}
+  snmp_pdu_phase_power_apparent_va:
+    sources:
+      - metric: lgpPduPsLineEntryApLN
+        labels: {pdu_id: lgpPduEntryIndex, inlet_id: lgpPduPsEntryIndex, id: lgpPduPsLineEntryIndex}
+  snmp_pdu_phase_power_factor:
+    sources:
+      - metric: lgpPduPsLineEntryPfLN
+        labels: {pdu_id: lgpPduEntryIndex, inlet_id: lgpPduPsEntryIndex, id: lgpPduPsLineEntryIndex}
+        transforms: [{scale: 0.01}]
+        omit_lte: 0
+
+  snmp_pdu_breaker_current_amperes:
+    sources:
+      - metric: lgpPduRbEntryEcHundredths
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduRbEntryIndex}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_breaker_voltage_volts:
+    sources:
+      - metric: lgpPduRbEntryEpLNTenths
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduRbEntryIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_breaker_power_watts:
+    sources:
+      - metric: lgpPduRbEntryPwr
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduRbEntryIndex}
+  snmp_pdu_breaker_power_apparent_va:
+    sources:
+      - metric: lgpPduRbEntryAp
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduRbEntryIndex}
+  snmp_pdu_breaker_power_factor:
+    sources:
+      - metric: lgpPduRbEntryPf
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduRbEntryIndex}
+        transforms: [{scale: 0.01}]
+        omit_lte: 0
+  snmp_pdu_breaker_energy_kwh:
+    sources:
+      - metric: lgpPduRbEntryEnergyAccum
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduRbEntryIndex}
+        transforms: [{scale: 0.1}]
+
+  snmp_pdu_outlet_voltage_volts:
+    sources:
+      - metric: lgpPduRcpEntryEpTenths
+        labels: {pdu_id: lgpPduEntryIndex, id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_current_amperes:
+    sources:
+      - metric: lgpPduRcpEntryEcHundredths
+        labels: {pdu_id: lgpPduEntryIndex, id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_outlet_power_watts:
+    sources:
+      - metric: lgpPduRcpEntryPwrOut
+        labels: {pdu_id: lgpPduEntryIndex, id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"}
+  snmp_pdu_outlet_power_apparent_va:
+    sources:
+      - metric: lgpPduRcpEntryApOut
+        labels: {pdu_id: lgpPduEntryIndex, id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"}
+  snmp_pdu_outlet_power_factor:
+    sources:
+      - metric: lgpPduRcpEntryPf
+        labels: {pdu_id: lgpPduEntryIndex, id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"}
+        transforms: [{scale: 0.01}]
+  snmp_pdu_outlet_frequency_hertz:
+    sources:
+      - metric: lgpPduRcpEntryFreq
+        labels: {pdu_id: lgpPduEntryIndex, id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_energy_kwh:
+    sources:
+      - metric: lgpPduRcpEntryEnergyAccum
+        labels: {pdu_id: lgpPduEntryIndex, id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_outlet_power_health_info:
+    sources:
+      - metric: lgpPduRcpEntryOperationCondition
+        enum: liebert_rcp_condition
+        labels: {pdu_id: lgpPduEntryIndex, id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"}
+  snmp_pdu_outlet_power_info:
+    join_info:
+      indexes: [lgpPduEntryIndex, lgpPduRbEntryIndex, lgpPduRcpEntryIndex]
+      fields:
+        pdu_id: lgpPduEntryIndex
+        status: lgpPduRcpEntryPwrState
+      label_templates:
+        id: "{lgpPduRbEntryIndex}.{lgpPduRcpEntryIndex}"
+      field_enums:
+        status: liebert_outlet_power
+
+  # Auxiliary sensors: one row per (sensor, measurement); lgpPduAuxMeasType
+  # 1 is temperature, 2 humidity. id is the sensor number.
+  snmp_pdu_sensor_temperature_celsius:
+    sources:
+      - metric: lgpPduAuxMeasTempDegC
+        when: {label: lgpPduAuxMeasType, equals: "1"}
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduAuxMeasSensorIndex}
+        transforms: [{scale: 0.1}]
+  snmp_pdu_sensor_humidity_ratio:
+    sources:
+      - metric: lgpPduAuxMeasHum
+        when: {label: lgpPduAuxMeasType, equals: "2"}
+        labels: {pdu_id: lgpPduEntryIndex, id: lgpPduAuxMeasSensorIndex}
+        transforms: [{scale: 0.001}]

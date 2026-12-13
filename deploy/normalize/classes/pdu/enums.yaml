@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Numeric codes are vendor-specific. They must not be written into the shared
+# health table: Panduit alarm 3 is warning, while the shared table's "3" is OK,
+# and Raritan normal is 4, while the shared table's "4" is Warning.
+enums:
+  # Case fold of the agent string. G5 reports PANDUIT; the .16 MIB reports Panduit.
+  manufacturer:
+    panduit: Panduit
+  input_type_panduit_pdu:
+    "1": single_phase
+    "2": delta
+    "3": wye
+  input_type_panduit_g5:
+    "1": single_phase
+    "2": split
+    "3": delta
+    "4": wye
+  # inletPoleCount. 2 is one-phase, 3 is delta, 4 is wye (pole 4 is neutral).
+  input_type_raritan:
+    "2": single_phase
+    "3": delta
+    "4": wye
+  # pdug5GroupVoltageMeasType / pdug5InputPhaseVoltageMeasType.
+  # phaseNtoN is one phase. Line-to-line 5-7 is not a single phase_id.
+  phase_id_panduit_g5:
+    "2": "1"
+    "3": "2"
+    "4": "3"
+  phase_name_panduit_g5:
+    "2": L1-N
+    "3": L2-N
+    "4": L3-N
+  voltage_type_panduit:
+    "1": line_to_line
+    "2": line_to_neutral
+  pole_type_panduit_pdu:
+    "1": virtual
+    "2": single
+    "3": double
+  pole_type_panduit_g5:
+    "2": single
+    "3": double
+    "4": triple
+    "5": virtual
+  # overCurrentProtectorType. 5 is a fuse pair.
+  pole_type_raritan:
+    "1": single
+    "2": double
+    "3": triple
+    "4": fuse
+    "5": fuse
+  receptacle:
+    "1": c13
+    "2": c19
+    "3": c13_c15
+    "4": c13_c15_c19
+    "5": nema_5_15r
+    "6": nema_5_20r
+  # Panduit G5 pdug5OutletType. Codes 1 and 2 match the shared table; 3+ do not.
+  receptacle_panduit_g5:
+    "1": c13
+    "2": c19
+    "3": nema_5_20r
+    "4": c13_c15
+    "5": c13_c15_c19
+    "20": nema_5_15r
+    "22": nema_5_20r
+  receptacle_raritan:
+    "IEC 60320 C13": c13
+    "IEC 60320 C19": c19
+  switchable:
+    "1": "true"
+    "2": "false"
+  breaker_state_panduit_pdu:
+    "1": closed
+    "2": open
+  breaker_state_panduit_g5:
+    "1": unknown
+    "2": closed
+    "3": open
+  outlet_power:
+    "1": "on"
+    "2": "off"
+    active: "on"
+    inactive: "off"
+  # pdug5OutletControlStatus. 1 is off, the reverse of the .16 outlet_power codes.
+  outlet_power_panduit_g5:
+    "1": "off"
+    "2": "on"
+    "3": pending
+    "4": pending
+  # outletSwitchingState uses SensorStateEnumeration, not Panduit 1/2.
+  outlet_power_raritan:
+    "7": "on"
+    "8": "off"
+  panduit_alarm:
+    "1": OK
+    "2": OK
+    "3": Warning
+    "4": Warning
+    "5": Critical
+    "6": Critical
+    cleared: OK
+    informational: OK
+    warning: Warning
+    minor: Warning
+    major: Critical
+    critical: Critical
+  raritan_sensor_state:
+    "-1": Unknown
+    "2": Critical
+    "3": Warning
+    "4": OK
+    "5": Warning
+    "6": Critical
+    unavailable: Unknown
+    belowLowerCritical: Critical
+    belowLowerWarning: Warning
+    normal: OK
+    aboveUpperWarning: Warning
+    aboveUpperCritical: Critical
+  line_raritan:
+    "1": L1
+    "2": L2
+    "3": L3
+    "4": N
+  raritan_breaker:
+    "0": open
+    "1": closed
+    open: open
+    closed: closed
+  input_type_geist_v5:
+    "0": wye
+    "1": delta
+    wye: wye
+    delta: delta
+  outlet_power_geist_v5:
+    "1": "on"
+    "2": "off"
+    "3": pending
+    "4": pending
+    "5": pending
+    "6": pending
+    "7": unknown
+    on: "on"
+    off: "off"
+    on2off: pending
+    off2on: pending
+    rebootOn: pending
+    rebootOff: pending
+    unavailable: unknown

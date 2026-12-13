@@ -1,0 +1,183 @@
+# Synthetic NVIDIA Onyx telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# switch_nvidia_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE dot3StatsAlignmentErrors gauge
+dot3StatsAlignmentErrors{dot3StatsIndex="1"} 1
+dot3StatsAlignmentErrors{dot3StatsIndex="2"} 1
+dot3StatsAlignmentErrors{dot3StatsIndex="3"} 1
+# TYPE dot3StatsFCSErrors gauge
+dot3StatsFCSErrors{dot3StatsIndex="1"} 10
+dot3StatsFCSErrors{dot3StatsIndex="2"} 20
+dot3StatsFCSErrors{dot3StatsIndex="3"} 30
+# TYPE dot3StatsRateControlAbility gauge
+dot3StatsRateControlAbility{dot3StatsIndex="1"} 0
+dot3StatsRateControlAbility{dot3StatsIndex="2"} 0
+dot3StatsRateControlAbility{dot3StatsIndex="3"} 0
+# TYPE entPhySensorOperStatus gauge
+entPhySensorOperStatus{entPhysicalIndex="30",entPhysicalName=""} 1
+entPhySensorOperStatus{entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 1
+# TYPE entPhySensorPrecision gauge
+entPhySensorPrecision{entPhysicalIndex="30",entPhysicalName=""} 0
+entPhySensorPrecision{entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 1
+# TYPE entPhySensorScale gauge
+entPhySensorScale{entPhysicalIndex="30",entPhysicalName=""} 9
+entPhySensorScale{entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 9
+# TYPE entPhySensorType gauge
+entPhySensorType{entPhysicalIndex="30",entPhysicalName=""} 8
+entPhySensorType{entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 8
+# TYPE entPhySensorValue gauge
+entPhySensorValue{entPhysicalIndex="30",entPhysicalName=""} 31
+entPhySensorValue{entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 528
+# TYPE entPhysicalClass gauge
+entPhysicalClass{entPhysicalIndex="1",entPhysicalName="Chassis"} 3
+entPhysicalClass{entPhysicalIndex="10",entPhysicalName="PS1"} 6
+entPhysicalClass{entPhysicalIndex="11",entPhysicalName="PS2"} 6
+entPhysicalClass{entPhysicalIndex="2",entPhysicalName="MGMT"} 9
+entPhysicalClass{entPhysicalIndex="20",entPhysicalName="FAN1"} 7
+entPhysicalClass{entPhysicalIndex="21",entPhysicalName="FAN2"} 7
+entPhysicalClass{entPhysicalIndex="30",entPhysicalName=""} 8
+entPhysicalClass{entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 8
+entPhysicalClass{entPhysicalIndex="40",entPhysicalName="Eth1/1"} 10
+entPhysicalClass{entPhysicalIndex="41",entPhysicalName="Eth1/2"} 10
+# TYPE entPhysicalContainedIn gauge
+entPhysicalContainedIn{entPhysicalIndex="1",entPhysicalName="Chassis"} 0
+entPhysicalContainedIn{entPhysicalIndex="10",entPhysicalName="PS1"} 1
+entPhysicalContainedIn{entPhysicalIndex="11",entPhysicalName="PS2"} 1
+entPhysicalContainedIn{entPhysicalIndex="2",entPhysicalName="MGMT"} 1
+entPhysicalContainedIn{entPhysicalIndex="20",entPhysicalName="FAN1"} 1
+entPhysicalContainedIn{entPhysicalIndex="21",entPhysicalName="FAN2"} 1
+entPhysicalContainedIn{entPhysicalIndex="30",entPhysicalName=""} 1
+entPhysicalContainedIn{entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 2
+entPhysicalContainedIn{entPhysicalIndex="40",entPhysicalName="Eth1/1"} 2
+entPhysicalContainedIn{entPhysicalIndex="41",entPhysicalName="Eth1/2"} 2
+# TYPE entPhysicalDescr gauge
+entPhysicalDescr{entPhysicalDescr="Board AMB temp",entPhysicalIndex="30",entPhysicalName=""} 1
+entPhysicalDescr{entPhysicalDescr="CPU package Sensor",entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 1
+entPhysicalDescr{entPhysicalDescr="Fan module 1",entPhysicalIndex="20",entPhysicalName="FAN1"} 1
+entPhysicalDescr{entPhysicalDescr="Fan module 2",entPhysicalIndex="21",entPhysicalName="FAN2"} 1
+entPhysicalDescr{entPhysicalDescr="MSN2410 Chassis",entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+entPhysicalDescr{entPhysicalDescr="Management module",entPhysicalIndex="2",entPhysicalName="MGMT"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 1",entPhysicalIndex="10",entPhysicalName="PS1"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 2",entPhysicalIndex="11",entPhysicalName="PS2"} 1
+entPhysicalDescr{entPhysicalDescr="QSFP28 port",entPhysicalIndex="40",entPhysicalName="Eth1/1"} 1
+entPhysicalDescr{entPhysicalDescr="QSFP28 port",entPhysicalIndex="41",entPhysicalName="Eth1/2"} 1
+# TYPE entPhysicalName gauge
+entPhysicalName{entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+entPhysicalName{entPhysicalIndex="10",entPhysicalName="PS1"} 1
+entPhysicalName{entPhysicalIndex="11",entPhysicalName="PS2"} 1
+entPhysicalName{entPhysicalIndex="2",entPhysicalName="MGMT"} 1
+entPhysicalName{entPhysicalIndex="20",entPhysicalName="FAN1"} 1
+entPhysicalName{entPhysicalIndex="21",entPhysicalName="FAN2"} 1
+entPhysicalName{entPhysicalIndex="30",entPhysicalName=""} 1
+entPhysicalName{entPhysicalIndex="31",entPhysicalName="CPU package Sensor"} 1
+entPhysicalName{entPhysicalIndex="40",entPhysicalName="Eth1/1"} 1
+entPhysicalName{entPhysicalIndex="41",entPhysicalName="Eth1/2"} 1
+# TYPE hrProcessorLoad gauge
+hrProcessorLoad{hrDeviceIndex="196608"} 9
+# TYPE hrStorageAllocationUnits gauge
+hrStorageAllocationUnits{hrStorageIndex="1"} 1024
+# TYPE hrStorageUsed gauge
+hrStorageUsed{hrStorageIndex="1"} 4e+06
+# TYPE ifAdminStatus_info gauge
+ifAdminStatus_info{ifAdminStatus="down",ifIndex="3",ifName="Eth1/3"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="1",ifName="Eth1/1"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="100",ifName="Po1"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="2",ifName="Eth1/2"} 1
+ifAdminStatus_info{ifAdminStatus="up",ifIndex="200",ifName="Vlan10"} 1
+# TYPE ifAlias gauge
+ifAlias{ifAlias="",ifIndex="2",ifName="Eth1/2"} 1
+ifAlias{ifAlias="servers",ifIndex="200",ifName="Vlan10"} 1
+ifAlias{ifAlias="spare",ifIndex="3",ifName="Eth1/3"} 1
+ifAlias{ifAlias="to-spine",ifIndex="100",ifName="Po1"} 1
+ifAlias{ifAlias="uplink-spine1",ifIndex="1",ifName="Eth1/1"} 1
+# TYPE ifCounterDiscontinuityTime gauge
+ifCounterDiscontinuityTime{ifIndex="1",ifName="Eth1/1"} 0
+ifCounterDiscontinuityTime{ifIndex="100",ifName="Po1"} 0
+ifCounterDiscontinuityTime{ifIndex="2",ifName="Eth1/2"} 0
+ifCounterDiscontinuityTime{ifIndex="200",ifName="Vlan10"} 0
+ifCounterDiscontinuityTime{ifIndex="3",ifName="Eth1/3"} 0
+# TYPE ifHCInOctets gauge
+ifHCInOctets{ifIndex="1",ifName="Eth1/1"} 1e+06
+ifHCInOctets{ifIndex="100",ifName="Po1"} 1e+08
+ifHCInOctets{ifIndex="2",ifName="Eth1/2"} 2e+06
+ifHCInOctets{ifIndex="200",ifName="Vlan10"} 2e+08
+ifHCInOctets{ifIndex="3",ifName="Eth1/3"} 3e+06
+# TYPE ifHCInUcastPkts gauge
+ifHCInUcastPkts{ifIndex="1",ifName="Eth1/1"} 5000
+ifHCInUcastPkts{ifIndex="100",ifName="Po1"} 500000
+ifHCInUcastPkts{ifIndex="2",ifName="Eth1/2"} 10000
+ifHCInUcastPkts{ifIndex="200",ifName="Vlan10"} 1e+06
+ifHCInUcastPkts{ifIndex="3",ifName="Eth1/3"} 15000
+# TYPE ifHCOutOctets gauge
+ifHCOutOctets{ifIndex="1",ifName="Eth1/1"} 2e+06
+ifHCOutOctets{ifIndex="100",ifName="Po1"} 2e+08
+ifHCOutOctets{ifIndex="2",ifName="Eth1/2"} 4e+06
+ifHCOutOctets{ifIndex="200",ifName="Vlan10"} 4e+08
+ifHCOutOctets{ifIndex="3",ifName="Eth1/3"} 6e+06
+# TYPE ifHCOutUcastPkts gauge
+ifHCOutUcastPkts{ifIndex="1",ifName="Eth1/1"} 7000
+ifHCOutUcastPkts{ifIndex="100",ifName="Po1"} 700000
+ifHCOutUcastPkts{ifIndex="2",ifName="Eth1/2"} 14000
+ifHCOutUcastPkts{ifIndex="200",ifName="Vlan10"} 1.4e+06
+ifHCOutUcastPkts{ifIndex="3",ifName="Eth1/3"} 21000
+# TYPE ifInDiscards gauge
+ifInDiscards{ifIndex="1",ifName="Eth1/1"} 3
+ifInDiscards{ifIndex="100",ifName="Po1"} 300
+ifInDiscards{ifIndex="2",ifName="Eth1/2"} 6
+ifInDiscards{ifIndex="200",ifName="Vlan10"} 600
+ifInDiscards{ifIndex="3",ifName="Eth1/3"} 9
+# TYPE ifInErrors gauge
+ifInErrors{ifIndex="1",ifName="Eth1/1"} 2
+ifInErrors{ifIndex="100",ifName="Po1"} 200
+ifInErrors{ifIndex="2",ifName="Eth1/2"} 4
+ifInErrors{ifIndex="200",ifName="Vlan10"} 400
+ifInErrors{ifIndex="3",ifName="Eth1/3"} 6
+# TYPE ifIndex gauge
+ifIndex{ifIndex="1",ifName="Eth1/1"} 1
+ifIndex{ifIndex="100",ifName="Po1"} 100
+ifIndex{ifIndex="2",ifName="Eth1/2"} 2
+ifIndex{ifIndex="200",ifName="Vlan10"} 200
+ifIndex{ifIndex="3",ifName="Eth1/3"} 3
+# TYPE ifName gauge
+ifName{ifIndex="1",ifName="Eth1/1"} 1
+ifName{ifIndex="100",ifName="Po1"} 1
+ifName{ifIndex="2",ifName="Eth1/2"} 1
+ifName{ifIndex="200",ifName="Vlan10"} 1
+ifName{ifIndex="3",ifName="Eth1/3"} 1
+# TYPE ifOperStatus_info gauge
+ifOperStatus_info{ifIndex="1",ifName="Eth1/1",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="100",ifName="Po1",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="2",ifName="Eth1/2",ifOperStatus="down"} 1
+ifOperStatus_info{ifIndex="200",ifName="Vlan10",ifOperStatus="up"} 1
+ifOperStatus_info{ifIndex="3",ifName="Eth1/3",ifOperStatus="down"} 1
+# TYPE ifOutDiscards gauge
+ifOutDiscards{ifIndex="1",ifName="Eth1/1"} 1
+ifOutDiscards{ifIndex="100",ifName="Po1"} 100
+ifOutDiscards{ifIndex="2",ifName="Eth1/2"} 2
+ifOutDiscards{ifIndex="200",ifName="Vlan10"} 200
+ifOutDiscards{ifIndex="3",ifName="Eth1/3"} 3
+# TYPE ifOutErrors gauge
+ifOutErrors{ifIndex="1",ifName="Eth1/1"} 0
+ifOutErrors{ifIndex="100",ifName="Po1"} 0
+ifOutErrors{ifIndex="2",ifName="Eth1/2"} 0
+ifOutErrors{ifIndex="200",ifName="Vlan10"} 0
+ifOutErrors{ifIndex="3",ifName="Eth1/3"} 0
+# TYPE mellanoxEntStateModuleCurrentState gauge
+mellanoxEntStateModuleCurrentState{entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+mellanoxEntStateModuleCurrentState{entPhysicalIndex="10",entPhysicalName="PS1"} 1
+mellanoxEntStateModuleCurrentState{entPhysicalIndex="11",entPhysicalName="PS2"} 5
+mellanoxEntStateModuleCurrentState{entPhysicalIndex="2",entPhysicalName="MGMT"} 1
+mellanoxEntStateModuleCurrentState{entPhysicalIndex="20",entPhysicalName="FAN1"} 1
+mellanoxEntStateModuleCurrentState{entPhysicalIndex="21",entPhysicalName="FAN2"} 6
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="switch_nvidia_telemetry",vendor="nvidia"} 0.005999417
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="switch_nvidia_telemetry"} 0.005018458
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="switch_nvidia_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="switch_nvidia_telemetry"} 32
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="switch_nvidia_telemetry"} 138
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="switch_nvidia_telemetry"} 0.004409791

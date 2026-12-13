@@ -1,0 +1,15 @@
+inventory snmp_server_firmware_info 1
+inventory snmp_server_memory_info 16
+inventory snmp_server_processor_info 2
+inventory snmp_server_system_info 1
+module inventory server_hp_inventory
+module telemetry server_hp_telemetry
+telemetry snmp_server_memory_health_info 32
+telemetry snmp_server_powersupply_health_info 2
+telemetry snmp_server_powersupply_output_watts 2
+telemetry snmp_server_processor_health_info 2
+telemetry snmp_server_thermal_fan_health_info 6
+telemetry snmp_server_thermal_fan_redundancy_info 6
+telemetry snmp_server_thermal_sensor_health_info 25
+telemetry snmp_server_thermal_sensor_temperature 25
+telemetry snmp_server_thermal_sensor_upper_threshold_noncritical 21

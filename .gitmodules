@@ -1,0 +1,6 @@
+[submodule "fixtures"]
+	path = fixtures
+	url = https://github.com/asama-ai-labs/mibpool-fixtures.git
+[submodule "snmp-replay"]
+	path = snmp-replay
+	url = https://github.com/asama-ai-labs/snmp-replay.git

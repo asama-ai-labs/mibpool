@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+services:
+  mibpool:
+    image: ghcr.io/asama-ai-labs/mibpool:latest
+    command:
+      - --web.listen-address=:9116
+      - --config.file=/etc/mibpool/snmp_inventory.yml
+      - --config.file=/etc/mibpool/snmp_telemetry.yml
+      - --normalize.dir=/etc/mibpool/normalize
+      - --targets.file=/etc/mibpool/targets.yaml
+    ports:
+      - "9117:9116"
+    volumes:
+      - ./targets.yaml:/etc/mibpool/targets.yaml:ro
+    # HashiCorp Vault credentials (credentials.provider: hashicorp in targets.yaml).
+    # Keep the token out of targets.yaml and out of the image.
+    # environment:
+    #   VAULT_ADDR: https://vault.example.com:8200
+    #   VAULT_TOKEN: ${VAULT_TOKEN}
+    #   VAULT_MOUNT_PATH: snmp
+    restart: unless-stopped

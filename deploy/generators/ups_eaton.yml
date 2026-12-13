@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Eaton / Powerware UPS walks (XUPS-MIB, enterprise 534.1) for the eaton_ups pack.
+# Module names match the eaton_ups profile.yaml. ConnectUPS, Network-MS and
+# Network-M2 cards implement it; MGE-era cards (sysObjectID 705.1) that only
+# answer UPS-MIB are left to ups_generic.
+# XUPS units: battery time remaining is seconds, voltages / currents / watts are
+# whole units, frequencies are tenths of a hertz.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  ups_eaton_telemetry:
+    walk:
+      - 1.3.6.1.4.1.534.1.2.1      # xupsBatTimeRemaining
+      - 1.3.6.1.4.1.534.1.2.2      # xupsBatVoltage
+      - 1.3.6.1.4.1.534.1.2.3      # xupsBatCurrent
+      - 1.3.6.1.4.1.534.1.2.4      # xupsBatCapacity
+      - 1.3.6.1.4.1.534.1.2.5      # xupsBatteryAbmStatus
+      - 1.3.6.1.4.1.534.1.2.9      # xupsBatteryAged
+      - 1.3.6.1.4.1.534.1.3.1      # xupsInputFrequency
+      - 1.3.6.1.4.1.534.1.3.4.1.2  # xupsInputVoltage
+      - 1.3.6.1.4.1.534.1.3.4.1.3  # xupsInputCurrent
+      - 1.3.6.1.4.1.534.1.3.4.1.4  # xupsInputWatts
+      - 1.3.6.1.4.1.534.1.4.1      # xupsOutputLoad
+      - 1.3.6.1.4.1.534.1.4.2      # xupsOutputFrequency
+      - 1.3.6.1.4.1.534.1.4.4.1.2  # xupsOutputVoltage
+      - 1.3.6.1.4.1.534.1.4.4.1.3  # xupsOutputCurrent
+      - 1.3.6.1.4.1.534.1.4.4.1.4  # xupsOutputWatts
+      - 1.3.6.1.4.1.534.1.4.4.1.8  # xupsOutputPercentLoad
+      - 1.3.6.1.4.1.534.1.4.5      # xupsOutputSource
+      - 1.3.6.1.4.1.534.1.5.1      # xupsBypassFrequency
+      - 1.3.6.1.4.1.534.1.5.3.1.2  # xupsBypassVoltage
+      - 1.3.6.1.4.1.534.1.6.1      # xupsEnvAmbientTemp
+      - 1.3.6.1.4.1.534.1.7.1      # xupsAlarms
+      - 1.3.6.1.4.1.534.1.8.2      # xupsTestBatteryStatus
+
+  ups_eaton_inventory:
+    walk:
+      - 1.3.6.1.2.1.1.5            # sysName
+      - 1.3.6.1.2.1.1.6            # sysLocation
+      - 1.3.6.1.4.1.534.1.1.1      # xupsIdentManufacturer
+      - 1.3.6.1.4.1.534.1.1.2      # xupsIdentModel
+      - 1.3.6.1.4.1.534.1.1.3      # xupsIdentSoftwareVersion
+      - 1.3.6.1.4.1.534.1.1.5      # xupsIdentPartNumber
+      - 1.3.6.1.4.1.534.1.1.6      # xupsIdentSerialNumber
+      - 1.3.6.1.4.1.534.1.10.3     # xupsConfigOutputWatts
+    overrides:
+      sysName:
+        type: DisplayString
+      sysLocation:
+        type: DisplayString
+      xupsIdentManufacturer:
+        type: DisplayString
+      xupsIdentModel:
+        type: DisplayString
+      xupsIdentSoftwareVersion:
+        type: DisplayString
+      xupsIdentPartNumber:
+        type: DisplayString
+      xupsIdentSerialNumber:
+        type: DisplayString

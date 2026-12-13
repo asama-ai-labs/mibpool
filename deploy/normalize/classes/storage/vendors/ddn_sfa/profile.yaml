@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: ddn_sfa
+display_name: DDN SFA (SFAOS)
+# Written from the MIBs; not yet validated against a live device.
+auths:
+  - v2c
+  - public_v2
+sysObjectID:
+  # SFA-INFO hangs off enterprise 6894 (DataDirect Networks). SFA controllers run a
+  # net-snmp agent that reports the generic Linux sysObjectID .8072.3.2.10, so the pack
+  # is also a fallback gated on the SFA-INFO subtree (unit, 6894.2). Its fallback order
+  # is ahead of the generic standard-MIB packs (10-30): an SFA controller also answers
+  # standard Linux MIBs, and the vendor-private gate is the more specific test.
+  - 1.3.6.1.4.1.6894
+requires_oid: 1.3.6.1.4.1.6894.2
+fallback: 6
+identity: {}
+modules:
+  telemetry: storage_ddn_sfa_telemetry
+  inventory: storage_ddn_sfa_inventory

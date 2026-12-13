@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# APC / Schneider rack PDU, PowerNet-MIB rPDU2 (.318.1.1.26). Read-only: no
+# control, configuration or threshold columns, no peak values.
+# Every rPDU2 table carries a Module column (the user-defined PDU number, 1-4 in
+# a linked group); lookups turn it into a label so pdu_id is the module number.
+# Units (PowerNet-MIB): phase/bank/outlet current 0.1 A, device and phase power
+# 0.01 kW, apparent power 0.01 kVA, power factor 0.01, energy 0.1 kWh, outlet
+# power W, temperature 0.1 C, humidity %RH. -1 means "not supported".
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  pdu_apc_pdu_telemetry:
+    walk:
+      - 1.3.6.1.4.1.318.1.1.26.4.3.1.4   # rPDU2DeviceStatusLoadState
+      - 1.3.6.1.4.1.318.1.1.26.4.3.1.5   # rPDU2DeviceStatusPower
+      - 1.3.6.1.4.1.318.1.1.26.4.3.1.9   # rPDU2DeviceStatusEnergy
+      - 1.3.6.1.4.1.318.1.1.26.4.3.1.16  # rPDU2DeviceStatusApparentPower
+      - 1.3.6.1.4.1.318.1.1.26.4.3.1.17  # rPDU2DeviceStatusPowerFactor
+      - 1.3.6.1.4.1.318.1.1.26.6.3.1.4   # rPDU2PhaseStatusLoadState
+      - 1.3.6.1.4.1.318.1.1.26.6.3.1.5   # rPDU2PhaseStatusCurrent
+      - 1.3.6.1.4.1.318.1.1.26.6.3.1.6   # rPDU2PhaseStatusVoltage
+      - 1.3.6.1.4.1.318.1.1.26.6.3.1.7   # rPDU2PhaseStatusPower
+      - 1.3.6.1.4.1.318.1.1.26.6.3.1.8   # rPDU2PhaseStatusApparentPower
+      - 1.3.6.1.4.1.318.1.1.26.6.3.1.9   # rPDU2PhaseStatusPowerFactor
+      - 1.3.6.1.4.1.318.1.1.26.8.3.1.4   # rPDU2BankStatusLoadState
+      - 1.3.6.1.4.1.318.1.1.26.8.3.1.5   # rPDU2BankStatusCurrent
+      - 1.3.6.1.4.1.318.1.1.26.9.2.3.1.5 # rPDU2OutletSwitchedStatusState
+      - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.5 # rPDU2OutletMeteredStatusState
+      - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.6 # rPDU2OutletMeteredStatusCurrent
+      - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.7 # rPDU2OutletMeteredStatusPower
+      - 1.3.6.1.4.1.318.1.1.26.9.4.3.1.11 # rPDU2OutletMeteredStatusEnergy
+      - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.5  # rPDU2SensorTempHumidityStatusType
+      - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.6  # rPDU2SensorTempHumidityStatusCommStatus
+      - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.8  # rPDU2SensorTempHumidityStatusTempC
+      - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.9  # rPDU2SensorTempHumidityStatusTempStatus
+      - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.10 # rPDU2SensorTempHumidityStatusRelativeHumidity
+      - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.11 # rPDU2SensorTempHumidityStatusHumidityStatus
+    lookups:
+      - source_indexes: [rPDU2DeviceStatusIndex]
+        lookup: rPDU2DeviceStatusModule
+        drop_source_indexes: true
+      - source_indexes: [rPDU2PhaseStatusIndex]
+        lookup: rPDU2PhaseStatusModule
+      - source_indexes: [rPDU2PhaseStatusIndex]
+        lookup: rPDU2PhaseStatusNumber
+        drop_source_indexes: true
+      - source_indexes: [rPDU2BankStatusIndex]
+        lookup: rPDU2BankStatusModule
+      - source_indexes: [rPDU2BankStatusIndex]
+        lookup: rPDU2BankStatusNumber
+        drop_source_indexes: true
+      - source_indexes: [rPDU2OutletSwitchedStatusIndex]
+        lookup: rPDU2OutletSwitchedStatusModule
+      - source_indexes: [rPDU2OutletSwitchedStatusIndex]
+        lookup: rPDU2OutletSwitchedStatusNumber
+        drop_source_indexes: true
+      - source_indexes: [rPDU2OutletMeteredStatusIndex]
+        lookup: rPDU2OutletMeteredStatusModule
+      - source_indexes: [rPDU2OutletMeteredStatusIndex]
+        lookup: rPDU2OutletMeteredStatusNumber
+        drop_source_indexes: true
+      - source_indexes: [rPDU2SensorTempHumidityStatusIndex]
+        lookup: rPDU2SensorTempHumidityStatusModule
+      - source_indexes: [rPDU2SensorTempHumidityStatusIndex]
+        lookup: rPDU2SensorTempHumidityStatusNumber
+        drop_source_indexes: true
+
+  pdu_apc_pdu_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                      # system
+      - 1.3.6.1.4.1.318.1.1.26.2.1.3       # rPDU2IdentName
+      - 1.3.6.1.4.1.318.1.1.26.2.1.5       # rPDU2IdentHardwareRev
+      - 1.3.6.1.4.1.318.1.1.26.2.1.6       # rPDU2IdentFirmwareRev
+      - 1.3.6.1.4.1.318.1.1.26.2.1.8       # rPDU2IdentModelNumber
+      - 1.3.6.1.4.1.318.1.1.26.2.1.9       # rPDU2IdentSerialNumber
+      - 1.3.6.1.4.1.318.1.1.26.4.2.1.7     # rPDU2DevicePropertiesNumPhases
+      - 1.3.6.1.4.1.318.1.1.26.4.2.1.9     # rPDU2DevicePropertiesMaxCurrentRating
+      - 1.3.6.1.4.1.318.1.1.26.6.2.1.3     # rPDU2PhasePropertiesNumber
+      - 1.3.6.1.4.1.318.1.1.26.8.2.1.4     # rPDU2BankPropertiesPhaseLayout
+      - 1.3.6.1.4.1.318.1.1.26.8.2.1.5     # rPDU2BankPropertiesBreakerRating
+      - 1.3.6.1.4.1.318.1.1.26.9.2.2.1.3   # rPDU2OutletSwitchedPropertiesName
+      - 1.3.6.1.4.1.318.1.1.26.9.2.2.1.5   # rPDU2OutletSwitchedPropertiesPhaseLayout
+      - 1.3.6.1.4.1.318.1.1.26.9.2.2.1.6   # rPDU2OutletSwitchedPropertiesBank
+      - 1.3.6.1.4.1.318.1.1.26.9.4.2.1.3   # rPDU2OutletMeteredPropertiesName
+      - 1.3.6.1.4.1.318.1.1.26.9.4.2.1.5   # rPDU2OutletMeteredPropertiesLayout
+      - 1.3.6.1.4.1.318.1.1.26.9.4.2.1.7   # rPDU2OutletMeteredPropertiesBank
+      - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.3  # rPDU2SensorTempHumidityStatusName
+      - 1.3.6.1.4.1.318.1.1.26.10.2.2.1.5  # rPDU2SensorTempHumidityStatusType
+    lookups:
+      # Ident and DeviceProperties are both one row per PDU in the same order;
+      # rPDU2IdentModule on the properties rows lets system_info join the two.
+      - source_indexes: [rPDU2IdentIndex]
+        lookup: rPDU2IdentModule
+      - source_indexes: [rPDU2DevicePropertiesIndex]
+        lookup: rPDU2IdentModule
+      - source_indexes: [rPDU2DevicePropertiesIndex]
+        lookup: rPDU2DevicePropertiesModule
+      - source_indexes: [rPDU2PhasePropertiesIndex]
+        lookup: rPDU2PhasePropertiesModule
+      - source_indexes: [rPDU2BankPropertiesIndex]
+        lookup: rPDU2BankPropertiesModule
+      - source_indexes: [rPDU2BankPropertiesIndex]
+        lookup: rPDU2BankPropertiesNumber
+      - source_indexes: [rPDU2OutletSwitchedPropertiesIndex]
+        lookup: rPDU2OutletSwitchedPropertiesModule
+      - source_indexes: [rPDU2OutletSwitchedPropertiesIndex]
+        lookup: rPDU2OutletSwitchedPropertiesNumber
+      - source_indexes: [rPDU2OutletMeteredPropertiesIndex]
+        lookup: rPDU2OutletMeteredPropertiesModule
+      - source_indexes: [rPDU2OutletMeteredPropertiesIndex]
+        lookup: rPDU2OutletMeteredPropertiesNumber
+      - source_indexes: [rPDU2SensorTempHumidityStatusIndex]
+        lookup: rPDU2SensorTempHumidityStatusModule
+      - source_indexes: [rPDU2SensorTempHumidityStatusIndex]
+        lookup: rPDU2SensorTempHumidityStatusNumber
+      - source_indexes: [rPDU2SensorTempHumidityStatusIndex]
+        lookup: rPDU2SensorTempHumidityStatusCommStatus
+    overrides:
+      rPDU2IdentName: {type: DisplayString}
+      rPDU2IdentHardwareRev: {type: DisplayString}
+      rPDU2IdentFirmwareRev: {type: DisplayString}
+      rPDU2IdentModelNumber: {type: DisplayString}
+      rPDU2IdentSerialNumber: {type: DisplayString}
+      rPDU2OutletSwitchedPropertiesName: {type: DisplayString}
+      rPDU2OutletMeteredPropertiesName: {type: DisplayString}
+      rPDU2SensorTempHumidityStatusName: {type: DisplayString}

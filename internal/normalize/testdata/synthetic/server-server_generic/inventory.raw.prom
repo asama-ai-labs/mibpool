@@ -1,0 +1,139 @@
+# Synthetic server_generic inventory scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# server_generic_inventory module. Replace with a sanitized capture once one is contributed.
+# TYPE entPhysicalAssetID gauge
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="10"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="11"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="20"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="21"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="22"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="23"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="24"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="25"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="26"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="27"} 1
+entPhysicalAssetID{entPhysicalAssetID="",entPhysicalIndex="28"} 1
+entPhysicalAssetID{entPhysicalAssetID="ASSET-7",entPhysicalIndex="1"} 1
+# TYPE entPhysicalClass gauge
+entPhysicalClass{entPhysicalIndex="1"} 3
+entPhysicalClass{entPhysicalIndex="10"} 6
+entPhysicalClass{entPhysicalIndex="11"} 6
+entPhysicalClass{entPhysicalIndex="20"} 8
+entPhysicalClass{entPhysicalIndex="21"} 8
+entPhysicalClass{entPhysicalIndex="22"} 8
+entPhysicalClass{entPhysicalIndex="23"} 8
+entPhysicalClass{entPhysicalIndex="24"} 8
+entPhysicalClass{entPhysicalIndex="25"} 8
+entPhysicalClass{entPhysicalIndex="26"} 8
+entPhysicalClass{entPhysicalIndex="27"} 8
+entPhysicalClass{entPhysicalIndex="28"} 8
+# TYPE entPhysicalDescr gauge
+entPhysicalDescr{entPhysicalDescr="12V rail",entPhysicalIndex="23"} 1
+entPhysicalDescr{entPhysicalDescr="3.3V rail",entPhysicalIndex="24"} 1
+entPhysicalDescr{entPhysicalDescr="CPU0 temperature",entPhysicalIndex="20"} 1
+entPhysicalDescr{entPhysicalDescr="DIMM temperature",entPhysicalIndex="28"} 1
+entPhysicalDescr{entPhysicalDescr="Fan 0 tach",entPhysicalIndex="22"} 1
+entPhysicalDescr{entPhysicalDescr="Inlet temperature",entPhysicalIndex="21"} 1
+entPhysicalDescr{entPhysicalDescr="Odd scale sensor",entPhysicalIndex="27"} 1
+entPhysicalDescr{entPhysicalDescr="PSU1 input current",entPhysicalIndex="26"} 1
+entPhysicalDescr{entPhysicalDescr="PSU1 input power",entPhysicalIndex="25"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 1",entPhysicalIndex="10"} 1
+entPhysicalDescr{entPhysicalDescr="Power supply 2",entPhysicalIndex="11"} 1
+entPhysicalDescr{entPhysicalDescr="Server chassis",entPhysicalIndex="1"} 1
+# TYPE entPhysicalFirmwareRev gauge
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="20"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="21"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="22"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="23"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="24"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="25"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="26"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="27"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="",entPhysicalIndex="28"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="1.2",entPhysicalIndex="10"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="1.2",entPhysicalIndex="11"} 1
+entPhysicalFirmwareRev{entPhysicalFirmwareRev="2.14.0",entPhysicalIndex="1"} 1
+# TYPE entPhysicalHardwareRev gauge
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="10"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="11"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="20"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="21"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="22"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="23"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="24"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="25"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="26"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="27"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="",entPhysicalIndex="28"} 1
+entPhysicalHardwareRev{entPhysicalHardwareRev="A01",entPhysicalIndex="1"} 1
+# TYPE entPhysicalIsFRU gauge
+entPhysicalIsFRU{entPhysicalIndex="1"} 1
+entPhysicalIsFRU{entPhysicalIndex="10"} 1
+entPhysicalIsFRU{entPhysicalIndex="11"} 1
+entPhysicalIsFRU{entPhysicalIndex="20"} 2
+entPhysicalIsFRU{entPhysicalIndex="21"} 2
+entPhysicalIsFRU{entPhysicalIndex="22"} 2
+entPhysicalIsFRU{entPhysicalIndex="23"} 2
+entPhysicalIsFRU{entPhysicalIndex="24"} 2
+entPhysicalIsFRU{entPhysicalIndex="25"} 2
+entPhysicalIsFRU{entPhysicalIndex="26"} 2
+entPhysicalIsFRU{entPhysicalIndex="27"} 2
+entPhysicalIsFRU{entPhysicalIndex="28"} 2
+# TYPE entPhysicalMfgName gauge
+entPhysicalMfgName{entPhysicalIndex="1",entPhysicalMfgName="Example Systems"} 1
+entPhysicalMfgName{entPhysicalIndex="10",entPhysicalMfgName="Example Power"} 1
+entPhysicalMfgName{entPhysicalIndex="11",entPhysicalMfgName="Example Power"} 1
+entPhysicalMfgName{entPhysicalIndex="20",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="21",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="22",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="23",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="24",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="25",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="26",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="27",entPhysicalMfgName=""} 1
+entPhysicalMfgName{entPhysicalIndex="28",entPhysicalMfgName=""} 1
+# TYPE entPhysicalModelName gauge
+entPhysicalModelName{entPhysicalIndex="1",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="10",entPhysicalModelName="PWS-1K"} 1
+entPhysicalModelName{entPhysicalIndex="11",entPhysicalModelName="PWS-1K"} 1
+entPhysicalModelName{entPhysicalIndex="20",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="21",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="22",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="23",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="24",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="25",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="26",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="27",entPhysicalModelName=""} 1
+entPhysicalModelName{entPhysicalIndex="28",entPhysicalModelName=""} 1
+# TYPE entPhysicalName gauge
+entPhysicalName{entPhysicalIndex="1",entPhysicalName="Chassis"} 1
+entPhysicalName{entPhysicalIndex="10",entPhysicalName="PSU1"} 1
+entPhysicalName{entPhysicalIndex="11",entPhysicalName="PSU2"} 1
+entPhysicalName{entPhysicalIndex="20",entPhysicalName="CPU0_Temp"} 1
+entPhysicalName{entPhysicalIndex="21",entPhysicalName=""} 1
+entPhysicalName{entPhysicalIndex="22",entPhysicalName="Fan0_Tach"} 1
+entPhysicalName{entPhysicalIndex="23",entPhysicalName="P12V"} 1
+entPhysicalName{entPhysicalIndex="24",entPhysicalName="P3V3"} 1
+entPhysicalName{entPhysicalIndex="25",entPhysicalName="PSU1_Input_Power"} 1
+entPhysicalName{entPhysicalIndex="26",entPhysicalName="PSU1_Input_Current"} 1
+entPhysicalName{entPhysicalIndex="27",entPhysicalName="Odd_Scale"} 1
+entPhysicalName{entPhysicalIndex="28",entPhysicalName="DIMM_A1_Temp"} 1
+# TYPE entPhysicalSerialNum gauge
+entPhysicalSerialNum{entPhysicalIndex="1",entPhysicalSerialNum="CH0001234"} 1
+entPhysicalSerialNum{entPhysicalIndex="10",entPhysicalSerialNum="PSU00001"} 1
+entPhysicalSerialNum{entPhysicalIndex="11",entPhysicalSerialNum="PSU00002"} 1
+entPhysicalSerialNum{entPhysicalIndex="20",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="21",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="22",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="23",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="24",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="25",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="26",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="27",entPhysicalSerialNum=""} 1
+entPhysicalSerialNum{entPhysicalIndex="28",entPhysicalSerialNum=""} 1
+# TYPE sysDescr gauge
+sysDescr{sysDescr="OpenBMC 2.14 (ast2600)"} 1
+# TYPE sysName gauge
+sysName{sysName="bmc-generic01"} 1
+# TYPE sysObjectID gauge
+sysObjectID{sysObjectID="1.3.6.1.4.1.8072.3.2.10"} 1

@@ -1,0 +1,64 @@
+# Synthetic Vertiv Liebert telemetry scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# ups_vertiv_liebert_telemetry module. Replace with a sanitized capture once one is contributed.
+# TYPE lgpConditionsPresent gauge
+lgpConditionsPresent 4
+# TYPE lgpEnvTemperatureDescrDegC gauge
+lgpEnvTemperatureDescrDegC{lgpEnvTemperatureDescrDegC="1.3.6.1.4.1.476.1.42.3.4.1.1.4",lgpEnvTemperatureIdDegC="2"} 1
+lgpEnvTemperatureDescrDegC{lgpEnvTemperatureDescrDegC="1.3.6.1.4.1.476.1.42.3.5.2.1.6",lgpEnvTemperatureIdDegC="1"} 1
+# TYPE lgpEnvTemperatureMeasurementDegC gauge
+lgpEnvTemperatureMeasurementDegC{lgpEnvTemperatureDescrDegC="1.3.6.1.4.1.476.1.42.3.4.1.1.4",lgpEnvTemperatureIdDegC="2"} 22
+lgpEnvTemperatureMeasurementDegC{lgpEnvTemperatureDescrDegC="1.3.6.1.4.1.476.1.42.3.5.2.1.6",lgpEnvTemperatureIdDegC="1"} 24
+# TYPE lgpPwrBatteryCapacity gauge
+lgpPwrBatteryCapacity 76
+# TYPE lgpPwrBatteryCapacityStatus gauge
+lgpPwrBatteryCapacityStatus 3
+# TYPE lgpPwrBatteryPresentDischargeTime gauge
+lgpPwrBatteryPresentDischargeTime 95
+# TYPE lgpPwrBatteryTestResult gauge
+lgpPwrBatteryTestResult 3
+# TYPE lgpPwrBatteryTimeRemaining gauge
+lgpPwrBatteryTimeRemaining 25
+# TYPE lgpPwrDcMeasurementPointCurrent gauge
+lgpPwrDcMeasurementPointCurrent{lgpPwrDcMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.6",lgpPwrDcMeasurementPointIndex="1"} 21
+# TYPE lgpPwrDcMeasurementPointId gauge
+lgpPwrDcMeasurementPointId{lgpPwrDcMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.6",lgpPwrDcMeasurementPointIndex="1"} 1
+# TYPE lgpPwrDcMeasurementPointVolts gauge
+lgpPwrDcMeasurementPointVolts{lgpPwrDcMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.6",lgpPwrDcMeasurementPointIndex="1"} 48
+# TYPE lgpPwrLineMeasurementCurrent gauge
+lgpPwrLineMeasurementCurrent{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.1",lgpPwrMeasurementPtIndex="1"} 0
+lgpPwrLineMeasurementCurrent{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.5",lgpPwrMeasurementPtIndex="3"} 6
+lgpPwrLineMeasurementCurrent{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.7",lgpPwrMeasurementPtIndex="2"} 0
+# TYPE lgpPwrLineMeasurementPercentLoad gauge
+lgpPwrLineMeasurementPercentLoad{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.5",lgpPwrMeasurementPtIndex="3"} 41
+# TYPE lgpPwrLineMeasurementTruePower gauge
+lgpPwrLineMeasurementTruePower{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.1",lgpPwrMeasurementPtIndex="1"} 0
+lgpPwrLineMeasurementTruePower{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.5",lgpPwrMeasurementPtIndex="3"} 1120
+# TYPE lgpPwrLineMeasurementVolts gauge
+lgpPwrLineMeasurementVolts{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.1",lgpPwrMeasurementPtIndex="1"} 0
+lgpPwrLineMeasurementVolts{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.5",lgpPwrMeasurementPtIndex="3"} 230
+lgpPwrLineMeasurementVolts{lgpPwrLineMeasurementIndex="1",lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.7",lgpPwrMeasurementPtIndex="2"} 0
+# TYPE lgpPwrMeasurementPointFrequency gauge
+lgpPwrMeasurementPointFrequency{lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.1",lgpPwrMeasurementPointIndex="1"} 0
+lgpPwrMeasurementPointFrequency{lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.5",lgpPwrMeasurementPointIndex="3"} 50
+lgpPwrMeasurementPointFrequency{lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.7",lgpPwrMeasurementPointIndex="2"} 50
+# TYPE lgpPwrMeasurementPointId gauge
+lgpPwrMeasurementPointId{lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.1",lgpPwrMeasurementPointIndex="1"} 1
+lgpPwrMeasurementPointId{lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.5",lgpPwrMeasurementPointIndex="3"} 1
+lgpPwrMeasurementPointId{lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.7",lgpPwrMeasurementPointIndex="2"} 1
+# TYPE lgpPwrMeasurementPointVAPercent gauge
+lgpPwrMeasurementPointVAPercent{lgpPwrMeasurementPointId="1.3.6.1.4.1.476.1.42.3.5.2.1.5",lgpPwrMeasurementPointIndex="3"} 412
+# TYPE lgpPwrStateUpsOutputSource gauge
+lgpPwrStateUpsOutputSource 5
+# TYPE mibpool_request_duration_seconds gauge
+mibpool_request_duration_seconds{module="telemetry",snmp_module="ups_vertiv_liebert_telemetry",vendor="vertiv_liebert_ups"} 0.001674333
+# TYPE snmp_scrape_duration_seconds gauge
+snmp_scrape_duration_seconds{module="ups_vertiv_liebert_telemetry"} 0.001337334
+# TYPE snmp_scrape_packets_retried gauge
+snmp_scrape_packets_retried{module="ups_vertiv_liebert_telemetry"} 0
+# TYPE snmp_scrape_packets_sent gauge
+snmp_scrape_packets_sent{module="ups_vertiv_liebert_telemetry"} 13
+# TYPE snmp_scrape_pdus_returned gauge
+snmp_scrape_pdus_returned{module="ups_vertiv_liebert_telemetry"} 30
+# TYPE snmp_scrape_walk_duration_seconds gauge
+snmp_scrape_walk_duration_seconds{module="ups_vertiv_liebert_telemetry"} 0.001232209

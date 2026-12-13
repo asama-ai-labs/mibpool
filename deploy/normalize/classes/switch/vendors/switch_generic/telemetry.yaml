@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: switch_generic
+module: telemetry
+# IF-MIB, EtherLike, HOST-RESOURCES and UCD mappings come from the shared file.
+# Hardware health is ENTITY-SENSOR-MIB and ENTITY-STATE-MIB, where implemented.
+include:
+  - common/standard_telemetry.yaml
+mappings:
+  # ENTITY-SENSOR-MIB: entPhySensorType 8 is celsius, scaled by entPhySensorPrecision
+  # decimal digits.
+  snmp_switch_temp_celsius:
+    sources:
+      - metric: entPhySensorValue
+        when:
+          metric: entPhySensorType
+          equals: "8"
+        transforms:
+          - decimal_digits_metric: entPhySensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  # ENTITY-STATE-MIB entStateOper on powerSupply(6) and fan(7) entities.
+  snmp_switch_psu_health_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "6"
+      omit_if_zero: [health]
+      fields:
+        id: entPhysicalIndex
+        name: entPhysicalName
+        health: entStateOper
+        class: entPhysicalClass
+      drop_labels: [class]
+
+  snmp_switch_fan_health_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "7"
+      omit_if_zero: [health]
+      fields:
+        id: entPhysicalIndex
+        name: entPhysicalName
+        health: entStateOper
+        class: entPhysicalClass
+      drop_labels: [class]

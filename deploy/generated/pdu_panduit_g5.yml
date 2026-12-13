@@ -1,0 +1,547 @@
+# WARNING: This file was auto-generated using snmp_exporter generator, manual changes will be lost.
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  pdu_panduit_g5_inventory:
+    walk:
+    - 1.3.6.1.2.1.1
+    - 1.3.6.1.4.1.19536.10.1.1.2.1.17
+    - 1.3.6.1.4.1.19536.10.1.1.2.1.3
+    - 1.3.6.1.4.1.19536.10.1.1.2.1.4
+    - 1.3.6.1.4.1.19536.10.1.1.2.1.5
+    - 1.3.6.1.4.1.19536.10.1.1.2.1.7
+    - 1.3.6.1.4.1.19536.10.1.1.2.1.8
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.1
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.10
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.2
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.11
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.2
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.25
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.3
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.4
+    - 1.3.6.1.4.1.19536.10.1.5.1.1.2
+    - 1.3.6.1.4.1.19536.10.1.5.1.1.3
+    - 1.3.6.1.4.1.19536.10.1.5.1.1.4
+    - 1.3.6.1.4.1.19536.10.1.5.1.1.18
+    - 1.3.6.1.4.1.19536.10.1.5.2.1.8
+    metrics:
+    - name: sysDescr
+      oid: 1.3.6.1.2.1.1.1
+      type: DisplayString
+      help: A textual description of the entity - 1.3.6.1.2.1.1.1
+    - name: sysObjectID
+      oid: 1.3.6.1.2.1.1.2
+      type: OctetString
+      help: The vendor's authoritative identification of the network management subsystem
+        contained in the entity - 1.3.6.1.2.1.1.2
+    - name: sysUpTime
+      oid: 1.3.6.1.2.1.1.3
+      type: gauge
+      help: The time (in hundredths of a second) since the network management portion
+        of the system was last re-initialized. - 1.3.6.1.2.1.1.3
+    - name: sysContact
+      oid: 1.3.6.1.2.1.1.4
+      type: DisplayString
+      help: The textual identification of the contact person for this managed node,
+        together with information on how to contact this person - 1.3.6.1.2.1.1.4
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node - 1.3.6.1.2.1.1.5
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., 'telephone closet, 3rd floor')
+        - 1.3.6.1.2.1.1.6
+    - name: sysServices
+      oid: 1.3.6.1.2.1.1.7
+      type: gauge
+      help: A value which indicates the set of services that this entity may potentially
+        offer - 1.3.6.1.2.1.1.7
+    - name: sysORLastChange
+      oid: 1.3.6.1.2.1.1.8
+      type: gauge
+      help: The value of sysUpTime at the time of the most recent change in state
+        or value of any instance of sysORID. - 1.3.6.1.2.1.1.8
+    - name: sysORIndex
+      oid: 1.3.6.1.2.1.1.9.1.1
+      type: gauge
+      help: The auxiliary variable used for identifying instances of the columnar
+        objects in the sysORTable. - 1.3.6.1.2.1.1.9.1.1
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORID
+      oid: 1.3.6.1.2.1.1.9.1.2
+      type: OctetString
+      help: An authoritative identification of a capabilities statement with respect
+        to various MIB modules supported by the local SNMP application acting as a
+        command responder. - 1.3.6.1.2.1.1.9.1.2
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORDescr
+      oid: 1.3.6.1.2.1.1.9.1.3
+      type: DisplayString
+      help: A textual description of the capabilities identified by the corresponding
+        instance of sysORID. - 1.3.6.1.2.1.1.9.1.3
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: sysORUpTime
+      oid: 1.3.6.1.2.1.1.9.1.4
+      type: gauge
+      help: The value of sysUpTime at the time this conceptual row was last instantiated.
+        - 1.3.6.1.2.1.1.9.1.4
+      indexes:
+      - labelname: sysORIndex
+        type: gauge
+    - name: pdug5Model
+      oid: 1.3.6.1.4.1.19536.10.1.1.2.1.3
+      type: DisplayString
+      help: The Device Model. - 1.3.6.1.4.1.19536.10.1.1.2.1.3
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5Manufacturer
+      oid: 1.3.6.1.4.1.19536.10.1.1.2.1.4
+      type: DisplayString
+      help: The Device Manufacturer Name. - 1.3.6.1.4.1.19536.10.1.1.2.1.4
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5FirmwareVersion
+      oid: 1.3.6.1.4.1.19536.10.1.1.2.1.5
+      type: DisplayString
+      help: The firmware revision level of the device. - 1.3.6.1.4.1.19536.10.1.1.2.1.5
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5PartNumber
+      oid: 1.3.6.1.4.1.19536.10.1.1.2.1.7
+      type: DisplayString
+      help: The device part number - 1.3.6.1.4.1.19536.10.1.1.2.1.7
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5SerialNumber
+      oid: 1.3.6.1.4.1.19536.10.1.1.2.1.8
+      type: DisplayString
+      help: The device serial number, 10-digit. - 1.3.6.1.4.1.19536.10.1.1.2.1.8
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputType
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.1
+      type: gauge
+      help: Type of input - single phase, split phase, three phase delta, or three
+        phase wye. - 1.3.6.1.4.1.19536.10.1.2.1.1.1
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      enum_values:
+        1: singlePhase
+        2: splitPhase
+        3: threePhaseDelta
+        4: threePhaseWye
+    - name: pdug5InputPhaseCurrentRating
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.10
+      type: gauge
+      help: Rated current capacity of the input - 1.3.6.1.4.1.19536.10.1.2.2.1.10
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+    - name: pdug5InputPhaseVoltageMeasType
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.2
+      type: gauge
+      help: Value indicates what input voltage is being measured in this table row
+        - single phase voltage, phase 1 to neutral, phase 2 to neutral, phase 3 to
+        neutral, phase 1 to phase 2, phase 2 to phase 3, or phase 3 to phase 1. -
+        1.3.6.1.4.1.19536.10.1.2.2.1.2
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+      enum_values:
+        1: singlePhase
+        2: phase1toN
+        3: phase2toN
+        4: phase3toN
+        5: phase1to2
+        6: phase2to3
+        7: phase3to1
+    - name: pdug5groupCurrentRating
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.11
+      type: gauge
+      help: Rated current capacity of the group - 1.3.6.1.4.1.19536.10.1.3.1.1.11
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupName
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.2
+      type: DisplayString
+      help: A descriptive name for the group. - 1.3.6.1.4.1.19536.10.1.3.1.1.2
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupOutletCount
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.25
+      type: gauge
+      help: The number of outlets in each group (breaker). - 1.3.6.1.4.1.19536.10.1.3.1.1.25
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupType
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.3
+      type: gauge
+      help: The type of the group - 1.3.6.1.4.1.19536.10.1.3.1.1.3
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+      enum_values:
+        2: breaker1pole
+        3: breaker2pole
+        4: breaker3pole
+        5: outletSection
+    - name: pdug5OutletName
+      oid: 1.3.6.1.4.1.19536.10.1.5.1.1.2
+      type: DisplayString
+      help: A descriptive name for the outlet. - 1.3.6.1.4.1.19536.10.1.5.1.1.2
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5OutletIndex
+        type: gauge
+    - name: pdug5OutletType
+      oid: 1.3.6.1.4.1.19536.10.1.5.1.1.3
+      type: gauge
+      help: The outlet receptacle type. - 1.3.6.1.4.1.19536.10.1.5.1.1.3
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5OutletIndex
+        type: gauge
+      enum_values:
+        1: iecC13
+        2: iecC19
+        3: nema5-20R
+        4: iecC13iecC15combo
+        5: iecC13iecC15iec19combo
+    - name: pdug5OutletCurrentRating
+      oid: 1.3.6.1.4.1.19536.10.1.5.1.1.4
+      type: gauge
+      help: The outlet current rating in hundredths of an amp. - 1.3.6.1.4.1.19536.10.1.5.1.1.4
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5OutletIndex
+        type: gauge
+    - name: pdug5OutletBranch
+      oid: 1.3.6.1.4.1.19536.10.1.5.1.1.18
+      type: gauge
+      help: The branch number outlet located. - 1.3.6.1.4.1.19536.10.1.5.1.1.18
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5OutletIndex
+        type: gauge
+    - name: pdug5OutletControlSwitchable
+      oid: 1.3.6.1.4.1.19536.10.1.5.2.1.8
+      type: gauge
+      help: Determines the outlet capability to be controlled On/Off from the communication channels. - 1.3.6.1.4.1.19536.10.1.5.2.1.8
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5OutletIndex
+        type: gauge
+      enum_values:
+        1: switchable
+        2: notSwitchable
+    - name: pdug5HWVersion
+      oid: 1.3.6.1.4.1.19536.10.1.1.2.1.17
+      type: DisplayString
+      help: Hardware version - 1.3.6.1.4.1.19536.10.1.1.2.1.17
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5GroupVoltageMeasType
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.4
+      type: gauge
+      help: Voltage measurement type for the group - 1.3.6.1.4.1.19536.10.1.3.1.1.4
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+  pdu_panduit_g5_telemetry:
+    walk:
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.10
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.11
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.2
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.4
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.5
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.6
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.8
+    - 1.3.6.1.4.1.19536.10.1.2.1.1.9
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.11
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.19
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.20
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.21
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.23
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.24
+    - 1.3.6.1.4.1.19536.10.1.2.2.1.3
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.12
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.19
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.2
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.20
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.21
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.23
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.24
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.26
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.3
+    - 1.3.6.1.4.1.19536.10.1.3.1.1.5
+    - 1.3.6.1.4.1.19536.10.1.5.2.1.1
+    metrics:
+    - name: pdug5InputPowerVAR
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.10
+      type: gauge
+      help: An input VAR value - 1.3.6.1.4.1.19536.10.1.2.1.1.10
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputTotalCurrent
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.11
+      type: gauge
+      help: All phases total current value - 1.3.6.1.4.1.19536.10.1.2.1.1.11
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputFrequency
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.2
+      type: gauge
+      help: The measured input frequency from the PDU meters in tenths of Hz. - 1.3.6.1.4.1.19536.10.1.2.1.1.2
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputPowerVA
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.4
+      type: gauge
+      help: A total input VA of all phases - 1.3.6.1.4.1.19536.10.1.2.1.1.4
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputPowerWatts
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.5
+      type: gauge
+      help: A total input Watts of all phases - 1.3.6.1.4.1.19536.10.1.2.1.1.5
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputTotalEnergy
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.6
+      type: gauge
+      help: A total input Watt-Hour value for all phases - 1.3.6.1.4.1.19536.10.1.2.1.1.6
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputResettableEnergy
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.8
+      type: gauge
+      help: A total input Watt-Hour value for all phases - 1.3.6.1.4.1.19536.10.1.2.1.1.8
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputPowerFactor
+      oid: 1.3.6.1.4.1.19536.10.1.2.1.1.9
+      type: gauge
+      help: An input PF value - 1.3.6.1.4.1.19536.10.1.2.1.1.9
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+    - name: pdug5InputPhaseCurrent
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.11
+      type: gauge
+      help: An input current measurement value - 1.3.6.1.4.1.19536.10.1.2.2.1.11
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+    - name: pdug5InputPhaseVoltage
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.3
+      type: gauge
+      help: An input voltage measurement value - 1.3.6.1.4.1.19536.10.1.2.2.1.3
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+    - name: pdug5GroupCurrent
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.12
+      type: gauge
+      help: A group current measurement value - 1.3.6.1.4.1.19536.10.1.3.1.1.12
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupPowerVA
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.19
+      type: gauge
+      help: A group VA value - 1.3.6.1.4.1.19536.10.1.3.1.1.19
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupName
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.2
+      type: DisplayString
+      help: A descriptive name for the group. - 1.3.6.1.4.1.19536.10.1.3.1.1.2
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupPowerWatts
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.20
+      type: gauge
+      help: A group power value - 1.3.6.1.4.1.19536.10.1.3.1.1.20
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupPowerWattHour
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.21
+      type: gauge
+      help: A Watt-Hour value for each section - 1.3.6.1.4.1.19536.10.1.3.1.1.21
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupPowerFactor
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.23
+      type: gauge
+      help: A group PF value - 1.3.6.1.4.1.19536.10.1.3.1.1.23
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupPowerVAR
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.24
+      type: gauge
+      help: A group VAR value - 1.3.6.1.4.1.19536.10.1.3.1.1.24
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5GroupBreakerStatus
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.26
+      type: gauge
+      help: Only applicable to groups with breaker - 1.3.6.1.4.1.19536.10.1.3.1.1.26
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+      enum_values:
+        1: notApplicable
+        2: breakerOn
+        3: breakerOff
+    - name: pdug5GroupType
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.3
+      type: gauge
+      help: The type of the group - 1.3.6.1.4.1.19536.10.1.3.1.1.3
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+      enum_values:
+        2: breaker1pole
+        3: breaker2pole
+        4: breaker3pole
+        5: outletSection
+    - name: pdug5GroupVoltage
+      oid: 1.3.6.1.4.1.19536.10.1.3.1.1.5
+      type: gauge
+      help: Units are 0.1 volts. - 1.3.6.1.4.1.19536.10.1.3.1.1.5
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5GroupIndex
+        type: gauge
+    - name: pdug5InputPhasePowerVA
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.19
+      type: gauge
+      help: An input VA measurement value - 1.3.6.1.4.1.19536.10.1.2.2.1.19
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+    - name: pdug5InputPhasePowerWatts
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.20
+      type: gauge
+      help: An input watts measurement value - 1.3.6.1.4.1.19536.10.1.2.2.1.20
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+    - name: pdug5InputPhasePowerWattHour
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.21
+      type: gauge
+      help: An input watt-hour measurement value - 1.3.6.1.4.1.19536.10.1.2.2.1.21
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+    - name: pdug5InputPhasePowerFactor
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.23
+      type: gauge
+      help: An input power factor measurement value - 1.3.6.1.4.1.19536.10.1.2.2.1.23
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+    - name: pdug5InputPhasePowerVAR
+      oid: 1.3.6.1.4.1.19536.10.1.2.2.1.24
+      type: gauge
+      help: An input VAR measurement value - 1.3.6.1.4.1.19536.10.1.2.2.1.24
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5InputPhaseIndex
+        type: gauge
+    - name: pdug5OutletControlStatus
+      oid: 1.3.6.1.4.1.19536.10.1.5.2.1.1
+      type: gauge
+      help: Current state of a control outlet - 1.3.6.1.4.1.19536.10.1.5.2.1.1
+      indexes:
+      - labelname: pdug5IdentIndex
+        type: gauge
+      - labelname: pdug5OutletIndex
+        type: gauge

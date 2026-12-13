@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Vertiv / Liebert MPH2, MPX and RPC2-managed rack PDUs, LIEBERT-GP-PDU-MIB
+# (lgpPdu, .476.1.42.3.8). Read-only: no thresholds, no control or reset columns.
+# Index: lgpPduEntryIndex (PDU in the chain), then power source (inlet),
+# line, receptacle branch (breaker) and receptacle (outlet).
+# Units: voltage 0.1 V (*Tenths), current 0.01 A (*Hundredths), power W,
+# apparent power VA, power factor 0.01, energy 0.1 kWh, frequency 0.1 Hz,
+# temperature 0.1 C, humidity 0.1 %RH.
+
+auths:
+  public_v2:
+    community: public
+    version: 2
+
+modules:
+  pdu_vertiv_liebert_pdu_telemetry:
+    walk:
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.50   # lgpPduPsEntryEnergyAccum
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.65   # lgpPduPsEntryPwrTotal
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.90   # lgpPduPsEntryApTotal
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.95   # lgpPduPsEntryPfTotal
+      - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.19   # lgpPduPsLineEntryEpLNTenths
+      - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.22   # lgpPduPsLineEntryEcHundredths
+      - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.63   # lgpPduPsLineEntryPwrLN
+      - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.65   # lgpPduPsLineEntryApLN
+      - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.67   # lgpPduPsLineEntryPfLN
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.85   # lgpPduRbEntryEnergyAccum
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.100  # lgpPduRbEntryEpLNTenths
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.115  # lgpPduRbEntryPwr
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.120  # lgpPduRbEntryAp
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.125  # lgpPduRbEntryPf
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.130  # lgpPduRbEntryEcHundredths
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.56   # lgpPduRcpEntryEpTenths
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.61   # lgpPduRcpEntryEcHundredths
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.65   # lgpPduRcpEntryPwrOut
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.70   # lgpPduRcpEntryApOut
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.75   # lgpPduRcpEntryPf
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.80   # lgpPduRcpEntryFreq
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.85   # lgpPduRcpEntryEnergyAccum
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.95   # lgpPduRcpEntryPwrState
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.210  # lgpPduRcpEntryOperationCondition
+      - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.70   # lgpPduAuxMeasTempDegC
+      - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.95   # lgpPduAuxMeasHum
+    lookups:
+      - source_indexes: [lgpPduEntryIndex, lgpPduAuxMeasSensorIndex, lgpPduAuxMeasSensorMeasurementIndex]
+        lookup: lgpPduAuxMeasType
+
+  pdu_vertiv_liebert_pdu_inventory:
+    walk:
+      - 1.3.6.1.2.1.1                         # system
+      - 1.3.6.1.4.1.476.1.42.3.8.20.1.10      # lgpPduEntryUsrLabel
+      - 1.3.6.1.4.1.476.1.42.3.8.20.1.45      # lgpPduEntrySerialNumber
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.15   # lgpPduPsEntrySysAssignLabel
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.20   # lgpPduPsEntryModel
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.25   # lgpPduPsEntryWiringType
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.30   # lgpPduPsEntryEpInputRated
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.35   # lgpPduPsEntryEcInputRated
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.55   # lgpPduPsEntrySerialNum
+      - 1.3.6.1.4.1.476.1.42.3.8.30.20.1.60   # lgpPduPsEntryFirmwareVersion
+      - 1.3.6.1.4.1.476.1.42.3.8.30.40.1.15   # lgpPduPsLineEntryLine
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.8    # lgpPduRbEntryUsrLabel
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.20   # lgpPduRbEntrySysAssignLabel
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.55   # lgpPduRbEntryLineSource
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.60   # lgpPduRbEntryRcpCount
+      - 1.3.6.1.4.1.476.1.42.3.8.40.20.1.75   # lgpPduRbEntryEcRated
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.10   # lgpPduRcpEntryUsrLabel
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.25   # lgpPduRcpEntrySysAssignLabel
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.40   # lgpPduRcpEntryType
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.45   # lgpPduRcpEntryLineSource
+      - 1.3.6.1.4.1.476.1.42.3.8.50.20.1.50   # lgpPduRcpEntryCapabilities
+      - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.10   # lgpPduAuxMeasType
+      - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.15   # lgpPduAuxMeasSensorSysAssignLabel
+      - 1.3.6.1.4.1.476.1.42.3.8.60.15.1.20   # lgpPduAuxMeasUsrLabel
+    overrides:
+      lgpPduEntryUsrLabel: {type: DisplayString}
+      lgpPduEntrySerialNumber: {type: DisplayString}
+      lgpPduPsEntrySysAssignLabel: {type: DisplayString}
+      lgpPduPsEntryModel: {type: DisplayString}
+      lgpPduPsEntrySerialNum: {type: DisplayString}
+      lgpPduPsEntryFirmwareVersion: {type: DisplayString}
+      lgpPduRbEntryUsrLabel: {type: DisplayString}
+      lgpPduRbEntrySysAssignLabel: {type: DisplayString}
+      lgpPduRcpEntryUsrLabel: {type: DisplayString}
+      lgpPduRcpEntrySysAssignLabel: {type: DisplayString}
+      lgpPduAuxMeasSensorSysAssignLabel: {type: DisplayString}
+      lgpPduAuxMeasUsrLabel: {type: DisplayString}

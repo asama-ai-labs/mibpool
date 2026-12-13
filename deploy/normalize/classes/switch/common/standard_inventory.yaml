@@ -1,0 +1,226 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Standard-MIB inventory mappings shared by switch packs (include from a vendor
+# inventory.yaml). Sources: IF-MIB, ENTITY-MIB, HOST-RESOURCES-MIB, LLDP-MIB,
+# IEEE8023-LAG-MIB, Q-BRIDGE-MIB. A vendor mapping of the same metric replaces the
+# one here; snmp_switch_system_info is always vendor-specific.
+module: inventory
+mappings:
+  # ENTITY-MIB entPhysicalClass: chassis(3), powerSupply(6), fan(7), module(9).
+  snmp_switch_chassis_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "3"
+      fields:
+        id: entPhysicalIndex
+        name: entPhysicalName
+        descr: entPhysicalDescr
+        model: entPhysicalModelName
+        manufacturer: entPhysicalMfgName
+        serial_number: entPhysicalSerialNum
+        hw_rev: entPhysicalHardwareRev
+        firmware_version: entPhysicalSoftwareRev
+        class: entPhysicalClass
+
+  snmp_switch_psu_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "6"
+      fields:
+        id: entPhysicalIndex
+        name: entPhysicalName
+        descr: entPhysicalDescr
+        model: entPhysicalModelName
+        serial_number: entPhysicalSerialNum
+        hw_rev: entPhysicalHardwareRev
+        class: entPhysicalClass
+      drop_labels: [class]
+
+  # Fans and fan trays are both class 7; tray_id is the containing entity.
+  snmp_switch_fan_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "7"
+      fields:
+        id: entPhysicalIndex
+        name: entPhysicalName
+        descr: entPhysicalDescr
+        serial_number: entPhysicalSerialNum
+        tray_id: entPhysicalContainedIn
+        class: entPhysicalClass
+      drop_labels: [class]
+
+  snmp_switch_card_info:
+    join_info:
+      indexes: [entPhysicalIndex]
+      keep_if_label_equals:
+        class: "9"
+      fields:
+        id: entPhysicalIndex
+        chassis_id: entPhysicalContainedIn
+        name: entPhysicalName
+        description: entPhysicalDescr
+        model: entPhysicalModelName
+        manufacturer: entPhysicalMfgName
+        serial_number: entPhysicalSerialNum
+        hw_rev: entPhysicalHardwareRev
+        class: entPhysicalClass
+      drop_labels: [class]
+
+  snmp_switch_ethernet_info:
+    join_info:
+      indexes: [ifIndex]
+      fields:
+        if_index: ifIndex
+        name: ifName
+        descr: ifDescr
+        alias: ifAlias
+        type: ifType
+        mac_address: ifPhysAddress
+        speed_mbps: ifHighSpeed
+      field_enums:
+        type: if_type
+      keep_if_label_equals:
+        type: ethernetCsmacd
+
+  snmp_switch_portchannel_info:
+    join_info:
+      indexes: [ifIndex]
+      fields:
+        if_index: ifIndex
+        name: ifName
+        descr: ifDescr
+        alias: ifAlias
+        type: ifType
+        mac_address: ifPhysAddress
+        speed_mbps: ifHighSpeed
+      field_enums:
+        type: if_type
+      keep_if_label_equals:
+        type: ieee8023adLag
+
+  snmp_switch_vlan_info:
+    join_info:
+      indexes: [ifIndex]
+      fields:
+        if_index: ifIndex
+        name: ifName
+        descr: ifDescr
+        alias: ifAlias
+        type: ifType
+        speed_mbps: ifHighSpeed
+      field_enums:
+        type: if_type
+      keep_if_label_equals:
+        type: l2vlan
+
+  snmp_switch_lldp_neighbor_info:
+    join_info:
+      indexes: [lldpRemTimeMark, lldpRemLocalPortNum, lldpRemIndex]
+      fields:
+        local_port: lldpRemLocalPortNum
+        remote_index: lldpRemIndex
+        remote_chassis_id: lldpRemChassisId
+        remote_chassis_id_type: lldpRemChassisIdSubtype_info
+        remote_port_id: lldpRemPortId
+        remote_port_id_type: lldpRemPortIdSubtype_info
+        remote_port_desc: lldpRemPortDesc
+        remote_sys_name: lldpRemSysName
+      # snmp_exporter prints chassis IDs (and port IDs it has no format for) as
+      # hex; decode them using the subtype: MAC, IP address or text.
+      decode_octets:
+        - {label: remote_chassis_id, type_from: remote_chassis_id_type}
+        - {label: remote_port_id, type_from: remote_port_id_type}
+      enrich_by_label:
+        - on: local_port
+          match_metric: lldpLocPortId
+          match_label: lldpLocPortNum
+          indexes: [lldpLocPortNum]
+          fields:
+            local_port_id: lldpLocPortId
+
+  snmp_switch_lag_info:
+    join_info:
+      indexes: [dot3adAggPortIndex]
+      # Skip AggPort rows not in a bundle (oper key 0) and rows with no matching aggregate.
+      omit_if_zero: [actor_oper_key, lag_if_index]
+      fields:
+        if_index: dot3adAggPortIndex
+        actor_oper_key: dot3adAggPortActorOperKey
+        attached_agg_id: dot3adAggPortAttachedAggID
+      enrich_by_label:
+        - on: actor_oper_key
+          match_metric: dot3adAggActorAdminKey
+          match_value: true
+          indexes: [dot3adAggIndex]
+          fields:
+            lag_if_index: dot3adAggIndex
+
+  snmp_switch_processor_info:
+    join_info:
+      indexes: [hrDeviceIndex]
+      fields:
+        id: hrDeviceIndex
+        name: hrDeviceDescr
+        type: hrDeviceType
+      field_enums:
+        type: hr_device_type
+      keep_if_label_equals:
+        type: processor
+
+  snmp_switch_memory_info:
+    join_info:
+      indexes: [hrStorageIndex]
+      fields:
+        id: hrStorageIndex
+        name: hrStorageDescr
+        type: hrStorageType
+        size_units: hrStorageSize
+        allocation_units: hrStorageAllocationUnits
+      field_enums:
+        type: hr_storage_type
+      keep_if_label_equals:
+        type: ram
+
+  snmp_switch_storage_info:
+    join_info:
+      indexes: [hrStorageIndex]
+      fields:
+        id: hrStorageIndex
+        name: hrStorageDescr
+        type: hrStorageType
+        size_units: hrStorageSize
+        allocation_units: hrStorageAllocationUnits
+      field_enums:
+        type: hr_storage_type
+
+  snmp_switch_disk_info:
+    also_emit: [snmp_switch_storage_info]
+    join_info:
+      indexes: [hrDeviceIndex]
+      fields:
+        id: hrDeviceIndex
+        name: hrDeviceDescr
+        type: hrDeviceType
+        size_kb: hrDiskStorageCapacity
+      field_enums:
+        type: hr_device_type
+      keep_if_label_equals:
+        type: diskStorage
+      omit_if_label_contains:
+        name: "LVM"
+
+  snmp_switch_fdb_entry_info:
+    join_info:
+      indexes: [dot1qFdbVlan, dot1qTpFdbAddress]
+      fields:
+        vlan: dot1qFdbVlan
+        mac_address: dot1qTpFdbAddress
+        port: dot1qTpFdbPort
+        status: dot1qTpFdbStatus
+      field_enums:
+        status: fdb_status

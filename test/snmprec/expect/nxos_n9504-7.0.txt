@@ -1,0 +1,3 @@
+inventory snmp_switch_system_info 1
+module inventory switch_cisco_inventory
+module telemetry switch_cisco_telemetry

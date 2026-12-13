@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Validated against LibreNMS recordings eatonpdu_2 (EMA114-10, single phase) and
+# eatonpdu_daisychain (EMAB33, three units); other tables written from the MIB.
+vendor: eaton_pdu
+display_name: Eaton ePDU
+auths:
+  - v2c
+  - public_v2
+# Eaton ePDU G2/G3 (EATON-EPDU-MIB). Eaton UPSes (534.1, 705.1) and the older
+# ePDU agent (534.6.6.6, EATON-EPDU-PU-SW-MIB) are not claimed.
+sysObjectID:
+  - 1.3.6.1.4.1.534.6.6.7
+requires_oid: 1.3.6.1.4.1.534.6.6.7
+identity:
+  product_name_oid: 1.3.6.1.4.1.534.6.6.7.1.2.1.3.0
+  serial_number_oid: 1.3.6.1.4.1.534.6.6.7.1.2.1.4.0
+modules:
+  telemetry: pdu_eaton_pdu_telemetry
+  inventory: pdu_eaton_pdu_inventory

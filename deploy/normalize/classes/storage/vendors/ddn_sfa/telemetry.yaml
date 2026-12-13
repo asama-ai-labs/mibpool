@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: ddn_sfa
+module: telemetry
+# Written from the MIBs; not yet validated against a live device.
+#
+# SFA-INFO gives status only (no readings). Environment rows are located by the
+# enclosure id and position the agent reports; id is the table index.
+mappings:
+  snmp_storage_temperature_health_info:
+    sources:
+      - metric: tempStatus
+        enum: storage_sfa_temp_health
+        labels:
+          id: tempIndex
+          enclosure_id: tempEncId
+          position: tempEncPos
+
+  snmp_storage_fan_health_info:
+    sources:
+      - metric: fanStatus
+        enum: storage_ok_failed
+        labels:
+          id: fanIndex
+          enclosure_id: fanEncId
+          position: fanEncPos
+
+  snmp_storage_psu_health_info:
+    sources:
+      - metric: powerStatus
+        enum: storage_ok_failed
+        labels:
+          id: powerIndex
+          enclosure_id: powerEncId
+          position: powerEncPos
+
+  # id is physDiskId, matching snmp_storage_disk_info.
+  snmp_storage_disk_health_info:
+    sources:
+      - metric: physDiskState
+        enum: storage_sfa_disk_health
+        labels:
+          id: physDiskId
+          state: physDiskState
+        label_enums:
+          state: storage_sfa_disk_state

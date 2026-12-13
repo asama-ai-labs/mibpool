@@ -1,0 +1,526 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+metrics:
+  snmp_server_chassis_health_info:
+    kind: info
+    labels: [health]
+    help: >
+      Overall BMC chassis health rollup for the server. Info metric (value always 1).
+      Label health is a normalized status string (Allowed health values: OK, Warning, Critical, Unknown. Vendor SNMP codes are mapped via shared/class enums.) Use this as the
+      top-level hardware health signal before drilling into component health_* metrics.
+
+  snmp_server_thermal_sensor_temperature:
+    kind: gauge
+    unit: celsius
+    labels: [sensor_name, id, chassis_id]
+    help: >
+      Instantaneous temperature reading from a BMC thermal sensor, in degrees Celsius.
+      Labels identify the sensor (sensor_name, id) and chassis_id when the BMC exposes
+      multi-chassis indexing. Typical sources include inlet, CPU, and system-board sensors.
+
+  snmp_server_thermal_sensor_health_info:
+    kind: info
+    labels: [sensor_name, id, chassis_id, health]
+    help: >
+      Health of a BMC thermal/temperature sensor. Info metric (value always 1).
+      Label health is normalized. Allowed health values: OK, Warning, Critical, Unknown. Correlate with
+      snmp_server_thermal_sensor_temperature on the same sensor_name/id.
+
+  snmp_server_thermal_sensor_upper_threshold_noncritical:
+    kind: gauge
+    unit: celsius
+    labels: [sensor_name, id, chassis_id]
+    help: >
+      Upper non-critical (warning) threshold the BMC applies to a thermal sensor, in the same unit as
+      snmp_server_thermal_sensor_temperature. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_thermal_sensor_upper_threshold_noncritical.
+
+  snmp_server_thermal_sensor_upper_threshold_critical:
+    kind: gauge
+    unit: celsius
+    labels: [sensor_name, id, chassis_id]
+    help: >
+      Upper critical threshold the BMC applies to a thermal sensor, in the same unit as
+      snmp_server_thermal_sensor_temperature. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_thermal_sensor_upper_threshold_critical.
+
+  snmp_server_thermal_sensor_upper_threshold_fatal:
+    kind: gauge
+    unit: celsius
+    labels: [sensor_name, id, chassis_id]
+    help: >
+      Upper fatal (non-recoverable) threshold the BMC applies to a thermal sensor, in the same unit as
+      snmp_server_thermal_sensor_temperature. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_thermal_sensor_upper_threshold_fatal.
+
+  snmp_server_thermal_sensor_lower_threshold_noncritical:
+    kind: gauge
+    unit: celsius
+    labels: [sensor_name, id, chassis_id]
+    help: >
+      Lower non-critical (warning) threshold the BMC applies to a thermal sensor, in the same unit as
+      snmp_server_thermal_sensor_temperature. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_thermal_sensor_lower_threshold_noncritical.
+
+  snmp_server_thermal_sensor_lower_threshold_critical:
+    kind: gauge
+    unit: celsius
+    labels: [sensor_name, id, chassis_id]
+    help: >
+      Lower critical threshold the BMC applies to a thermal sensor, in the same unit as
+      snmp_server_thermal_sensor_temperature. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_thermal_sensor_lower_threshold_critical.
+
+  snmp_server_thermal_sensor_lower_threshold_fatal:
+    kind: gauge
+    unit: celsius
+    labels: [sensor_name, id, chassis_id]
+    help: >
+      Lower fatal (non-recoverable) threshold the BMC applies to a thermal sensor, in the same unit as
+      snmp_server_thermal_sensor_temperature. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_thermal_sensor_lower_threshold_fatal.
+
+  snmp_server_thermal_fan_speed_rpm:
+    kind: gauge
+    unit: rpm
+    labels: [fan_name, id, chassis_id]
+    help: >
+      Cooling fan rotational speed in revolutions per minute (RPM) as reported by the BMC.
+      Labels fan_name and id identify the fan; chassis_id is set when present.
+
+  snmp_server_thermal_fan_speed_percent:
+    kind: gauge
+    unit: percent
+    labels: [fan_name, id, chassis_id]
+    help: >
+      Cooling fan speed as a percentage of maximum (0–100) when the BMC exposes percent rather than RPM.
+      Some HPE platforms report an enum in the same OID — values that are clearly non-percent are omitted.
+      Labels fan_name and id identify the fan; chassis_id when present.
+
+  snmp_server_thermal_fan_health_info:
+    kind: info
+    labels: [fan_name, id, chassis_id, health]
+    help: >
+      Health of a BMC-managed cooling fan. Info metric (value always 1).
+      Label health is normalized. Allowed health values: OK, Warning, Critical, Unknown. Pair with
+      snmp_server_thermal_fan_speed_rpm for the same fan_name/id.
+
+  snmp_server_thermal_fan_lower_threshold_noncritical:
+    kind: gauge
+    unit: rpm
+    labels: [fan_name, id, chassis_id]
+    help: >
+      Lower non-critical (warning) threshold the BMC applies to a cooling fan, in the same unit as
+      snmp_server_thermal_fan_speed_rpm. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_thermal_fan_lower_threshold_noncritical.
+
+  snmp_server_thermal_fan_lower_threshold_critical:
+    kind: gauge
+    unit: rpm
+    labels: [fan_name, id, chassis_id]
+    help: >
+      Lower critical threshold the BMC applies to a cooling fan, in the same unit as
+      snmp_server_thermal_fan_speed_rpm. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_thermal_fan_lower_threshold_critical.
+
+  snmp_server_intrusion_info:
+    kind: info
+    labels: [id, location, status]
+    help: >
+      Chassis intrusion / physical security sensor state from the BMC. Info metric (value always 1).
+      Labels id and location identify the sensor; status is the vendor-reported intrusion state
+      (may be numeric or string depending on mapping).
+
+  snmp_server_powersupply_total_consumed_watts:
+    kind: gauge
+    unit: watts
+    labels: [name]
+    help: >
+      Total instantaneous electrical power consumed by the server chassis in watts
+      (system-level power meter, not per-PSU). Label name identifies the power reading context
+      when the BMC exposes more than one aggregate meter.
+
+  snmp_server_powersupply_input_volts:
+    kind: gauge
+    unit: volts
+    labels: [name, id, chassis_id]
+    help: >
+      Per-PSU AC/DC input voltage in volts. Intended for Redfish parity with
+      redfish_powersupply_input_volts. Labels name/id identify the power supply; chassis_id when present.
+
+  snmp_server_powersupply_output_watts:
+    kind: gauge
+    unit: watts
+    labels: [name, id, chassis_id]
+    help: >
+      Instantaneous per-PSU output power in watts when the BMC exposes a live per-supply meter
+      (e.g. HPE CapacityUsed). Distinct from chassis-total snmp_server_powersupply_total_consumed_watts
+      and from rated capacity. Labels name/id identify the supply; chassis_id when present.
+
+  snmp_server_powersupply_power_capacity_watts:
+    kind: gauge
+    unit: watts
+    labels: [name, id, chassis_id]
+    help: >
+      Rated or available power capacity in watts (per-PSU rated output/input capacity, or chassis
+      available power budget). Redfish parity with redfish_powersupply_power_capacity_watts.
+      Labels name/id identify the supply or meter; chassis_id when present.
+
+  snmp_server_powersupply_power_limit_watts:
+    kind: gauge
+    unit: watts
+    labels: [name]
+    help: >
+      Observed or configured chassis power limit / peak in watts (e.g. Lenovo fuel-gauge system max).
+      Label name identifies the meter context when present.
+
+  snmp_server_power_domain_consumed_watts:
+    kind: gauge
+    unit: watts
+    labels: [domain]
+    help: >
+      Instantaneous power consumption attributed to a subsystem domain (cpu, memory, other) in watts.
+      Label domain identifies the subsystem. Complements chassis-total powersupply_total_consumed_watts.
+
+  snmp_server_power_voltage_output:
+    kind: gauge
+    unit: volts
+    labels: [name, id, chassis_id]
+    help: >
+      Voltage rail output reading in volts (system board / CPU / DIMM rails, etc.).
+      Redfish Power.Voltages parity. Labels name and id identify the rail.
+
+  snmp_server_power_voltage_info:
+    kind: info
+    labels: [name, id, chassis_id]
+    help: >
+      Identity/presence of a monitored voltage rail. Info metric (value always 1).
+      Use with snmp_server_power_voltage_output and *_health_info / *_state_info on the same name/id.
+
+  snmp_server_power_voltage_health_info:
+    kind: info
+    labels: [name, id, chassis_id, health]
+    help: >
+      Health of a monitored voltage rail. Info metric (value always 1).
+      Label health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_power_voltage_state_info:
+    kind: info
+    labels: [name, id, chassis_id, state]
+    help: >
+      Operational state of a monitored voltage rail. Info metric (value always 1). Label state is normalized. Allowed state values: Enabled, Disabled, StandbyOffline. Distinct from health: state describes enablement/presence; health describes fault severity.
+
+  snmp_server_power_voltage_upper_threshold_noncritical:
+    kind: gauge
+    unit: volts
+    labels: [name, id, chassis_id]
+    help: >
+      Upper non-critical (warning) threshold the BMC applies to a voltage sensor, in the same unit as
+      snmp_server_power_voltage_output. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_power_voltage_upper_threshold_noncritical.
+
+  snmp_server_power_voltage_upper_threshold_critical:
+    kind: gauge
+    unit: volts
+    labels: [name, id, chassis_id]
+    help: >
+      Upper critical threshold the BMC applies to a voltage sensor, in the same unit as
+      snmp_server_power_voltage_output. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_power_voltage_upper_threshold_critical.
+
+  snmp_server_power_voltage_upper_threshold_fatal:
+    kind: gauge
+    unit: volts
+    labels: [name, id, chassis_id]
+    help: >
+      Upper fatal (non-recoverable) threshold the BMC applies to a voltage sensor, in the same unit as
+      snmp_server_power_voltage_output. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_power_voltage_upper_threshold_fatal.
+
+  snmp_server_power_voltage_lower_threshold_noncritical:
+    kind: gauge
+    unit: volts
+    labels: [name, id, chassis_id]
+    help: >
+      Lower non-critical (warning) threshold the BMC applies to a voltage sensor, in the same unit as
+      snmp_server_power_voltage_output. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_power_voltage_lower_threshold_noncritical.
+
+  snmp_server_power_voltage_lower_threshold_critical:
+    kind: gauge
+    unit: volts
+    labels: [name, id, chassis_id]
+    help: >
+      Lower critical threshold the BMC applies to a voltage sensor, in the same unit as
+      snmp_server_power_voltage_output. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_power_voltage_lower_threshold_critical.
+
+  snmp_server_power_voltage_lower_threshold_fatal:
+    kind: gauge
+    unit: volts
+    labels: [name, id, chassis_id]
+    help: >
+      Lower fatal (non-recoverable) threshold the BMC applies to a voltage sensor, in the same unit as
+      snmp_server_power_voltage_output. Read from the BMC, not computed. Absent when the BMC reports no
+      such threshold for the sensor. Matches redfish_power_voltage_lower_threshold_fatal.
+
+  snmp_server_system_info:
+    kind: info
+    labels: [manufacturer, model, serial_number, sku, hostname, uuid]
+    help: >
+      Server system identity from BMC inventory (one series per managed system).
+      Info metric (value always 1). Labels carry manufacturer, model, serial_number, sku,
+      hostname, and uuid when the vendor MIB exposes them. Primary key for joining other
+      snmp_server_* inventory to a host.
+
+  snmp_server_bmc_info:
+    kind: info
+    labels: [firmware_version]
+    help: >
+      Baseboard Management Controller (iDRAC/iLO/XCC) identity. Info metric (value always 1).
+      Label firmware_version is the BMC firmware version string.
+
+  snmp_server_bios_info:
+    kind: info
+    labels: [version, release_date, manufacturer]
+    help: >
+      System BIOS/UEFI firmware inventory. Info metric (value always 1).
+      Labels version, release_date, and manufacturer describe the installed BIOS image.
+
+  snmp_server_chassis_info:
+    kind: info
+    labels: [name, manufacturer, model, service_tag, asset_tag]
+    help: >
+      Physical chassis inventory for the server enclosure. Info metric (value always 1).
+      Labels include name, manufacturer, model, service_tag, and asset_tag when available.
+
+  snmp_server_processor_info:
+    kind: info
+    labels: [id, model, total_cores, total_threads, speed_mhz, socket]
+    help: >
+      Installed CPU/processor inventory. Info metric (value always 1).
+      Labels id/socket identify the CPU; model, total_cores, total_threads, and speed_mhz
+      describe capacity. Numeric capacity fields are encoded as label strings.
+
+  snmp_server_memory_info:
+    kind: info
+    labels: [id, slot, capacity_mib, manufacturer, part_number, serial_number, speed_mhz, max_speed_mhz]
+    help: >
+      Installed DIMM/memory-module inventory. Info metric (value always 1).
+      Labels id/slot locate the module; capacity_mib is size in mebibytes (label string);
+      manufacturer, part_number, serial_number, speed_mhz, and max_speed_mhz when present.
+
+  snmp_server_powersupply_info:
+    kind: info
+    labels: [id, name, fqdd, capacity_watts, firmware_version, serial_number, input_voltage, part_number, fru_number]
+    help: >
+      Power supply unit (PSU) inventory. Info metric (value always 1).
+      Labels id/name/fqdd identify the PSU; capacity_watts is rated capacity; firmware_version
+      and serial_number when present; input_voltage may be a descriptive string (e.g. AC range);
+      part_number and fru_number when the BMC exposes FRU identity.
+
+  snmp_server_drive_info:
+    kind: info
+    labels: [id, name, model, serial_number, capacity_bytes, media_type, fqdd]
+    help: >
+      Physical storage drive inventory (HDD/SSD/NVMe as exposed by the BMC). Info metric (value always 1).
+      Labels id/name/fqdd identify the drive; capacity_bytes is size as a label string;
+      media_type distinguishes media class when available.
+
+  snmp_server_drive_predicted_media_life_percent:
+    kind: gauge
+    unit: percent
+    labels: [id, name]
+    help: >
+      Remaining SSD/NVMe rated write endurance as a percentage (100 = unused, 0 = exhausted).
+      Redfish parity with redfish_storage_drive_predicted_media_life_percent. HPE sources that report
+      endurance *used* are inverted to remaining. Labels id/name identify the drive.
+
+  snmp_server_drive_failure_predicted:
+    kind: gauge
+    labels: [id, name]
+    help: >
+      Drive SMART / failure-predicted flag from the BMC (1 = failure predicted / alert asserted, 0 = clear).
+      Redfish parity with redfish_storage_drive_failure_predicted. Labels id/name identify the drive.
+
+  snmp_server_drive_state_info:
+    kind: info
+    labels: [id, name, state]
+    help: >
+      Operational state of a physical drive (ready/online/etc. as normalized). Info metric (value always 1).
+      Labels id/name identify the drive; state is normalized when an enum mapping exists.
+
+  snmp_server_pcie_device_info:
+    kind: info
+    labels: [id, name, manufacturer, fqdd, data_bus_width, chassis_id]
+    help: >
+      PCIe device inventory from the BMC (adapters, GPUs, bridges, etc.). Info metric (value always 1).
+      Labels id/fqdd identify the device; name/manufacturer are human-readable when SNMP DisplayString
+      hex is decoded; data_bus_width is the vendor width code as a label string.
+
+  snmp_server_pcie_device_health_info:
+    kind: info
+    labels: [id, name, health]
+    help: >
+      Health of a PCIe device from the BMC inventory table. Info metric (value always 1).
+      Labels id/name identify the device; health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_firmware_info:
+    kind: info
+    labels: [component, firmware_version]
+    help: >
+      Installed firmware inventory for BMC-managed components (BIOS, NIC, storage, CPLD, etc.).
+      Info metric (value always 1). Label component names the firmware target;
+      firmware_version is the version string.
+
+  snmp_server_network_adapter_info:
+    kind: info
+    labels: [id, model, manufacturer, mac_address, connection_status, fqdd, pci_location]
+    help: >
+      Network adapter / NIC port inventory from the BMC. Info metric (value always 1).
+      Labels id/fqdd/pci_location identify the port; mac_address is the port MAC when readable;
+      connection_status is link/admin state when mapped. Lenovo PCIe-derived adapters may only
+      appear from the opt-in module=pcie scrape (not schedule-safe on XCC).
+
+  snmp_server_storage_controller_info:
+    kind: info
+    labels: [id, name, firmware_version, driver_version]
+    help: >
+      RAID/HBA storage controller inventory. Info metric (value always 1).
+      Labels id/name identify the controller; firmware_version and driver_version when present.
+
+  snmp_server_storage_volume_info:
+    kind: info
+    labels: [id, name, capacity_bytes, raid_level, state, fqdd]
+    help: >
+      Virtual disk / logical volume inventory as exposed by the BMC RAID stack.
+      Info metric (value always 1). Labels id/name/fqdd identify the volume; capacity_bytes
+      and raid_level describe capacity/layout; state is the volume operational state string.
+
+  snmp_server_processor_health_info:
+    kind: info
+    labels: [id, socket, health]
+    help: >
+      Per-CPU health status. Info metric (value always 1).
+      Labels id/socket identify the processor; health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_memory_health_info:
+    kind: info
+    labels: [id, slot, health]
+    help: >
+      Per-DIMM health status. Info metric (value always 1).
+      Labels id/slot identify the module; health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_powersupply_health_info:
+    kind: info
+    labels: [id, name, fqdd, health]
+    help: >
+      Per-PSU health status. Info metric (value always 1).
+      Labels id/name/fqdd identify the supply; health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_powersupply_state_info:
+    kind: info
+    labels: [id, name, fqdd, state]
+    help: >
+      Per-PSU operational / sensor state. Info metric (value always 1).
+      Labels id/name/fqdd identify the supply; state is normalized when an enum mapping exists.
+
+  snmp_server_powersupply_redundancy_info:
+    kind: info
+    labels: [status, chassis_id]
+    help: >
+      Chassis power-supply redundancy status from the BMC. Info metric (value always 1).
+      Label status is the redundancy state (full/degraded/lost/etc. when mapped); chassis_id when present.
+
+  snmp_server_thermal_fan_state_info:
+    kind: info
+    labels: [fan_name, id, chassis_id, state]
+    help: >
+      Operational state of a cooling fan (enabled/disabled/etc.). Info metric (value always 1).
+      Labels fan_name/id identify the fan; state is normalized. Allowed state values: Enabled, Disabled, StandbyOffline.
+
+  snmp_server_thermal_fan_redundancy_info:
+    kind: info
+    labels: [fan_name, id, chassis_id, status]
+    help: >
+      Per-fan redundancy membership / status when exposed by the BMC. Info metric (value always 1).
+      Labels fan_name/id identify the fan; status is the vendor redundancy code or mapped string.
+
+  snmp_server_network_adapter_health_info:
+    kind: info
+    labels: [id, name, fqdd, health]
+    help: >
+      Network adapter / NIC port health. Info metric (value always 1).
+      Labels id/name/fqdd identify the port; health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_drive_health_info:
+    kind: info
+    labels: [id, name, health]
+    help: >
+      Per-drive health status. Info metric (value always 1).
+      Labels id/name identify the drive; health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_storage_controller_health_info:
+    kind: info
+    labels: [id, name, health]
+    help: >
+      Storage controller health status. Info metric (value always 1).
+      Labels id/name identify the controller; health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_storage_volume_health_info:
+    kind: info
+    labels: [id, name, health, fqdd]
+    help: >
+      Virtual disk / volume health status. Info metric (value always 1).
+      Labels id/name/fqdd identify the volume; health is normalized. Allowed health values: OK, Warning, Critical, Unknown.
+
+  snmp_server_storage_enclosure_info:
+    kind: info
+    labels: [id, location, model, serial_number, firmware_version]
+    help: >
+      Drive enclosure / external storage enclosure inventory when exposed by the BMC.
+      Info metric (value always 1). Labels id/location identify the enclosure;
+      model, serial_number, and firmware_version when present.
+
+  snmp_server_enclosure_info:
+    kind: info
+    labels: [id, name, firmware_version, drive_count]
+    help: >
+      Internal storage backplane / drive enclosure inventory (Dell and similar).
+      Info metric (value always 1). Labels id/name identify the backplane;
+      firmware_version and drive_count (label string) when present.
+
+  snmp_server_component_fru_info:
+    kind: info
+    labels: [id, name, fru_number, serial_number, manufacturer]
+    help: >
+      Field-replaceable unit (FRU) inventory for BMC-listed components.
+      Info metric (value always 1). Labels id/name identify the FRU; fru_number, serial_number,
+      and manufacturer when the vendor table provides them.
+
+  snmp_server_powersupply_input_watts:
+    kind: gauge
+    unit: watts
+    labels: [name, id, chassis_id]
+    help: >
+      Instantaneous per-PSU input (AC side) power in watts when the BMC exposes a per-supply
+      input meter (e.g. Supermicro ATEN psuTable inputPower). Redfish parity with
+      PowerSupplies PowerInputWatts. Distinct from snmp_server_powersupply_output_watts.
+
+  snmp_server_power_sensor_watts:
+    kind: gauge
+    unit: watts
+    labels: [name, id, chassis_id]
+    help: >
+      Reading of a generic BMC power sensor in watts (e.g. an ENTITY-SENSOR-MIB watts(6)
+      sensor) whose scope the MIB does not say: it may be a PSU, a board rail or the whole
+      system. Labels name/id identify the sensor.
+
+  snmp_server_power_sensor_amperes:
+    kind: gauge
+    unit: amperes
+    labels: [name, id, chassis_id]
+    help: >
+      Reading of a BMC current sensor in amperes (ENTITY-SENSOR-MIB amperes(5) sensors,
+      per-PSU input current). Labels name/id identify the sensor.

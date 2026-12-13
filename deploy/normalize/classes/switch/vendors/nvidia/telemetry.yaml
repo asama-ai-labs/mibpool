@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: nvidia
+module: telemetry
+# IF-MIB, EtherLike, HOST-RESOURCES and UCD mappings come from the shared file.
+# Onyx health is from MELLANOX-ENTITY-STATE-MIB (written from the MIB); Cumulus health
+# is entPhySensorOperStatus on the power supply and fan entities (checked against
+# the cumulus_cumulus recording). Each source answers only on its own OS, so a
+# device never gets two rows for one entity.
+include:
+  - common/standard_telemetry.yaml
+mappings:
+  # ENTITY-SENSOR-MIB: entPhySensorType 8 is celsius, scaled by entPhySensorPrecision
+  # decimal digits (Cumulus: units(9), precision 1, e.g. 415 = 41.5 C).
+  snmp_switch_temp_celsius:
+    sources:
+      - metric: entPhySensorValue
+        when:
+          metric: entPhySensorType
+          equals: "8"
+        transforms:
+          - decimal_digits_metric: entPhySensorPrecision
+            decimal_digits_default: 0
+            join_on: [entPhysicalIndex]
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  # Power supplies: entPhysicalClass powerSupply(6).
+  snmp_switch_psu_health_info:
+    sources:
+      - metric: mellanoxEntStateModuleCurrentState
+        when:
+          metric: entPhysicalClass
+          equals: "6"
+        enum: mlnx_module_state
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+      - metric: entPhySensorOperStatus
+        when:
+          metric: entPhysicalClass
+          equals: "6"
+        enum: entity_sensor_status
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  # Fans: entPhysicalClass fan(7).
+  snmp_switch_fan_health_info:
+    sources:
+      - metric: mellanoxEntStateModuleCurrentState
+        when:
+          metric: entPhysicalClass
+          equals: "7"
+        enum: mlnx_module_state
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+      - metric: entPhySensorOperStatus
+        when:
+          metric: entPhysicalClass
+          equals: "7"
+        enum: entity_sensor_status
+        labels:
+          id: entPhysicalIndex
+          name: entPhysicalName
+        label_fallbacks:
+          name:
+            metric: entPhysicalDescr
+            label: entPhysicalDescr
+
+  # Onyx modules (management board, line cards): entPhysicalClass module(9).
+  # chassis_id is the parent entity, as in snmp_switch_card_info.
+  snmp_switch_card_health_info:
+    sources:
+      - metric: mellanoxEntStateModuleCurrentState
+        when:
+          metric: entPhysicalClass
+          equals: "9"
+        enum: mlnx_module_state
+        labels:
+          id: entPhysicalIndex
+        label_fallbacks:
+          chassis_id:
+            metric: entPhysicalContainedIn

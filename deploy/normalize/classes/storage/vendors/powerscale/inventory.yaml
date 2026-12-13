@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: powerscale
+module: inventory
+# Written from the MIBs; not yet validated against a live device.
+mappings:
+  # sysDescr: "<host> <id> Isilon OneFS v8.0.1.1" -> 8.0.1.1. OneFS has no cluster
+  # model or serial; the node chassis carries them (snmp_storage_node_info).
+  snmp_storage_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Dell
+      fields:
+        hostname: sysName
+        location: sysLocation
+        contact: sysContact
+        descr: sysDescr
+        cluster_name: clusterName
+        cluster_id: clusterGUID
+      extract:
+        - label: firmware_version
+          from: descr
+          regex: 'OneFS v(\S+)'
+      drop_labels: [descr]
+
+  # The answering node: nodeName plus its chassis (chassisTable row 1 on one-chassis nodes).
+  snmp_storage_node_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: Dell
+      fields:
+        id: nodeName
+        name: nodeName
+        type: nodeType
+        model: chassisModel
+        serial_number: chassisSerialNumber
+        location: sysLocation
+        descr: sysDescr
+      field_enums:
+        type: storage_onefs_node_type
+      extract:
+        - label: firmware_version
+          from: descr
+          regex: 'OneFS v(\S+)'
+      drop_labels: [descr]
+
+  # diskTable, one row per bay of the answering node. Empty bays (diskStatus EMPTY)
+  # are skipped.
+  snmp_storage_disk_info:
+    sources:
+      - metric: diskDeviceName
+        when:
+          label: diskStatus
+          not_equals: EMPTY
+        labels:
+          id: diskBay
+          bay: diskBay
+          name: diskDeviceName
+          enclosure_id: diskChassisNumber
+          model: diskModel
+          serial_number: diskSerialNumber
+          firmware_version: diskFirmwareVersion
+        label_fallbacks:
+          node_id: {metric: nodeName, label: nodeName}
+
+  snmp_storage_disk_capacity_bytes:
+    sources:
+      - metric: diskSizeBytes
+        omit_zero: true
+        labels:
+          id: diskBay
+        label_fallbacks:
+          node_id: {metric: nodeName, label: nodeName}

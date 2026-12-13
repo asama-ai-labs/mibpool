@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: apc_ups
+module: inventory
+mappings:
+  snmp_ups_system_info:
+    join_info:
+      singleton: true
+      constant_labels:
+        manufacturer: APC
+      fields:
+        model_raw: upsBasicIdentModel
+        name: upsBasicIdentName
+        firmware_version_raw: upsAdvIdentFirmwareRevision
+        serial_number_raw: upsAdvIdentSerialNumber
+        part_number: upsAdvIdentSkuNumber
+        hw_rev: upsAdvIdentHardwareRevision
+        rated_va: upsAdvOutputKVACapacity
+        hostname: sysName
+        location: sysLocation
+      # upsAdvOutputKVACapacity is kVA.
+      scales:
+        rated_va: 1000
+      # Agents pad these strings with spaces; the extract trims them.
+      extract:
+        - {label: model, from: model_raw, regex: "(.+)"}
+        - {label: firmware_version, from: firmware_version_raw, regex: "(.+)"}
+        - {label: serial_number, from: serial_number_raw, regex: "(.+)"}
+      drop_labels: [model_raw, firmware_version_raw, serial_number_raw]

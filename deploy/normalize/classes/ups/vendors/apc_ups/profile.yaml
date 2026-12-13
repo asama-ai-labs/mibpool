@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# APC Smart-UPS, Symmetra, Galaxy and other PowerNet UPSes behind a Network
+# Management Card. Rack PDUs share enterprise 318 (sysObjectID 318.1.3.4) and
+# are not claimed here; requires_oid (the PowerNet ups subtree) keeps any other
+# 318 device out as well.
+vendor: apc_ups
+display_name: APC UPS (PowerNet-MIB)
+auths:
+  - v2c
+  - public_v2
+sysObjectID:
+  - 1.3.6.1.4.1.318.1.3.1    # backUPS
+  - 1.3.6.1.4.1.318.1.3.2    # smartUPS
+  - 1.3.6.1.4.1.318.1.3.3    # matrixUPS
+  - 1.3.6.1.4.1.318.1.3.5    # symmetraUPS
+  - 1.3.6.1.4.1.318.1.3.13   # symmetra3PhaseUPS
+  - 1.3.6.1.4.1.318.1.3.16   # ais5000UPS
+  - 1.3.6.1.4.1.318.1.3.17   # smartUPS3Phase
+  - 1.3.6.1.4.1.318.1.3.23   # symmetraPX
+  - 1.3.6.1.4.1.318.1.3.27   # smartUPS2
+  - 1.3.6.1.4.1.318.1.3.28   # galaxy
+  - 1.3.6.1.4.1.318.1.3.37   # easyUPS
+  - 1.3.6.1.4.1.318.1.3.39   # smartUPSUltra
+requires_oid: 1.3.6.1.4.1.318.1.1.1
+identity:
+  product_name_oid: 1.3.6.1.4.1.318.1.1.1.1.1.1.0
+  serial_number_oid: 1.3.6.1.4.1.318.1.1.1.1.2.3.0
+modules:
+  telemetry: ups_apc_telemetry
+  inventory: ups_apc_inventory

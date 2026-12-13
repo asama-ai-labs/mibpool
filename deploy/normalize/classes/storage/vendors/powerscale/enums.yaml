@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+enums:
+  # clusterHealth / nodeHealth: ok(0), attn(1), down(2), invalid(3)
+  storage_onefs_health:
+    "0": OK
+    "1": Warning
+    "2": Critical
+    "3": Unknown
+  # nodeType
+  storage_onefs_node_type:
+    "0": storage
+    "1": accelerator
+  # diskStatus text (ISILON-MIB lists HEALTHY, L3, DEAD, SMARTFAIL; the rest are
+  # OneFS "isi devices" states).
+  storage_onefs_disk_health:
+    healthy: OK
+    l3: OK
+    journal: OK
+    boot_drive: OK
+    new: OK
+    used: OK
+    preparing: Warning
+    smartfail: Warning
+    replace: Critical
+    stalled: Critical
+    dead: Critical
+    erase: Warning
+    wrong_type: Critical
+    not_in_use: Warning
+    "not in use": Warning
+    insecure: Warning
+    unencrypted: Warning

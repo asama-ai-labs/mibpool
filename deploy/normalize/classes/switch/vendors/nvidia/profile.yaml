@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: nvidia
+display_name: NVIDIA / Mellanox
+# Onyx (MLNX-OS) is written from the MIBs; not yet validated against a live device.
+# Cumulus Linux was checked against LibreNMS recordings (Cumulus VX 4.4, Edgecore
+# AS4610 on Cumulus 3.5). Both OS families share one pack: they answer the same
+# standard MIBs, and the vendor tables each one adds do not overlap.
+auths:
+  - v2c
+  - public_v2
+sysObjectID:
+  # MELLANOX-SMI-MIB mellanox: Onyx / MLNX-OS Ethernet and InfiniBand switches
+  # (mellanoxProducts .1.1.1.<model>, older IB gateways under .2).
+  - 1.3.6.1.4.1.33049
+  # Cumulus Networks. Cumulus Linux reports the bare enterprise OID. An agent left on
+  # the net-snmp default sysObjectID (.8072.3.2.10) is not claimed here.
+  - 1.3.6.1.4.1.40310
+identity:
+  # Both OS families number the chassis entity 1.
+  product_name_oid: 1.3.6.1.2.1.47.1.1.1.1.13.1
+  serial_number_oid: 1.3.6.1.2.1.47.1.1.1.1.11.1
+modules:
+  telemetry: switch_nvidia_telemetry
+  inventory: switch_nvidia_inventory

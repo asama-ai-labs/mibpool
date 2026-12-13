@@ -1,0 +1,89 @@
+# Synthetic supermicro inventory scrape for the normalize tests. NOT a device capture: the walk values
+# were written from the MIB definitions and replayed through snmp_exporter with the
+# server_supermicro_inventory module. Replace with a sanitized capture once one is contributed.
+# TYPE biosBuildDate gauge
+biosBuildDate{biosBuildDate="07/28/2025"} 1
+# TYPE biosVesion gauge
+biosVesion{biosVesion="3.8a"} 1
+# TYPE bmcBuildDate gauge
+bmcBuildDate{bmcBuildDate="08/26/2025"} 1
+# TYPE bmcBuildVesion gauge
+bmcBuildVesion 11
+# TYPE bmcMajorVesion gauge
+bmcMajorVesion 1
+# TYPE bmcMinorVesion gauge
+bmcMinorVesion 74
+# TYPE boardManufacturer gauge
+boardManufacturer{boardManufacturer="Supermicro"} 1
+# TYPE boardPartNumber gauge
+boardPartNumber{boardPartNumber="X11DPU"} 1
+# TYPE boardProductName gauge
+boardProductName{boardProductName="X11DPU"} 1
+# TYPE boardSerialNumber gauge
+boardSerialNumber{boardSerialNumber="OM00ABC12345"} 1
+# TYPE chassisPartNumber gauge
+chassisPartNumber{chassisPartNumber="CSE-819UTS-R1K02P-T"} 1
+# TYPE chassisSerialNumber gauge
+chassisSerialNumber{chassisSerialNumber="C8190LK00AB1234"} 1
+# TYPE controllerFwVersion gauge
+controllerFwVersion{controllerFwVersion="4.680.00-8561",controllerNumber="1"} 1
+# TYPE controllerProductName gauge
+controllerProductName{controllerNumber="1",controllerProductName="AVAGO 3108 MegaRAID"} 1
+# TYPE controllerSerial gauge
+controllerSerial{controllerNumber="1",controllerSerial="SV00000001"} 1
+# TYPE cpuCore gauge
+cpuCore{cpuNumber="1"} 20
+cpuCore{cpuNumber="2"} 20
+# TYPE cpuManufacturer gauge
+cpuManufacturer{cpuManufacturer="Intel(R) Corporation",cpuNumber="1"} 1
+cpuManufacturer{cpuManufacturer="Intel(R) Corporation",cpuNumber="2"} 1
+# TYPE cpuProcessor gauge
+cpuProcessor{cpuNumber="1",cpuProcessor="Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz"} 1
+cpuProcessor{cpuNumber="2",cpuProcessor="Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz"} 1
+# TYPE cpuSpeed gauge
+cpuSpeed{cpuNumber="1"} 2100
+cpuSpeed{cpuNumber="2"} 2100
+# TYPE dimmLocation gauge
+dimmLocation{dimmLocation="P1-DIMMA1",dimmNumber="1"} 1
+dimmLocation{dimmLocation="P2-DIMMA1",dimmNumber="2"} 1
+# TYPE dimmManufacturer gauge
+dimmManufacturer{dimmManufacturer="Samsung",dimmNumber="1"} 1
+dimmManufacturer{dimmManufacturer="Samsung",dimmNumber="2"} 1
+# TYPE dimmMaxCapSpeed gauge
+dimmMaxCapSpeed{dimmNumber="1"} 2933
+dimmMaxCapSpeed{dimmNumber="2"} 2933
+# TYPE dimmOpSpeed gauge
+dimmOpSpeed{dimmNumber="1"} 2666
+dimmOpSpeed{dimmNumber="2"} 2666
+# TYPE dimmPartNo gauge
+dimmPartNo{dimmNumber="1",dimmPartNo="M393A4K40CB2-CVF"} 1
+dimmPartNo{dimmNumber="2",dimmPartNo="M393A4K40CB2-CVF"} 1
+# TYPE dimmSerialNo gauge
+dimmSerialNo{dimmNumber="1",dimmSerialNo="1A2B3C01"} 1
+dimmSerialNo{dimmNumber="2",dimmSerialNo="1A2B3C02"} 1
+# TYPE dimmSize gauge
+dimmSize{dimmNumber="1"} 32768
+dimmSize{dimmNumber="2"} 32768
+# TYPE hddModelName gauge
+hddModelName{hddModelName="HUH721212AL4200",hddNumber="1"} 1
+hddModelName{hddModelName="HUH721212AL4200",hddNumber="2"} 1
+# TYPE hddSerialNumber gauge
+hddSerialNumber{hddNumber="1",hddSerialNumber="SN000001"} 1
+hddSerialNumber{hddNumber="2",hddSerialNumber="SN000002"} 1
+# TYPE priRaidLevel gauge
+priRaidLevel{volNumber="1"} 1
+# TYPE productAssetTag gauge
+productAssetTag{productAssetTag="ASSET-0042"} 1
+# TYPE productManufacturer gauge
+productManufacturer{productManufacturer="Supermicro"} 1
+# TYPE productName gauge
+productName{productName=""} 1
+# TYPE productPartNumber gauge
+productPartNumber{productPartNumber="SYS-1029U-TRT"} 1
+# TYPE productSerialNumber gauge
+productSerialNumber{productSerialNumber="S123456789012"} 1
+# TYPE psuSerialNumber gauge
+psuSerialNumber{psuIndex="1",psuSerialNumber="P1000000000001"} 1
+psuSerialNumber{psuIndex="2",psuSerialNumber="P1000000000002"} 1
+# TYPE volName gauge
+volName{volName="os_mirror",volNumber="1"} 1

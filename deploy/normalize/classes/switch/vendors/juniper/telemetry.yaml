@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+vendor: juniper
+module: telemetry
+# Written from the MIBs; not yet validated against a live device.
+# IF-MIB, EtherLike, HOST-RESOURCES and UCD mappings come from the shared file.
+#
+# jnxOperatingTable is indexed by (container, L1, L2, L3). Container 2 is power
+# supplies, 4 is fans, 9 is routing engines on EX, QFX and MX. CPU and memory are
+# read from routing engines only: some EX virtual chassis report memory on fan rows.
+include:
+  - common/standard_telemetry.yaml
+mappings:
+  snmp_switch_cpu_load:
+    sources:
+      - metric: jnxOperatingCPU
+        when:
+          label: jnxOperatingContentsIndex
+          equals: "9"
+        labels:
+          id: "{jnxOperatingContentsIndex}.{jnxOperatingL1Index}.{jnxOperatingL2Index}.{jnxOperatingL3Index}"
+          name: jnxOperatingDescr
+
+  # jnxOperatingBuffer is percent used; jnxOperatingMemory is megabytes.
+  # used = buffer × memory × 1048576 / 100
+  snmp_switch_memory_used_bytes:
+    sources:
+      - metric: jnxOperatingBuffer
+        when:
+          label: jnxOperatingContentsIndex
+          equals: "9"
+        transforms:
+          - multiply_metric: jnxOperatingMemory
+            join_on: [jnxOperatingContentsIndex, jnxOperatingL1Index, jnxOperatingL2Index, jnxOperatingL3Index]
+          - scale: 10485.76
+        labels:
+          id: "{jnxOperatingContentsIndex}.{jnxOperatingL1Index}.{jnxOperatingL2Index}.{jnxOperatingL3Index}"
+          name: jnxOperatingDescr
+
+  # free = (100 − buffer) × memory × 1048576 / 100
+  snmp_switch_memory_free_bytes:
+    sources:
+      - metric: jnxOperatingBuffer
+        when:
+          label: jnxOperatingContentsIndex
+          equals: "9"
+        transforms:
+          - scale: -1
+            offset: 100
+          - multiply_metric: jnxOperatingMemory
+            join_on: [jnxOperatingContentsIndex, jnxOperatingL1Index, jnxOperatingL2Index, jnxOperatingL3Index]
+          - scale: 10485.76
+        labels:
+          id: "{jnxOperatingContentsIndex}.{jnxOperatingL1Index}.{jnxOperatingL2Index}.{jnxOperatingL3Index}"
+          name: jnxOperatingDescr
+
+  # Degrees Celsius; 0 means the component has no sensor.
+  snmp_switch_temp_celsius:
+    sources:
+      - metric: jnxOperatingTemp
+        omit_zero: true
+        labels:
+          id: "{jnxOperatingContentsIndex}.{jnxOperatingL1Index}.{jnxOperatingL2Index}.{jnxOperatingL3Index}"
+          name: jnxOperatingDescr
+
+  snmp_switch_psu_health_info:
+    sources:
+      - metric: jnxOperatingState
+        when:
+          label: jnxOperatingContentsIndex
+          equals: "2"
+        enum: jnx_state
+        labels:
+          id: jnxOperatingL1Index
+          name: jnxOperatingDescr
+
+  snmp_switch_fan_health_info:
+    sources:
+      - metric: jnxOperatingState
+        when:
+          label: jnxOperatingContentsIndex
+          equals: "4"
+        enum: jnx_state
+        labels:
+          id: "{jnxOperatingL1Index}.{jnxOperatingL2Index}"
+          name: jnxOperatingDescr

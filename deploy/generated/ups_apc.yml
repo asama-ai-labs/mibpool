@@ -1,0 +1,248 @@
+auths:
+  public_v2:
+    community: public
+    security_level: noAuthNoPriv
+    auth_protocol: MD5
+    priv_protocol: DES
+    version: 2
+modules:
+  ups_apc_inventory:
+    get:
+    - 1.3.6.1.2.1.1.5.0
+    - 1.3.6.1.2.1.1.6.0
+    - 1.3.6.1.4.1.318.1.1.1.1.1.1.0
+    - 1.3.6.1.4.1.318.1.1.1.1.1.2.0
+    - 1.3.6.1.4.1.318.1.1.1.1.2.1.0
+    - 1.3.6.1.4.1.318.1.1.1.1.2.3.0
+    - 1.3.6.1.4.1.318.1.1.1.1.2.5.0
+    - 1.3.6.1.4.1.318.1.1.1.1.2.6.0
+    - 1.3.6.1.4.1.318.1.1.1.4.2.6.0
+    metrics:
+    - name: sysName
+      oid: 1.3.6.1.2.1.1.5
+      type: DisplayString
+      help: An administratively-assigned name for this managed node
+    - name: sysLocation
+      oid: 1.3.6.1.2.1.1.6
+      type: DisplayString
+      help: The physical location of this node (e.g., `telephone closet, 3rd floor').
+    - name: upsBasicIdentModel
+      oid: 1.3.6.1.4.1.318.1.1.1.1.1.1
+      type: DisplayString
+      help: The UPS model name
+    - name: upsBasicIdentName
+      oid: 1.3.6.1.4.1.318.1.1.1.1.1.2
+      type: DisplayString
+      help: An 8 byte ID string identifying the UPS
+    - name: upsAdvIdentFirmwareRevision
+      oid: 1.3.6.1.4.1.318.1.1.1.1.2.1
+      type: DisplayString
+      help: The firmware revision of the UPS system's microprocessor.
+    - name: upsAdvIdentSerialNumber
+      oid: 1.3.6.1.4.1.318.1.1.1.1.2.3
+      type: DisplayString
+      help: Manufacturer or FRU serial number.
+    - name: upsAdvIdentSkuNumber
+      oid: 1.3.6.1.4.1.318.1.1.1.1.2.5
+      type: DisplayString
+      help: The SKU number of a UPS system.
+    - name: upsAdvIdentHardwareRevision
+      oid: 1.3.6.1.4.1.318.1.1.1.1.2.6
+      type: DisplayString
+      help: The hardware revision of a UPS system.
+    - name: upsAdvOutputKVACapacity
+      oid: 1.3.6.1.4.1.318.1.1.1.4.2.6
+      type: gauge
+      help: The maximum load that this UPS can support
+  ups_apc_telemetry:
+    get:
+    - 1.3.6.1.4.1.318.1.1.1.2.1.1.0
+    - 1.3.6.1.4.1.318.1.1.1.2.1.2.0
+    - 1.3.6.1.4.1.318.1.1.1.2.2.1.0
+    - 1.3.6.1.4.1.318.1.1.1.2.2.2.0
+    - 1.3.6.1.4.1.318.1.1.1.2.2.3.0
+    - 1.3.6.1.4.1.318.1.1.1.2.2.4.0
+    - 1.3.6.1.4.1.318.1.1.1.2.2.8.0
+    - 1.3.6.1.4.1.318.1.1.1.2.2.9.0
+    - 1.3.6.1.4.1.318.1.1.1.2.3.1.0
+    - 1.3.6.1.4.1.318.1.1.1.2.3.2.0
+    - 1.3.6.1.4.1.318.1.1.1.2.3.4.0
+    - 1.3.6.1.4.1.318.1.1.1.2.3.5.0
+    - 1.3.6.1.4.1.318.1.1.1.3.2.1.0
+    - 1.3.6.1.4.1.318.1.1.1.3.2.4.0
+    - 1.3.6.1.4.1.318.1.1.1.3.3.1.0
+    - 1.3.6.1.4.1.318.1.1.1.3.3.4.0
+    - 1.3.6.1.4.1.318.1.1.1.3.3.6.0
+    - 1.3.6.1.4.1.318.1.1.1.3.3.7.0
+    - 1.3.6.1.4.1.318.1.1.1.4.1.1.0
+    - 1.3.6.1.4.1.318.1.1.1.4.2.1.0
+    - 1.3.6.1.4.1.318.1.1.1.4.2.2.0
+    - 1.3.6.1.4.1.318.1.1.1.4.2.3.0
+    - 1.3.6.1.4.1.318.1.1.1.4.2.4.0
+    - 1.3.6.1.4.1.318.1.1.1.4.2.8.0
+    - 1.3.6.1.4.1.318.1.1.1.4.3.1.0
+    - 1.3.6.1.4.1.318.1.1.1.4.3.2.0
+    - 1.3.6.1.4.1.318.1.1.1.4.3.3.0
+    - 1.3.6.1.4.1.318.1.1.1.4.3.4.0
+    - 1.3.6.1.4.1.318.1.1.1.7.2.3.0
+    metrics:
+    - name: upsBasicBatteryStatus
+      oid: 1.3.6.1.4.1.318.1.1.1.2.1.1
+      type: gauge
+      help: The status of the UPS batteries
+      enum_values:
+        1: unknown
+        2: batteryNormal
+        3: batteryLow
+        4: batteryInFaultCondition
+        5: noBatteryPresent
+    - name: upsBasicBatteryTimeOnBattery
+      oid: 1.3.6.1.4.1.318.1.1.1.2.1.2
+      type: gauge
+      help: The elapsed time since the UPS has switched to battery power.
+    - name: upsAdvBatteryCapacity
+      oid: 1.3.6.1.4.1.318.1.1.1.2.2.1
+      type: gauge
+      help: The remaining battery capacity expressed in percent of full capacity
+    - name: upsAdvBatteryTemperature
+      oid: 1.3.6.1.4.1.318.1.1.1.2.2.2
+      type: gauge
+      help: The current internal UPS temperature expressed in Celsius
+    - name: upsAdvBatteryRunTimeRemaining
+      oid: 1.3.6.1.4.1.318.1.1.1.2.2.3
+      type: gauge
+      help: The UPS battery run time remaining before battery exhaustion
+    - name: upsAdvBatteryReplaceIndicator
+      oid: 1.3.6.1.4.1.318.1.1.1.2.2.4
+      type: gauge
+      help: Indicates whether the UPS batteries need replacing.
+      enum_values:
+        1: noBatteryNeedsReplacing
+        2: batteryNeedsReplacing
+    - name: upsAdvBatteryActualVoltage
+      oid: 1.3.6.1.4.1.318.1.1.1.2.2.8
+      type: gauge
+      help: The actual battery bus voltage in Volts
+    - name: upsAdvBatteryCurrent
+      oid: 1.3.6.1.4.1.318.1.1.1.2.2.9
+      type: gauge
+      help: The battery current in Amps
+    - name: upsHighPrecBatteryCapacity
+      oid: 1.3.6.1.4.1.318.1.1.1.2.3.1
+      type: gauge
+      help: The remaining battery capacity expressed in tenths of percent of full
+        capacity.
+    - name: upsHighPrecBatteryTemperature
+      oid: 1.3.6.1.4.1.318.1.1.1.2.3.2
+      type: gauge
+      help: The current internal UPS temperature expressed in tenths of degrees Celsius
+    - name: upsHighPrecBatteryActualVoltage
+      oid: 1.3.6.1.4.1.318.1.1.1.2.3.4
+      type: gauge
+      help: The actual battery bus voltage in tenths of Volts.
+    - name: upsHighPrecBatteryCurrent
+      oid: 1.3.6.1.4.1.318.1.1.1.2.3.5
+      type: gauge
+      help: The battery current in tenths of Amps
+    - name: upsAdvInputLineVoltage
+      oid: 1.3.6.1.4.1.318.1.1.1.3.2.1
+      type: gauge
+      help: The current utility line voltage in VAC.
+    - name: upsAdvInputFrequency
+      oid: 1.3.6.1.4.1.318.1.1.1.3.2.4
+      type: gauge
+      help: The current input frequency to the UPS system in Hz.
+    - name: upsHighPrecInputLineVoltage
+      oid: 1.3.6.1.4.1.318.1.1.1.3.3.1
+      type: gauge
+      help: The current utility line voltage in tenths of VAC.
+    - name: upsHighPrecInputFrequency
+      oid: 1.3.6.1.4.1.318.1.1.1.3.3.4
+      type: gauge
+      help: The current input frequency to the UPS system in tenths of Hz.
+    - name: upsHighPrecInputBypassVoltage
+      oid: 1.3.6.1.4.1.318.1.1.1.3.3.6
+      type: gauge
+      help: The current bypass line voltage in tenths of VAC.
+    - name: upsHighPrecInputBypassFrequency
+      oid: 1.3.6.1.4.1.318.1.1.1.3.3.7
+      type: gauge
+      help: The current input bypass frequency to the UPS system in tenths of Hz.
+    - name: upsBasicOutputStatus
+      oid: 1.3.6.1.4.1.318.1.1.1.4.1.1
+      type: gauge
+      help: The current state of the UPS
+      enum_values:
+        1: unknown
+        2: onLine
+        3: onBattery
+        4: onSmartBoost
+        5: timedSleeping
+        6: softwareBypass
+        7: 'off'
+        8: rebooting
+        9: switchedBypass
+        10: hardwareFailureBypass
+        11: sleepingUntilPowerReturn
+        12: onSmartTrim
+        13: ecoMode
+        14: hotStandby
+        15: onBatteryTest
+        16: emergencyStaticBypass
+        17: staticBypassStandby
+        18: powerSavingMode
+        19: spotMode
+        20: eConversion
+        21: chargerSpotmode
+        22: inverterSpotmode
+        23: activeLoad
+        24: batteryDischargeSpotmode
+        25: inverterStandby
+        26: chargerOnly
+        27: distributedEnergyReserve
+        28: selfTest
+    - name: upsAdvOutputVoltage
+      oid: 1.3.6.1.4.1.318.1.1.1.4.2.1
+      type: gauge
+      help: The output voltage of the UPS system in VAC.
+    - name: upsAdvOutputFrequency
+      oid: 1.3.6.1.4.1.318.1.1.1.4.2.2
+      type: gauge
+      help: The current output frequency of the UPS system in Hz.
+    - name: upsAdvOutputLoad
+      oid: 1.3.6.1.4.1.318.1.1.1.4.2.3
+      type: gauge
+      help: The current UPS load expressed in percent of rated capacity.
+    - name: upsAdvOutputCurrent
+      oid: 1.3.6.1.4.1.318.1.1.1.4.2.4
+      type: gauge
+      help: The current in amperes drawn by the load on the UPS.
+    - name: upsAdvOutputActivePower
+      oid: 1.3.6.1.4.1.318.1.1.1.4.2.8
+      type: gauge
+      help: The total output active power of the UPS system in W
+    - name: upsHighPrecOutputVoltage
+      oid: 1.3.6.1.4.1.318.1.1.1.4.3.1
+      type: gauge
+      help: The output voltage of the UPS system in tenths of VAC.
+    - name: upsHighPrecOutputFrequency
+      oid: 1.3.6.1.4.1.318.1.1.1.4.3.2
+      type: gauge
+      help: The current output frequency of the UPS system in tenths of Hz.
+    - name: upsHighPrecOutputLoad
+      oid: 1.3.6.1.4.1.318.1.1.1.4.3.3
+      type: gauge
+      help: The current UPS load expressed in tenths of percent of rated capacity.
+    - name: upsHighPrecOutputCurrent
+      oid: 1.3.6.1.4.1.318.1.1.1.4.3.4
+      type: gauge
+      help: The current in tenths of amperes drawn by the load on the UPS.
+    - name: upsAdvTestDiagnosticsResults
+      oid: 1.3.6.1.4.1.318.1.1.1.7.2.3
+      type: gauge
+      help: The results of the last UPS diagnostics test performed.
+      enum_values:
+        1: ok
+        2: failed
+        3: invalidTest
+        4: testInProgress

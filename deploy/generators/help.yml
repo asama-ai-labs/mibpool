@@ -1,0 +1,247 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Asama Inc.
+
+# Metric HELP overrides and enum value maps.
+# Applied by deploy/scripts/patch_snmp_help.py after snmp_exporter generator runs.
+#
+# Enum entries: description + values (shown in HELP as "Values: ...").
+# Custom entries: full HELP text (replaces MIB-generated text).
+# Patterns: regex on metric name -> description (first match wins).
+
+enums:
+  # Dell ObjectStatusEnum (used across iDRAC status metrics)
+  globalSystemStatus:
+    description: Overall system health rollup reported by iDRAC.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  globalStorageStatus:
+    description: Overall storage subsystem health reported by iDRAC.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemLCDStatus:
+    description: System health reflected on the front-panel LCD.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemPowerState:
+    description: Host power state.
+    values: "1=other, 2=unknown, 3=off, 4=on"
+  amperageProbeStatus:
+    description: Health status of an amperage/power probe.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  coolingDeviceStatus:
+    description: Health status of a cooling device (fan).
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  powerSupplyStatus:
+    description: Health status of a power supply.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  temperatureProbeStatus:
+    description: Health status of a temperature probe.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  voltageProbeStatus:
+    description: Health status of a voltage probe.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  memoryDeviceStatus:
+    description: Health status of a memory module.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  networkDeviceStatus:
+    description: Health status of a network adapter.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  processorDeviceStatus:
+    description: Health status of a processor.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateAmperageStatusCombined:
+    description: Combined amperage/power sensor health for the system.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateBatteryStatusCombined:
+    description: Combined battery health for the system.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateChassisIntrusionStatusCombined:
+    description: Combined chassis intrusion sensor health.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateChassisStatus:
+    description: Overall chassis health status.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateCoolingUnitStatusCombined:
+    description: Combined cooling unit health.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateMemoryDeviceStatusCombined:
+    description: Combined memory health.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStatePowerSupplyStatusCombined:
+    description: Combined power supply health.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStatePowerUnitStatusCombined:
+    description: Combined power unit health.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateProcessorDeviceStatusCombined:
+    description: Combined processor health.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateTemperatureStatusCombined:
+    description: Combined temperature sensor health.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+  systemStateVoltageStatusCombined:
+    description: Combined voltage sensor health.
+    values: "1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable"
+
+  # HPE iLO health enums
+  cpqHeMibCondition:
+    description: Overall server health condition from iLO.
+    values: "1=other, 2=ok, 3=degraded, 4=failed"
+  cpqHeFltTolFanCondition:
+    description: Fan health condition.
+    values: "1=other, 2=ok, 3=degraded, 4=failed"
+  cpqHeFltTolFanPresent:
+    description: Whether the fan slot is populated.
+    values: "1=other, 2=absent, 3=present"
+  cpqHeFltTolFanLocale:
+    description: Physical location category of the fan.
+    values: "1=other, 2=unknown, 3=system, 4=systemBoard, 5=ioBoard, 6=cpu, 7=memory, 8=storage, 9=removableMedia, 10=powerSupply, 11=ambient"
+  cpqHeFltTolPowerSupplyCondition:
+    description: Power supply health condition.
+    values: "1=other, 2=ok, 3=degraded, 4=failed"
+  cpqHeFltTolPowerSupplyPresent:
+    description: Whether the power supply bay is populated.
+    values: "1=other, 2=absent, 3=present"
+  cpqHeTemperatureCondition:
+    description: Temperature sensor health condition.
+    values: "1=other, 2=ok, 3=degraded, 4=failed"
+  cpqHeTemperatureLocale:
+    description: Physical location category of the temperature sensor.
+    values: "1=other, 2=unknown, 3=system, 4=systemBoard, 5=ioBoard, 6=cpu, 7=memory, 8=storage, 9=removableMedia, 10=powerSupply, 11=ambient"
+  cpqHeResMem2ModuleStatus:
+    description: Memory module presence and health status.
+    values: "1=other, 2=notPresent, 3=present, 4=good, 5=add, 6=upgrade, 7=missing, 8=doesNotMatch, 9=notSupported, 10=badConfig, 11=degraded"
+  cpqSeCpuStatus:
+    description: Processor health status.
+    values: "1=unknown, 2=ok, 3=degraded, 4=failed, 5=disabled"
+
+  # Lenovo XCC integer enums
+  fuelGaugePowerCappingPolicySetting:
+    description: Active power capping policy (rack systems).
+    values: "0=noPowerLimit, 1=staticPowerLimit"
+  fuelGaugeStaticPowerPcapMode:
+    description: Whether power cap limits apply to output or input power.
+    values: "0=output, 1=input"
+  powerPolicyActivate:
+    description: Whether this power redundancy policy row is active.
+    values: "0=disabled, 1=enabled"
+  powerRestorePolicy:
+    description: AC power restore behavior after an outage.
+    values: "0=alwaysoff, 1=restore, 2=alwayson"
+  powerRestoreDelay:
+    description: Delay before auto power-on when restore policy applies.
+    values: "0=disabled, 1=random"
+  memoryVpdAEPFlag:
+    description: Whether the DIMM is an Intel Optane/AEP module.
+    values: "0=standardDIMM, 1=AEP"
+
+custom:
+  # Lenovo identity / inventory
+  machineLevelVpdMachineType: ThinkSystem machine type code (e.g. 7Z71).
+  machineLevelVpdMachineModel: Machine model string from VPD (e.g. CTO1WW).
+  machineLevelSerialNumber: Chassis serial number from XCC machine-level VPD.
+  machineLevelUUID: System UUID in hex without dashes.
+  machineLevelProductName: Marketing product name (e.g. ThinkSystem SR630 V2).
+  xccVpdType: Firmware component type (BMC, UEFI, LXPM, etc.).
+  xccVpdVersionString: Firmware version string for the indexed component.
+  xccVpdReleaseDate: Firmware release date (YYYY-MM-DD).
+  cpuVpdDescription: CPU slot/name label from XCC inventory.
+  cpuVpdCpuModel: CPU marketing model string.
+  cpuVpdSpeed: CPU rated speed in MHz.
+  cpuVpdCores: Number of CPU cores.
+  cpuVpdThreads: Number of CPU hardware threads.
+  cpuVpdHealthStatus: CPU health status text reported by XCC (e.g. Normal).
+  memoryVpdDescription: DIMM slot label (e.g. DIMM_3).
+  memoryVpdPartNumber: DIMM manufacturer part number.
+  memoryVpdFRUSerialNumber: DIMM serial number.
+  memoryVpdSize: Installed DIMM size in GB.
+  memoryVpdType: Memory technology (e.g. DDR4).
+  memoryConfigSpeed: Configured memory speed in MT/s.
+  memoryRatedSpeed: Rated memory speed in MT/s.
+  memoryHealthStatus: DIMM health status text reported by XCC (e.g. Normal).
+  componentLevelVpdFruName: FRU name for an installed system component.
+  componentLevelVpdFruNumber: FRU part number for an installed component.
+  componentLevelVpdSerialNumber: FRU serial number for an installed component.
+  componentLevelVpdManufacturingId: FRU manufacturer ID string.
+  diskFruName: Drive bay label (Drive 0, M2 Drive 0, etc.).
+  diskHealthStatus: Drive health status text (e.g. Normal).
+  adapterGenericVPDProdName: PCIe adapter product name from XCC inventory.
+  adapterGenericSlotNo: Physical PCI slot number (0 for onboard).
+  adapterNetworkPortPhyPortLinkStatus: Physical port link status from adapterNetworkPortTable.
+  ledLabel: Human-readable LED label (chassis, DIMM, fan, etc.).
+  ledState: LED state description (color, on/off, blink).
+  ledColor: LED color name.
+
+  # Lenovo telemetry
+  tempDescr: Temperature sensor name (e.g. Ambient Temp, CPU 1 Temp).
+  tempReading: Current temperature reading in degrees Celsius (string from XCC).
+  tempHealthStatus: Temperature sensor health text (e.g. Normal).
+  voltDescr: Voltage rail name (e.g. SysBrd 12V, CMOS Battery).
+  voltReading: Current voltage reading in volts (string from XCC).
+  voltHealthStatus: Voltage sensor health text (e.g. Normal).
+  fanDescr: Fan tachometer name (front/rear pair per rotor).
+  fanSpeed: Fan speed as percent of maximum RPM (string from XCC).
+  fanHealthStatus: Fan health text (e.g. Normal).
+  fanCritLimitLow: Current fan tachometer RPM (XCC returns RPM here; MIB name is misleading).
+  fuelGaugeTotalPowerInUse: Total system power draw in watts.
+  fuelGaugePowerConsumptionCpu: Processor power draw in watts.
+  fuelGaugePowerConsumptionMemory: Memory power draw in watts.
+  fuelGaugePowerConsumptionOther: Non-CPU/memory power draw in watts.
+  powerFruName: PSU bay label (PSU 1, PSU 2).
+  powerPartNumber: PSU part number.
+  powerFRUSerialNumber: PSU serial number.
+  powerHealthStatus: PSU health text (e.g. Normal).
+  powerPolicyName: Power redundancy policy name.
+  powerPolicyMaxPowerLimit: Maximum available power in watts for this policy.
+
+  # Dell identity (common)
+  systemServiceTag: Dell service tag (chassis serial).
+  systemModelName: Dell system model name.
+  systemBIOSVersionName: Installed system BIOS version string.
+  systemBIOSReleaseDateName: System BIOS release date.
+  racFirmwareVersion: iDRAC firmware version.
+  firmwareTypeName: Firmware component type name (BIOS, iDRAC, etc.).
+  firmwareVersionName: Firmware version string for the indexed component.
+  processorDeviceBrandName: CPU brand and model string.
+  memoryDeviceFQDD: Memory module Fully Qualified Device Descriptor.
+  memoryDeviceSerialNumberName: Memory module serial number.
+  physicalDiskSerialNo: Physical disk serial number.
+  physicalDiskSASAddress: Disk SAS address (8-byte binary; exported as hex).
+  controllerSASAddress: Storage controller SAS address (8-byte binary; exported as hex).
+  enclosureSASAddress: Drive enclosure SAS address (8-byte binary; exported as hex).
+
+  # HPE identity
+  cpqSiProductName: HPE product/marketing name.
+  cpqSiSysSerialNum: Chassis serial number.
+  cpqSeCpuName: CPU model name string.
+  cpqHoFwVerDisplayName: Firmware component display name (System ROM, iLO, etc.).
+  cpqHoFwVerVersion: Firmware version string.
+  cpqHoFwVerKeyString: Firmware ROM family key (e.g. U30).
+  cpqSm2CntlrRomRevision: iLO firmware revision string.
+  cpqHeResMem2ModuleHwLocation: DIMM slot/bank location label.
+  cpqHeResMem2ModulePartNo: DIMM spare part number.
+  cpqHeResMem2ModuleDate: DIMM manufacture date (7-byte binary; exported as hex).
+  cpqNicIfPhysAdapterMACAddress: NIC MAC address (6-byte binary; exported as hex).
+  cpqHeFltTolPowerSupplyAutoRev: PSU auto-revision field (often zero-filled; exported as hex when empty).
+  cpqHeFltTolPowerSupplySerialNumber: Power supply serial number.
+
+patterns:
+  - regex: '(temp|fan|volt|disk|power)Number$'
+    description: Row count in the corresponding SNMP table on this host.
+  - regex: 'Index$'
+    description: Table index identifying one row in the SNMP table.
+  - regex: 'Reading$'
+    description: Current measured sensor reading.
+  - regex: 'Limit(High|Low)$'
+    description: Configured threshold limit for the sensor (see paired Descr/Location label).
+  - regex: 'FQDD$'
+    description: Dell Fully Qualified Device Descriptor — stable inventory object path.
+  - regex: 'Serial(Number|No|Num)(Name)?$'
+    description: Manufacturer or FRU serial number.
+  - regex: 'PartNumber(Name)?$'
+    description: Manufacturer or FRU part number.
+  - regex: 'StatusDetails$'
+    description: Per-component status detail bytes; each byte is an ObjectStatusEnum value (1=other, 2=unknown, 3=ok, 4=nonCritical, 5=critical, 6=nonRecoverable).
+  - regex: 'StateDetails$'
+    description: Per-component state detail string from iDRAC system state table.
+  - regex: 'LocationName$'
+    description: Human-readable sensor or component location label.
+  - regex: 'HealthStatus$'
+    description: Health status text string from the BMC (e.g. Normal).
