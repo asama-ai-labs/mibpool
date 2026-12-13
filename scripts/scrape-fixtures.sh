@@ -23,7 +23,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TARGETS="${1:?usage: $0 <targets-file>}"
 MIBPOOL_URL="${MIBPOOL_URL:-http://127.0.0.1:9116}"
 FIXTURES="$(cd "${MIBPOOL_FIXTURES:-$ROOT/fixtures}" && pwd)"
-TESTDATA="$FIXTURES/testdata"
+TESTDATA="$FIXTURES"
 
 case "$(cd "$(dirname "$TARGETS")" && pwd)" in
   "$ROOT"*) echo "ERROR: keep $TARGETS outside the repository" >&2; exit 2 ;;

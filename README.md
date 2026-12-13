@@ -118,7 +118,7 @@ go test ./...
 go build -o bin/mibpool ./cmd/mibpool
 ```
 
-Normalization tests use [`fixtures/testdata/`](fixtures/README.md) when that submodule is checked out, and skip when it is absent.
+Normalization tests use [`fixtures/`](fixtures/README.md) when that submodule is checked out, and skip when it is absent.
 
 ## Run locally
 

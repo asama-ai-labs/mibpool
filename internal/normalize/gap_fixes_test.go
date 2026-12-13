@@ -16,7 +16,7 @@ import (
 func TestDellStorageHealthMappings(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/dell-poweredge-r630/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/dell-poweredge-r630/telemetry.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "dell",
 		ClientModule: "telemetry",
@@ -52,7 +52,7 @@ func TestDellStorageHealthMappings(t *testing.T) {
 func TestHPEInventoryBIOS(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/hpe-proliant-dl380-gen10/inventory.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/hpe-proliant-dl380-gen10/inventory.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "hpe",
 		ClientModule: "inventory",
@@ -71,7 +71,7 @@ func TestHPEInventoryBIOS(t *testing.T) {
 func TestHPETelemetryChassisAndFans(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/hpe-proliant-dl380-gen10/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/hpe-proliant-dl380-gen10/telemetry.raw.prom")
 	if len(raw) == 0 || strings.Contains(raw[0].Name, "unknown") {
 		t.Skip("hpe telemetry fixture unavailable")
 	}
@@ -98,7 +98,7 @@ func TestHPETelemetryChassisAndFans(t *testing.T) {
 func TestLenovoTelemetryHealthMappings(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "lenovo",
 		ClientModule: "telemetry",
@@ -122,7 +122,7 @@ func TestLenovoTelemetryHealthMappings(t *testing.T) {
 func TestLenovoPowerVoltageMetrics(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "lenovo",
 		ClientModule: "telemetry",
@@ -148,7 +148,7 @@ func TestLenovoPowerVoltageMetrics(t *testing.T) {
 func TestDellPowerVoltageMetrics(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/dell-poweredge-r740/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/dell-poweredge-r740/telemetry.raw.prom")
 	if countRawMetric(raw, "voltageProbeReading") == 0 {
 		t.Skip("dell voltage fixture unavailable")
 	}
@@ -181,7 +181,7 @@ func countRawMetric(raw []promutil.Series, name string) int {
 func TestLenovoInventoryBIOS(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/inventory.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/lenovo-thinksystem-sr630-v2/inventory.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "lenovo",
 		ClientModule: "inventory",
@@ -200,7 +200,7 @@ func TestLenovoInventoryBIOS(t *testing.T) {
 func TestHPETotalPowerNameNotWattValue(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/hpe-proliant-dl380a-gen11/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/hpe-proliant-dl380a-gen11/telemetry.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "hpe",
 		ClientModule: "telemetry",
@@ -227,7 +227,7 @@ func TestHPETotalPowerNameNotWattValue(t *testing.T) {
 func TestLenovoTotalPowerNameNotWattValue(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "lenovo",
 		ClientModule: "telemetry",
@@ -303,7 +303,7 @@ func TestDellHealthStatus2IsUnknown(t *testing.T) {
 func TestDellPCIeHexDecodeAndDriveLife(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	inv := loadTestdataFixture(t, "fixtures/testdata/server/dell-poweredge-r760/inventory.raw.prom")
+	inv := loadTestdataFixture(t, "fixtures/server/dell-poweredge-r760/inventory.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "dell",
 		ClientModule: "inventory",
@@ -324,7 +324,7 @@ func TestDellPCIeHexDecodeAndDriveLife(t *testing.T) {
 		t.Fatalf("pcie fqdd hex decode: %+v", pcie)
 	}
 
-	tel := loadTestdataFixture(t, "fixtures/testdata/server/dell-poweredge-r760/telemetry.raw.prom")
+	tel := loadTestdataFixture(t, "fixtures/server/dell-poweredge-r760/telemetry.raw.prom")
 	tout, err := e.Normalize(normalize.Request{
 		VendorID:     "dell",
 		ClientModule: "telemetry",
@@ -345,7 +345,7 @@ func TestDellPCIeHexDecodeAndDriveLife(t *testing.T) {
 func TestHPEPSUWattsAndSSDLifeInvert(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/hpe-proliant-dl360-gen10/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/hpe-proliant-dl360-gen10/telemetry.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "hpe",
 		ClientModule: "telemetry",
@@ -367,7 +367,7 @@ func TestHPEPSUWattsAndSSDLifeInvert(t *testing.T) {
 		t.Fatalf("expected no fan percent for enum-like FanSpeed values")
 	}
 
-	inv := loadTestdataFixture(t, "fixtures/testdata/server/hpe-proliant-dl360-gen10/inventory.raw.prom")
+	inv := loadTestdataFixture(t, "fixtures/server/hpe-proliant-dl360-gen10/inventory.raw.prom")
 	iout, err := e.Normalize(normalize.Request{
 		VendorID:     "hpe",
 		ClientModule: "inventory",
@@ -385,7 +385,7 @@ func TestHPEPSUWattsAndSSDLifeInvert(t *testing.T) {
 func TestLenovoFuelGaugeDomains(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "lenovo",
 		ClientModule: "telemetry",
@@ -402,7 +402,7 @@ func TestLenovoFuelGaugeDomains(t *testing.T) {
 		t.Fatalf("fan percent: ok=%v v=%v", ok, v)
 	}
 
-	inv := loadTestdataFixture(t, "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/inventory.raw.prom")
+	inv := loadTestdataFixture(t, "fixtures/server/lenovo-thinksystem-sr630-v2/inventory.raw.prom")
 	iout, err := e.Normalize(normalize.Request{
 		VendorID:     "lenovo",
 		ClientModule: "inventory",

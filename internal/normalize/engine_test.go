@@ -39,11 +39,11 @@ func loadFixture(t *testing.T, name string) []promutil.Series {
 	}
 	switch name {
 	case "dell_telemetry.prom":
-		candidates = append(candidates, fixturesan.FixturePath(repoRoot(t), "fixtures/testdata/server/dell-poweredge-r630/telemetry.raw.prom"))
+		candidates = append(candidates, fixturesan.FixturePath(repoRoot(t), "fixtures/server/dell-poweredge-r630/telemetry.raw.prom"))
 	case "hp_telemetry.prom":
-		candidates = append(candidates, fixturesan.FixturePath(repoRoot(t), "fixtures/testdata/server/hpe-proliant-dl380-gen10/telemetry.raw.prom"))
+		candidates = append(candidates, fixturesan.FixturePath(repoRoot(t), "fixtures/server/hpe-proliant-dl380-gen10/telemetry.raw.prom"))
 	case "lenovo_telemetry.prom":
-		candidates = append(candidates, fixturesan.FixturePath(repoRoot(t), "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom"))
+		candidates = append(candidates, fixturesan.FixturePath(repoRoot(t), "fixtures/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom"))
 	}
 	var lastErr error
 	for _, path := range candidates {
@@ -136,7 +136,7 @@ func loadTestdataFixture(t *testing.T, rel string) []promutil.Series {
 func TestDellInventoryNormalization(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/dell-poweredge-r630/inventory.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/dell-poweredge-r630/inventory.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "dell",
 		ClientModule: "inventory",
@@ -216,7 +216,7 @@ func TestDellInventoryNormalization(t *testing.T) {
 func TestDellR740NetworkAdapterMACAddresses(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/dell-poweredge-r740/inventory.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/dell-poweredge-r740/inventory.raw.prom")
 	out, err := e.Normalize(normalize.Request{
 		VendorID:     "dell",
 		ClientModule: "inventory",

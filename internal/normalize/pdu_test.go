@@ -26,7 +26,7 @@ func TestPDUNormalization(t *testing.T) {
 		t.Fatalf("sysObjectID .19536.10 -> %q ok=%v", vendor, ok)
 	}
 
-	raritanTel := normalizeModule(t, e, "raritan_px", "telemetry", "fixtures/testdata/pdu/raritan-px3-5730-v2/telemetry.raw.prom")
+	raritanTel := normalizeModule(t, e, "raritan_px", "telemetry", "fixtures/pdu/raritan-px3-5730-v2/telemetry.raw.prom")
 	assertGauge(t, raritanTel, "snmp_pdu_outlet_current_amperes", "id", "1", 0.317)
 	assertGauge(t, raritanTel, "snmp_pdu_outlet_voltage_volts", "id", "1", 230)
 	assertGauge(t, raritanTel, "snmp_pdu_outlet_power_watts", "id", "1", 71)
@@ -40,7 +40,7 @@ func TestPDUNormalization(t *testing.T) {
 		t.Fatal("raritan emitted lifetime energy")
 	}
 
-	raritanInv := normalizeModule(t, e, "raritan_px", "inventory", "fixtures/testdata/pdu/raritan-px3-5730-v2/inventory.raw.prom")
+	raritanInv := normalizeModule(t, e, "raritan_px", "inventory", "fixtures/pdu/raritan-px3-5730-v2/inventory.raw.prom")
 	info, ok := findInfo(raritanInv, "snmp_pdu_system_info", "model", "PX3-5730-V2")
 	if !ok {
 		t.Fatal("missing raritan model")
@@ -72,7 +72,7 @@ func TestPDUNormalization(t *testing.T) {
 	if !ok || breaker2["phase_id"] != "2" {
 		t.Fatalf("breaker 2: %+v", breaker2)
 	}
-	raritanRaw := loadTestdataFixture(t, "fixtures/testdata/pdu/raritan-px3-5730-v2/inventory.raw.prom")
+	raritanRaw := loadTestdataFixture(t, "fixtures/pdu/raritan-px3-5730-v2/inventory.raw.prom")
 	neutralFirst := append([]promutil.Series{{
 		Name: "overCurrentProtectorPoleLine",
 		Labels: map[string]string{
@@ -114,9 +114,9 @@ func TestPDUNormalization(t *testing.T) {
 	if !ok || sw["status"] != "on" || countMetric(raritanTel, "snmp_pdu_outlet_power_info") != 36 {
 		t.Fatalf("raritan outlet power: %+v count check failed", sw)
 	}
-	assertUniformDigits(t, loadTestdataFixture(t, "fixtures/testdata/pdu/raritan-px3-5730-v2/inventory.raw.prom"))
+	assertUniformDigits(t, loadTestdataFixture(t, "fixtures/pdu/raritan-px3-5730-v2/inventory.raw.prom"))
 
-	e42Tel := normalizeModule(t, e, "panduit_pdu", "telemetry", "fixtures/testdata/pdu/panduit-e42g05l/telemetry.raw.prom")
+	e42Tel := normalizeModule(t, e, "panduit_pdu", "telemetry", "fixtures/pdu/panduit-e42g05l/telemetry.raw.prom")
 	assertGauge(t, e42Tel, "snmp_pdu_outlet_current_amperes", "id", "1", 0.21)
 	assertGauge(t, e42Tel, "snmp_pdu_outlet_voltage_volts", "id", "1", 229.9)
 	assertGauge(t, e42Tel, "snmp_pdu_outlet_power_watts", "id", "1", 28.5)
@@ -124,7 +124,7 @@ func TestPDUNormalization(t *testing.T) {
 	assertGauge(t, e42Tel, "snmp_pdu_inlet_current_amperes", "id", "1", 4.06)
 	assertGauge(t, e42Tel, "snmp_pdu_inlet_power_watts", "id", "1", 727.2)
 
-	e42Inv := normalizeModule(t, e, "panduit_pdu", "inventory", "fixtures/testdata/pdu/panduit-e42g05l/inventory.raw.prom")
+	e42Inv := normalizeModule(t, e, "panduit_pdu", "inventory", "fixtures/pdu/panduit-e42g05l/inventory.raw.prom")
 	e42Info, ok := findInfo(e42Inv, "snmp_pdu_system_info", "model", "E42G05L")
 	if !ok || e42Info["manufacturer"] != "Panduit" || e42Info["rated_va_min"] != "17300" || e42Info["rated_va_max"] != "17300" || e42Info["rated_amps"] != "24" || e42Info["rated_voltage_min"] != "416" || e42Info["rated_voltage_max"] != "416" {
 		t.Fatalf("e42 manufacturer: %+v", e42Info)
@@ -142,11 +142,11 @@ func TestPDUNormalization(t *testing.T) {
 		t.Fatalf("e42 phase 1: %+v", e42Phase)
 	}
 
-	p36Inv := normalizeModule(t, e, "panduit_g5", "inventory", "fixtures/testdata/pdu/panduit-p36e09m/inventory.raw.prom")
+	p36Inv := normalizeModule(t, e, "panduit_g5", "inventory", "fixtures/pdu/panduit-p36e09m/inventory.raw.prom")
 	if _, ok := findInfo(p36Inv, "snmp_pdu_system_info", "model", "P36E09M"); !ok {
 		t.Fatal("missing P36E09M")
 	}
-	p36Raw := loadTestdataFixture(t, "fixtures/testdata/pdu/panduit-p36e09m/inventory.raw.prom")
+	p36Raw := loadTestdataFixture(t, "fixtures/pdu/panduit-p36e09m/inventory.raw.prom")
 	p36Raw = append(p36Raw, promutil.Series{Name: "sysName", Labels: map[string]string{"sysName": "pdu-lab-1"}, Value: 1})
 	p36Named, err := e.Normalize(normalize.Request{VendorID: "panduit_g5", ClientModule: "inventory", Identity: normalize.ExtractIdentity(p36Raw), Raw: p36Raw})
 	if err != nil {
@@ -192,7 +192,7 @@ func TestPDUNormalization(t *testing.T) {
 	if _, ok := findInfo(p36Inv, "snmp_pdu_outlet_info", "id", "37"); ok {
 		t.Fatal("empty g5 outlet slot 37 published")
 	}
-	p36Tel := normalizeModule(t, e, "panduit_g5", "telemetry", "fixtures/testdata/pdu/panduit-p36e09m/telemetry.raw.prom")
+	p36Tel := normalizeModule(t, e, "panduit_g5", "telemetry", "fixtures/pdu/panduit-p36e09m/telemetry.raw.prom")
 	assertGauge(t, p36Tel, "snmp_pdu_inlet_power_watts", "id", "1", 5918)
 	assertGauge(t, p36Tel, "snmp_pdu_phase_voltage_volts", "id", "1", 228.5)
 	assertGauge(t, p36Tel, "snmp_pdu_phase_power_watts", "id", "1", 2127)
@@ -261,7 +261,7 @@ func TestPDUNormalization(t *testing.T) {
 	if !ok || vendor != "geist_v5" {
 		t.Fatalf("sysObjectID .21239.42.1.53 -> %q ok=%v", vendor, ok)
 	}
-	geistTel := normalizeModule(t, e, "geist_v5", "telemetry", "fixtures/testdata/pdu/geist-imd3/telemetry.raw.prom")
+	geistTel := normalizeModule(t, e, "geist_v5", "telemetry", "fixtures/pdu/geist-imd3/telemetry.raw.prom")
 	assertGauge(t, geistTel, "snmp_pdu_phase_current_amperes", "id", "1", 0.04)
 	assertGauge(t, geistTel, "snmp_pdu_phase_voltage_volts", "id", "1", 231.3)
 	assertGauge(t, geistTel, "snmp_pdu_inlet_energy_kwh", "id", "1", 172.959)
@@ -277,7 +277,7 @@ func TestPDUNormalization(t *testing.T) {
 		t.Fatalf("outlet 1 power: %+v", outletPower)
 	}
 
-	geistInv := normalizeModule(t, e, "geist_v5", "inventory", "fixtures/testdata/pdu/geist-imd3/inventory.raw.prom")
+	geistInv := normalizeModule(t, e, "geist_v5", "inventory", "fixtures/pdu/geist-imd3/inventory.raw.prom")
 	geistInfo, ok := findInfo(geistInv, "snmp_pdu_system_info", "model", "MUU3EGZ0-06L137-1C14A9A00-S-SALES")
 	if !ok || geistInfo["serial_number"] != "DUMMY-SN-0001" || geistInfo["firmware_version"] != "6.3.0" || geistInfo["part_number"] != "UU30007L" || geistInfo["manufacturer"] != "Vertiv" || geistInfo["hostname"] != "DUMMY-HOST-0001" || geistInfo["pdu_id"] != "1" || geistInfo["rated_amps"] != "" || geistInfo["rated_va_min"] != "" || geistInfo["rated_voltage_min"] != "" {
 		t.Fatalf("geist system info: %+v", geistInfo)
@@ -351,8 +351,8 @@ func assertUniformDigits(t *testing.T, raw []promutil.Series) {
 // the test adds the inventory capture's digits rows, then changes some.
 func TestRaritanDecimalDigits(t *testing.T) {
 	e := normalize.NewEngine(loadCatalog(t))
-	tel := loadTestdataFixture(t, "fixtures/testdata/pdu/raritan-px3-5730-v2/telemetry.raw.prom")
-	inv := loadTestdataFixture(t, "fixtures/testdata/pdu/raritan-px3-5730-v2/inventory.raw.prom")
+	tel := loadTestdataFixture(t, "fixtures/pdu/raritan-px3-5730-v2/telemetry.raw.prom")
+	inv := loadTestdataFixture(t, "fixtures/pdu/raritan-px3-5730-v2/inventory.raw.prom")
 	var digits []promutil.Series
 	for _, s := range inv {
 		if strings.HasSuffix(s.Name, "SensorDecimalDigits") {

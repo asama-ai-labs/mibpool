@@ -13,8 +13,8 @@ import (
 func TestDellOS10SwitchNormalization(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	rawTel := loadTestdataFixture(t, "fixtures/testdata/switch/dell-os10-s4148t-on/telemetry.raw.prom")
-	rawInv := loadTestdataFixture(t, "fixtures/testdata/switch/dell-os10-s4148t-on/inventory.raw.prom")
+	rawTel := loadTestdataFixture(t, "fixtures/switch/dell-os10-s4148t-on/telemetry.raw.prom")
+	rawInv := loadTestdataFixture(t, "fixtures/switch/dell-os10-s4148t-on/inventory.raw.prom")
 
 	tel, err := e.Normalize(normalize.Request{
 		VendorID:     "dell_os10",

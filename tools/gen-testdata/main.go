@@ -7,7 +7,7 @@
 //	go run ./tools/gen-testdata -vendor dell -module inventory -raw <in.raw.prom> -out <out.prom>
 //
 // -all regenerates <module>.prom from <module>.raw.prom in every directory under
-// fixtures/testdata, picking the vendor pack from the directory name. Run it
+// fixtures, picking the vendor pack from the directory name. Run it
 // from the repository root after sanitize-fixtures. Never edit a canonical
 // fixture by hand.
 package main
@@ -26,7 +26,7 @@ import (
 
 func main() {
 	all := flag.Bool("all", false, "regenerate every fixture under -testdata")
-	testdata := flag.String("testdata", filepath.Join(fixturesan.FixturesDir("."), "testdata"), "fixture tree for -all (default from $MIBPOOL_FIXTURES)")
+	testdata := flag.String("testdata", fixturesan.FixturesDir("."), "fixture tree for -all (default from $MIBPOOL_FIXTURES)")
 	vendor := flag.String("vendor", "", "vendor pack id (dell, hpe, lenovo, dell_os10, raritan_px, ...)")
 	module := flag.String("module", "inventory", "client module (inventory, telemetry, pcie)")
 	rawPath := flag.String("raw", "", "raw Prometheus text")

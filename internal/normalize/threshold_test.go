@@ -22,7 +22,7 @@ func TestServerThresholds(t *testing.T) {
 	}
 
 	// Dell: tenths of a degree, like the reading; fans in RPM.
-	dell := run("dell", loadTestdataFixture(t, "fixtures/testdata/server/dell-poweredge-r760/telemetry.raw.prom"))
+	dell := run("dell", loadTestdataFixture(t, "fixtures/server/dell-poweredge-r760/telemetry.raw.prom"))
 	assertGauge(t, dell, "snmp_server_thermal_sensor_upper_threshold_critical", "sensor_name", "System Board Inlet Temp", 42)
 	assertGauge(t, dell, "snmp_server_thermal_sensor_upper_threshold_noncritical", "sensor_name", "System Board Inlet Temp", 38)
 	assertGauge(t, dell, "snmp_server_thermal_sensor_lower_threshold_critical", "sensor_name", "System Board Inlet Temp", -7)
@@ -33,7 +33,7 @@ func TestServerThresholds(t *testing.T) {
 	}
 
 	// Lenovo: string limits; "N/A" is no threshold.
-	lenovo := run("lenovo", loadTestdataFixture(t, "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom"))
+	lenovo := run("lenovo", loadTestdataFixture(t, "fixtures/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom"))
 	assertGauge(t, lenovo, "snmp_server_thermal_sensor_upper_threshold_critical", "sensor_name", "Ambient Temp", 47)
 	assertGauge(t, lenovo, "snmp_server_thermal_sensor_upper_threshold_noncritical", "sensor_name", "Ambient Temp", 43)
 	assertGauge(t, lenovo, "snmp_server_thermal_sensor_upper_threshold_fatal", "sensor_name", "Ambient Temp", 50)
@@ -48,7 +48,7 @@ func TestServerThresholds(t *testing.T) {
 
 	// HPE: one threshold, level from cpqHeTemperatureThresholdType. The capture
 	// only has caution(9) and 0, so two rows are changed to critical(15) and blowout(5).
-	hpeRaw := loadTestdataFixture(t, "fixtures/testdata/server/hpe-proliant-dl380-gen10/telemetry.raw.prom")
+	hpeRaw := loadTestdataFixture(t, "fixtures/server/hpe-proliant-dl380-gen10/telemetry.raw.prom")
 	var hpe []promutil.Series
 	for _, s := range hpeRaw {
 		c := promutil.Series{Name: s.Name, Labels: s.Labels, Value: s.Value}

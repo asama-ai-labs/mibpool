@@ -6,7 +6,7 @@ Vendors we do not have hardware for are also checked against public recordings: 
 
 ## How a capture is sanitized
 
-`tools/sanitize-fixtures` reads every `*.prom` under `fixtures/testdata`, every walk under `snmp-replay/walks`, and every snmpsim recording (`*.snmprec`) under either, in two passes. The code is in `internal/fixturesan`.
+`tools/sanitize-fixtures` reads every `*.prom` under `fixtures`, every walk under `snmp-replay/walks`, and every snmpsim recording (`*.snmprec`) under either, in two passes. The code is in `internal/fixturesan`.
 
 1. **Label rules.** A label whose name marks an identifier is replaced whole: serial numbers (`*Serial*`), service tags and Dell node IDs, Dell PPIDs and express service codes, asset tags, licence keys, UUIDs and GUIDs, MAC and SAS addresses, host names (`sysName`, `*HostName`, `*FQDN`, LLDP neighbour names), locations and contacts, switch port aliases and LLDP neighbour port descriptions and chassis IDs. A Dell PPID is also recognized by its shape under any label.
 2. **Pattern rules.** MAC addresses, UUIDs, IPv4 addresses, e-mail addresses and DNS names are found anywhere inside a value, also inside a `0x`-hex display string. An IPv4 address must not be part of a longer dotted number (an OID or a firmware version), and in a walk or recording it counts only when its type is `IpAddress` or it is written in a URL.
@@ -27,7 +27,7 @@ Run these from the repository root:
 ```bash
 export MIBPOOL_SANITIZE_STATE=<directory outside every repository>
 
-go run ./tools/sanitize-fixtures               # rewrite fixtures/testdata and snmp-replay/walks in place
+go run ./tools/sanitize-fixtures               # rewrite fixtures and snmp-replay/walks in place
 go run ./tools/gen-testdata -all               # regenerate every canonical *.prom from its *.raw.prom
 go run ./tools/check-fixture-leaks             # release check; must print 0 finding(s)
 go test ./internal/normalize/ ./internal/fixturesan/
@@ -84,7 +84,7 @@ switch:dell_os10:192.0.2.20:S4148T-ON
 scripts/scrape-fixtures.sh ~/mibpool-capture-targets.txt
 ```
 
-The script scrapes `normalize=false` into `fixtures/testdata/<class>/<vendor>-<model>/`, then runs the sanitizer, `gen-testdata -all` and the release check. For a PDU, add its recording under `snmp-replay/walks/`: an snmpwalk transcript (`.txt`) or an snmpsim recording (`.snmprec`). Prefer snmprec when you can record one, because it keeps the SNMP type of every value. Then wire it in `snmp-replay/export.go` and run `go run -C snmp-replay . -export ../fixtures/testdata/pdu` followed by the same three tools. Do not `git add` anything yet.
+The script scrapes `normalize=false` into `fixtures/<class>/<vendor>-<model>/`, then runs the sanitizer, `gen-testdata -all` and the release check. For a PDU, add its recording under `snmp-replay/walks/`: an snmpwalk transcript (`.txt`) or an snmpsim recording (`.snmprec`). Prefer snmprec when you can record one, because it keeps the SNMP type of every value. Then wire it in `snmp-replay/export.go` and run `go run -C snmp-replay . -export ../fixtures/pdu` followed by the same three tools. Do not `git add` anything yet.
 
 ### 4. Run the automated check
 
@@ -104,7 +104,7 @@ published in a public open source repository. Treat every label value as possibl
 confidential. A leak is any value that could identify the organization that owns the
 device, its site, a person, an individual device, or that is a secret.
 
-Scope: fixtures/testdata/<class>/<dir>/ — every *.prom file. Also check snmp-replay/walks/
+Scope: fixtures/<class>/<dir>/ — every *.prom file. Also check snmp-replay/walks/
 if the change touches it.
 
 Placeholders are safe, so do not report them: values starting DUMMY-, MACs starting

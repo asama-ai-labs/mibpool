@@ -12,7 +12,7 @@ import (
 )
 
 // DefaultRoots are the fixture trees, relative to the repository root.
-var DefaultRoots = []string{"fixtures/testdata", "snmp-replay/walks"}
+var DefaultRoots = []string{"fixtures", "snmp-replay/walks"}
 
 // FixturesEnv names a fixtures checkout to use instead of <repo>/fixtures, for
 // example a larger private corpus. Tests and tools read it. A relative path is
@@ -95,7 +95,7 @@ var fixtureVendors = []struct{ prefix, vendor string }{
 	{"geist-", "geist_v5"},
 }
 
-// FixtureVendor returns the vendor pack for fixtures/testdata/<class>/<dir>.
+// FixtureVendor returns the vendor pack for fixtures/<class>/<dir>.
 func FixtureVendor(dir string) (string, bool) {
 	name := filepath.Base(dir)
 	for _, v := range fixtureVendors {

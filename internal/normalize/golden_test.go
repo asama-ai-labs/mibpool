@@ -19,9 +19,9 @@ func TestGoldenTelemetryCanon(t *testing.T) {
 	cases := []struct {
 		vendor, raw, want string
 	}{
-		{"dell", "fixtures/testdata/server/dell-poweredge-r630/telemetry.raw.prom", "fixtures/testdata/server/dell-poweredge-r630/telemetry.prom"},
-		{"hpe", "fixtures/testdata/server/hpe-proliant-dl380-gen10/telemetry.raw.prom", "fixtures/testdata/server/hpe-proliant-dl380-gen10/telemetry.prom"},
-		{"lenovo", "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom", "fixtures/testdata/server/lenovo-thinksystem-sr630-v2/telemetry.prom"},
+		{"dell", "fixtures/server/dell-poweredge-r630/telemetry.raw.prom", "fixtures/server/dell-poweredge-r630/telemetry.prom"},
+		{"hpe", "fixtures/server/hpe-proliant-dl380-gen10/telemetry.raw.prom", "fixtures/server/hpe-proliant-dl380-gen10/telemetry.prom"},
+		{"lenovo", "fixtures/server/lenovo-thinksystem-sr630-v2/telemetry.raw.prom", "fixtures/server/lenovo-thinksystem-sr630-v2/telemetry.prom"},
 	}
 	catalog, err := normalize.LoadDir(filepath.Join(root, "deploy", "normalize"))
 	if err != nil {
@@ -89,7 +89,7 @@ func truncate(s string, n int) string {
 func TestGoldenAllFixtures(t *testing.T) {
 	root := repoRoot(t)
 	fixtures := fixturesan.FixturesDir(root)
-	raws, err := filepath.Glob(filepath.Join(fixtures, "testdata", "*", "*", "*.raw.prom"))
+	raws, err := filepath.Glob(filepath.Join(fixtures, "*", "*", "*.raw.prom"))
 	if err != nil {
 		t.Fatal(err)
 	}

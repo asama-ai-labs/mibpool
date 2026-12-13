@@ -34,4 +34,4 @@ strapping index 0), `lgpPduEntryIndex` (Liebert). Environment probes use the
 | `:1163` | Raritan PX3 |
 | `:1164` | Vertiv Geist IMD3 |
 
-Point the exporter at `127.0.0.1:1161` (and `:1162`, `:1163`, `:1164`) with auth `public_v2`. Fixtures are in [`fixtures/testdata/pdu/`](../../../../fixtures/testdata/pdu/).
+Point the exporter at `127.0.0.1:1161` (and `:1162`, `:1163`, `:1164`) with auth `public_v2`. Fixtures are in [`fixtures/pdu/`](../../../../fixtures/pdu/).

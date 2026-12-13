@@ -12,7 +12,7 @@ import (
 func TestHPEDriveFailurePredicted(t *testing.T) {
 	c := loadCatalog(t)
 	e := normalize.NewEngine(c)
-	raw := loadTestdataFixture(t, "fixtures/testdata/server/hpe-proliant-dl380-gen10/telemetry.raw.prom")
+	raw := loadTestdataFixture(t, "fixtures/server/hpe-proliant-dl380-gen10/telemetry.raw.prom")
 	for _, s := range raw {
 		if s.Name == "cpqDaPhyDrvSmartStatus" {
 			t.Logf("raw SmartStatus labels=%v val=%v", s.Labels, s.Value)

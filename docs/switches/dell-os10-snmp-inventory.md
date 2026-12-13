@@ -24,7 +24,7 @@ Fixture refresh (normalized `snmp_switch_*`):
 
 ```bash
 ./scripts/scrape-fixtures.sh <targets-file>   # see docs/FIXTURES.md
-# → fixtures/testdata/switch/dell-os10-s4148t-on/{inventory,telemetry}.{raw.,}prom
+# → fixtures/switch/dell-os10-s4148t-on/{inventory,telemetry}.{raw.,}prom
 ```
 
 ---
@@ -135,7 +135,7 @@ ENTITY-MIB classes on this device: port(10)×54, module(9)×7, powerSupply(6)×2
 | Plain snmp_exporter | `dell_s4148` on `:9117` / `:9118` | Selective IF / ENTITY / HOST / LLDP / LAG / OS10 `.4` — feeds VictoriaMetrics today |
 | Repo generator | [`switch_dell_os10.yml`](../../deploy/generators/switch_dell_os10.yml) | Same core + EtherLike subset + BRIDGE FDB; modules `switch_dell_os10_{telemetry,inventory}` |
 | Normalize packs | [`classes/switch/vendors/dell_os10/`](../../deploy/normalize/classes/switch/vendors/dell_os10/) | Maps to `snmp_switch_*` |
-| Fixtures | [`fixtures/testdata/switch/dell-os10-s4148t-on/`](../../fixtures/testdata/switch/dell-os10-s4148t-on/) | Refreshed 2026-07-17 |
+| Fixtures | [`fixtures/switch/dell-os10-s4148t-on/`](../../fixtures/switch/dell-os10-s4148t-on/) | Refreshed 2026-07-17 |
 
 `./deploy/regenerate.sh` writes `deploy/generated/switch_dell_os10.yml` and merges its modules into `deploy/snmp_*.yml` (needs the OS10 MIBs from `download_mibs.sh` + generator image).
 

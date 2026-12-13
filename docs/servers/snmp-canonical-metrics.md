@@ -118,7 +118,7 @@ snmp_switch_psu_health_info{hostname="switch-lab-1"}
 1. Generator YAML + `./deploy/regenerate.sh`
 2. Copy `classes/{class}/vendors/_template/` → `vendors/{id}/`
 3. Map raw MIB names in telemetry/inventory YAML (no Go vendor switches)
-4. Fixture under `fixtures/testdata/` + test in `internal/normalize/`
+4. Fixture under `fixtures/` + test in `internal/normalize/`
 5. Run `deploy/scripts/coverage_report.go`
 6. Update the vendor inventory doc under `docs/servers/` when adding walks or mappings
 

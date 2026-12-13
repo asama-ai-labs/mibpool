@@ -5,7 +5,7 @@
 //
 //	go run ./tools/check-fixture-leaks [-state DIR] [-deny FILE] [-text DIR]... [-json OUT] [path ...]
 //
-// With no path it checks fixtures/testdata and snmp-replay/walks. Exit status 0
+// With no path it checks fixtures and snmp-replay/walks. Exit status 0
 // means no findings. Each finding prints the check, file, line and label name,
 // and at most the first three characters of a value.
 //
