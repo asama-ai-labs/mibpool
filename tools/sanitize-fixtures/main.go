@@ -5,7 +5,7 @@
 //
 //	go run ./tools/sanitize-fixtures [-state DIR] [path ...]
 //
-// With no path it sanitizes fixtures and snmp-replay/walks. Run it from
+// With no path it sanitizes fixtures. Run it from
 // the repository root on every new capture before anything is committed, then
 // regenerate the canonical files with go run ./tools/gen-testdata -all.
 //

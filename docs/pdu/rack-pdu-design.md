@@ -1,6 +1,6 @@
 # Rack PDU support
 
-Design for `snmp_pdu_*` on the rack PDUs captured in [`snmp-replay/walks/`](../../snmp-replay/walks/). This document is the contract. Do not add metric names, vendor packs, or walks that are not listed here.
+Design for `snmp_pdu_*` on the rack PDUs captured as walks in [`fixtures/pdu/`](../../fixtures/pdu/) (`snmp.walk` in each model directory). This document is the contract. Do not add metric names, vendor packs, or walks that are not listed here.
 
 Clients keep one schema. Vendor packs only change which OIDs fill it. That is the same split already used for `snmp_server_*` and `snmp_switch_*`.
 
@@ -396,7 +396,7 @@ Do not add IF-MIB either. These PDUs do not model outlets as interfaces.
 - Door, beacon, and user-PIN objects under Panduit access control `.15`.
 - Raritan asset tags, transfer switches, and server power control.
 - Computing load percent when the agent does not report it.
-- Server Technology. APC, Eaton and Liebert are covered by the packs in [APC, Eaton and Vertiv Liebert packs](#apc-eaton-and-vertiv-liebert-packs), not by `snmp-replay/walks/`.
+- Server Technology. APC, Eaton and Liebert are covered by the packs in [APC, Eaton and Vertiv Liebert packs](#apc-eaton-and-vertiv-liebert-packs), not by captures in `fixtures/pdu/`.
 - Geist remote temperature, humidity, door, and analog sensors.
 - Geist `GEIST-IMD-MIB` (2012). It duplicates `.21239.5.2` and cannot be loaded beside `VERTIV-V5-MIB`.
 

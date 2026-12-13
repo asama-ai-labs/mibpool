@@ -12,7 +12,7 @@ import (
 )
 
 // DefaultRoots are the fixture trees, relative to the repository root.
-var DefaultRoots = []string{"fixtures", "snmp-replay/walks"}
+var DefaultRoots = []string{"fixtures"}
 
 // FixturesEnv names a fixtures checkout to use instead of <repo>/fixtures, for
 // example a larger private corpus. Tests and tools read it. A relative path is

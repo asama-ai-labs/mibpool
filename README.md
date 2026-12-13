@@ -83,7 +83,7 @@ git submodule update --init fixtures     # https://github.com/asama-ai-labs/mibp
 git submodule update --init snmp-replay    # https://github.com/asama-ai-labs/snmp-replay
 ```
 
-PDU mock usage, ports, and fixture export: [`snmp-replay/README.md`](snmp-replay/README.md).
+`snmp-replay` is a generic replay agent for snmpwalk output and snmpsim recordings; see [`snmp-replay/README.md`](snmp-replay/README.md). The PDU walks are in `fixtures/pdu/<model>/snmp.walk`.
 
 ## Generate SNMP walk config
 
@@ -106,7 +106,7 @@ PDU: [`deploy/generators/pdu_panduit.yml`](deploy/generators/pdu_panduit.yml), [
 |-------|-------------------|--------------|------------|
 | Server | [docs/servers/snmp-canonical-metrics.md](docs/servers/snmp-canonical-metrics.md) | `deploy/normalize/classes/server/vendors/` | [Dell iDRAC](docs/servers/dell-idrac-snmp-inventory.md) |
 | Switch | [docs/switches/snmp-canonical-metrics.md](docs/switches/snmp-canonical-metrics.md) | `deploy/normalize/classes/switch/vendors/` | [Dell OS10](docs/switches/dell-os10-snmp-inventory.md) |
-| PDU | [docs/pdu/rack-pdu-design.md](docs/pdu/rack-pdu-design.md) | packs under `deploy/normalize/classes/pdu/vendors/` | captures in `snmp-replay/walks/`, replayed by `snmp-replay` |
+| PDU | [docs/pdu/rack-pdu-design.md](docs/pdu/rack-pdu-design.md) | packs under `deploy/normalize/classes/pdu/vendors/` | walks in `fixtures/pdu/*/snmp.walk`, replayable with `snmp-replay` |
 | UPS | [docs/ups/snmp-canonical-metrics.md](docs/ups/snmp-canonical-metrics.md) | `deploy/normalize/classes/ups/vendors/` | |
 | Storage | [docs/storage/snmp-canonical-metrics.md](docs/storage/snmp-canonical-metrics.md) | `deploy/normalize/classes/storage/vendors/` | |
 
@@ -314,7 +314,7 @@ See [docs/servers/snmp-canonical-metrics.md](docs/servers/snmp-canonical-metrics
 | `tools/check-fixture-leaks` | Release check: fail when a fixture still holds an identifier |
 | `deploy/scripts/coverage_report.go` | `% metrics.yaml` filled per vendor (per class) |
 | `tools/gen-testdata` | Re-normalize `*.raw.prom` → canonical `*.prom` (`-all` for every fixture) |
-| [`snmp-replay`](snmp-replay/README.md) | Mock. Replay `walks/` as four local PDUs, or `-export` raw fixtures |
+| [`snmp-replay`](snmp-replay/README.md) | Replay agent. Serves snmpwalk output or snmpsim recordings as a read-only SNMP agent |
 
 ## Fixtures
 

@@ -4,7 +4,7 @@
 
 Report a vulnerability, or a fixture that still contains an identifier that should have been removed, by opening a private security advisory on this repository (Security → Advisories → New draft advisory). Do not file a public issue for either case, and do not quote the value.
 
-The test corpus in `fixtures/` is the [mibpool-fixtures](https://github.com/asama-ai-labs/mibpool-fixtures) submodule, and `snmp-replay/walks/` holds the PDU walks. Both come from lab devices only, with serial numbers, hardware addresses, host names and network addresses replaced before a capture is added. See [docs/FIXTURES.md](docs/FIXTURES.md).
+The test corpus in `fixtures/` is the [mibpool-fixtures](https://github.com/asama-ai-labs/mibpool-fixtures) submodule, including the PDU walks (`fixtures/pdu/*/snmp.walk`). It comes from lab devices only, with serial numbers, hardware addresses, host names and network addresses replaced before a capture is added. See [docs/FIXTURES.md](docs/FIXTURES.md).
 
 ## Threat model
 

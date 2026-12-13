@@ -21,7 +21,7 @@ cd mibpool
 go test ./...
 ```
 
-The submodules are `fixtures` (the test corpus, see "Fixtures" below) and `snmp-replay` (a replay agent for the PDU walks). snmp_exporter, which mibpool builds on, is a Go module dependency pinned in `go.mod`. Tests that need the corpus skip when `fixtures` is missing.
+The submodules are `fixtures` (the test corpus, see "Fixtures" below) and `snmp-replay` (a replay agent for snmpwalk output and snmpsim recordings). snmp_exporter, which mibpool builds on, is a Go module dependency pinned in `go.mod`. Tests that need the corpus skip when `fixtures` is missing.
 
 ## Check your change
 

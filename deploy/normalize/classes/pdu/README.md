@@ -25,13 +25,11 @@ strapping index 0), `lgpPduEntryIndex` (Liebert). Environment probes use the
 `snmp_pdu_sensor_*` metrics (`sensor_info`, `sensor_temperature_celsius`,
 `sensor_humidity_ratio`, `sensor_health_info`).
 
-`snmp-replay` replays `snmp-replay/walks/` as a read-only SNMPv2c agent (community `public`):
+The PDU walks are `snmp.walk` files under [`fixtures/pdu/`](../../../../fixtures/pdu/). `snmp-replay` serves them as read-only SNMPv2c agents, one port per walk, community `public`:
 
-| Port | Device |
-|------|--------|
-| `:1161` | Panduit E42 |
-| `:1162` | Panduit P36 |
-| `:1163` | Raritan PX3 |
-| `:1164` | Vertiv Geist IMD3 |
+```bash
+go run -C snmp-replay . -data ../fixtures/pdu -base-port 1161 -map /tmp/pdu-ports.txt
+cat /tmp/pdu-ports.txt        # "<port> <model>/snmp" per line
+```
 
-Point the exporter at `127.0.0.1:1161` (and `:1162`, `:1163`, `:1164`) with auth `public_v2`. Fixtures are in [`fixtures/pdu/`](../../../../fixtures/pdu/).
+Point the exporter at those ports with auth `public_v2`. Fixtures are in [`fixtures/pdu/`](../../../../fixtures/pdu/).

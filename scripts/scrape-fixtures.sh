@@ -65,7 +65,7 @@ while IFS=: read -r class vendor target model; do
 done < "$TARGETS"
 
 cd "$ROOT"
-go run ./tools/sanitize-fixtures "$TESTDATA" snmp-replay/walks
+go run ./tools/sanitize-fixtures "$TESTDATA"
 go run ./tools/gen-testdata -all -testdata "$TESTDATA"
-go run ./tools/check-fixture-leaks "$TESTDATA" snmp-replay/walks
+go run ./tools/check-fixture-leaks "$TESTDATA"
 echo "Done. Review the capture as docs/FIXTURES.md describes before you commit anything."
